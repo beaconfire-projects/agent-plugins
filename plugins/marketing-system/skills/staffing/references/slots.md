@@ -1,6 +1,6 @@
 # Interview slots
 
-Tools: `marketing_list_slots`, `marketing_create_slots`, `marketing_hold_slot`, `marketing_hold_slots`, `marketing_release_slot`, `marketing_cancel_slots`, plus `marketing_search_candidates`, `marketing_get_candidate`, `marketing_list_slot_options`.
+Tools: `marketing_list_slots`, `marketing_create_slots`, `marketing_hold_slot`, `marketing_hold_slots`, `marketing_release_slot`, `marketing_cancel_slots`, plus `dw:search_candidates`, `marketing_get_candidate`, `marketing_list_slot_options`.
 
 A **slot** is a time a recruiter is free to interview, for one round (L1 or L2). It is not an interview: holding a slot reserves it for a candidate, and the interview only exists once the recruiter's calendar invitation email arrives (the system creates it from the email). Never create an interview to "finish" a held slot.
 
