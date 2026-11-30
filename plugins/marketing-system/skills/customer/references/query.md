@@ -14,7 +14,7 @@ All tools here are read-only and only see customers the caller may see (assigned
 
 ## Customers of a company
 
-Resolve the company with the marketing tools first (`marketing_list_companies` or `marketing_check_company`; ask the user when several companies match), then `customer_list_by_employer(company_id)` with the company's decimal-string `company_id`. It lists customers who currently or previously worked there. Zero results is a normal answer, not an error.
+Resolve the company with the marketing tools first (`marketing_list_companies` or `marketing_check_company`). When several companies match, list them with the one whose display name equals the user's words first, marked as the likely one, and also show a related company whose legal name mentions it (a rebranded company, for example Tenarai, previously Infogain); ask which one, and the answer "both" means one call for each. Then `customer_list_by_employer(company_id)` with the company's decimal-string `company_id`. It lists customers who currently or previously worked there. Zero results is a normal answer, not an error. It has `hasMore` and `offset` like `customer_query`; say that the list covers the customers the user can see.
 
 ## Companies and positions
 
@@ -22,7 +22,7 @@ These belong to the marketing tools, not to customer tools. A company's informat
 
 ## Recommendations and places
 
-- "Who can I meet in New York?": `customer_recommend(conditions, limit)` once. `conditions` (all ANDed): `location`, `company`, `job_title`, `interest`, `level` (A to D), `has_business`, `is_connected`, `has_referral`, `customer_type`. Default 3 results; use the number the user asks for. Recommendations include related persons (spouses, colleagues) as well as primary customers. Do not call `customer_query` or `customer_get` first.
+- "Who can I meet in New York?": `customer_recommend(conditions, limit)` once. `conditions` (all ANDed): `location`, `company`, `job_title`, `interest`, `level` (A to D), `has_business`, `is_connected`, `has_referral`, `customer_type`. Default 3 results; use the number the user asks for. Recommendations include related persons (spouses, colleagues) as well as primary customers. Do not call `customer_query` or `customer_get` first. `customer_type` is the customer type (ICC or BANK), not an industry: use it only when the user says ICC or BANK; for "the banking industry" filter by `company` or `job_title`, or tell the user that the type cannot express an industry. The result has no total and no `hasMore`: say these are the top matches and offer more or narrower conditions. The tools know nothing about availability or dates: filter by place only, and say so when the user mentioned a time. Words like "already in touch" map to `is_connected` `"YES"`.
 - "Customers in Seattle": `customer_location_search(raw_location, limit, conditions?)`. The place is normalized first; `NOT_FOUND` means it is not in the standard geo database: ask for a more concrete place instead of showing an empty list.
 
 ## Conversations and evidence
