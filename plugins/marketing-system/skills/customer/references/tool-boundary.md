@@ -1,6 +1,6 @@
 # Verified tool boundary
 
-The customer skill uses the 30 tools below, declared in `backend/app/modules/customer/mcp/__init__.py` with the tag `customer`. They are visible only to users whose token role code is `am`, `admin` or `am-manager`; for anyone else the tools do not appear. If a tool is missing, the backend version or the user's role is the cause: report it and stop. Do not switch to REST, SQL, scripts, or to the candidate and person tools of the marketing skill.
+The customer skill uses the 32 tools below, declared in `backend/app/modules/customer/mcp/__init__.py` with the tag `customer`. They are visible only to users whose token role code is `am`, `admin` or `am-manager`; for anyone else the tools do not appear. If a tool is missing, the backend version or the user's role is the cause: report it and stop. Do not switch to REST, SQL, scripts, or to the candidate and person tools of the marketing skill.
 
 Tool descriptions are the contract for parameters; this page only fixes the boundary.
 
@@ -21,6 +21,8 @@ Tool descriptions are the contract for parameters; this page only fixes the boun
 - `customer_task_cancel`: cancels an unfinished preview
 - `customer_record_communication`, `customer_add_note`: save directly, without a preview
 - `customer_reminder_create`: saves a reminder directly; the host notification is a separate step
+- `customer_reminder_list(status?, everyone?, page, page_size)`: read-only list of the user's reminders, soonest first (Admin and AM Manager may pass `everyone`)
+- `customer_reminder_cancel(reminder_id)`: cancels one reminder; it stays in the list as cancelled and the calendar event the host created is not removed
 
 ## Queries (read only)
 

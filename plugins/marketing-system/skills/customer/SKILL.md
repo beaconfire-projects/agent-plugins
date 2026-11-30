@@ -27,7 +27,7 @@ Pass `locale` (`zh-CN` or `en`) to prepare, confirm and reminder tools; it only 
 | --- | --- |
 | Introduce / update / merge / correct a customer from a conversation, including new company, address, relations, interests, important dates | [Create, update, merge](references/create-update-merge.md) |
 | View one customer, search or list, customers at a company or a place, recommendations, original conversations, evidence for a field, a company's positions | [Query](references/query.md) |
-| Remind me to contact someone | [Reminders](references/reminders.md) |
+| Remind me to contact someone, show my reminders, cancel a reminder | [Reminders](references/reminders.md) |
 | Delete or restore, save a conversation with no changes, save only a note or interest, several operations in one message, assign or remove AMs, cancel a preview | [Manage](references/manage.md) |
 
 ## Rules for every workflow

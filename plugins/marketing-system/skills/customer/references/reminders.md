@@ -23,6 +23,12 @@ The reminder is only a record until this step is done. Right after `customer_rem
 
 **Your reply is not complete until it states both outcomes, separately:** (a) the saved reminder with its ID; (b) the host notification: the calendar event you created (title, local date and time, 15 minutes), or the fallback you used, or that it was unavailable and why. A saved reminder is not a delivered notification, and a failed host notification does not undo the saved reminder. Never say the reminder is fully set until the host call has succeeded, and never end the reply with only "reminder saved".
 
-## 3. Customer and reminder in one message
+## 3. Show or cancel reminders
+
+"我有哪些提醒", "show my reminders": `customer_reminder_list` (the route sends these there). It lists the user's own reminders, soonest first, with their time zone and status; pass `status` (`ACTIVE`, `CANCELLED`) only when the user asks, and `page` while the total is larger than the page. Show the time in the reminder's own time zone.
+
+"取消那个提醒": list first to find the right one, show it and ask which if there are several, then `customer_reminder_cancel(reminder_id)` once the user clearly asked to cancel it. Cancelling only changes the saved reminder: tell the user to delete the Google Calendar event that was created for it (use the calendar tool to remove it only if the user asks you to and you can find the event by its reminder ID).
+
+## 4. Customer and reminder in one message
 
 "创建 Carol 客户并明天提醒我联系她" (a new person plus a reminder) routes to `COMPOSITE`: see [Manage](manage.md). After the composite confirmation succeeds, create the host notification for each saved reminder, using the `hostNotification` in that operation's result.
