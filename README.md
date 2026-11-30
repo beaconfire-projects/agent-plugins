@@ -7,10 +7,11 @@ Beaconfireinc 内部 Claude Code 插件市场，当前提供以下插件：
 - `crm-copilot`：连接 Beaconfireinc CRM Copilot V3 QA MCP 服务，按 V3 流程处理客户、关系、地址、组织、提醒、推荐和证据。
 - `marketing-data-warehouse`：连接 Beaconfireinc Marketing Data Warehouse MCP 服务。
 - `marketing-system`：连接 Beaconfireinc Marketing System MCP 服务，用 `staffing` Skill 修改面试时间/结果、创建 Onboarding、修改入职时间和学员信息。
+- `data-warehouse`：连接 Beaconfireinc Data Warehouse MCP 服务（只读），查询人员、候选人、岗位、公司、Submission、面试、Offer 和 on-call 排班，检索面试题，按 JD 推荐候选人；所有修改仍用 `marketing-system`。
 
 - GitHub：<https://github.com/beaconfire-projects/agent-plugins>
 - Marketplace：`beaconfireinc`
-- 当前插件：`mgt`、`crm-reminder-dev`、`crm-copilot`、`marketing-data-warehouse`、`marketing-system`
+- 当前插件：`mgt`、`crm-reminder-dev`、`crm-copilot`、`marketing-data-warehouse`、`marketing-system`、`data-warehouse`
 - MGT MCP endpoint：`https://api-mcp-oauth-dev.beaconfireinc.com/mcp`
 - Marketing Data Warehouse MCP endpoint：`https://marketing-data-warehouse-dev.beaconfireinc.com/mcp`
 
