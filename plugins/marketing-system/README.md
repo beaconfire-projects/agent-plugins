@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.43.1：`customer` Skill 的地址规则调整：**街道永远可选、不再追问街道**，用户只说到城市或区（如“在纽约工作”）就按城市级保存；地址预检之后要把解析出的地点（`geo_name`、`google_address.formatted_address`）告诉用户，解析到的州或国家和用户的语境不一致时（如“Brooklyn”解析成俄亥俄州）先确认，再把州写进 `raw` 重新预检，不带旧的 `google_address` 和签名；地址解析失败时只问城市和州或国家。无工具和后端变化，更新插件即可。
+
 v0.43.0：新增 `customer` Skill，接管原 crm-copilot 插件的客户管理（人名、电话、公司、地址、亲属、兴趣、重要日期的录入、查询、推荐、合并、删除恢复、提醒、负责 AM）。工具是后端新增的 30 个 `customer_*`（标签 `customer`，只对角色代码 `am` / `admin` / `am-manager` 可见），**没有页面 UI**：预览、候选列表都在聊天里展示，保存必须用户说出明确的保存指令（单独的“确认”“yes”会被拒绝）。新客户的公司先查后建，不存在时不带 Vendor / Client 角色创建，**必须带公司 domain**。客户只按负责 AM 可见，Admin 和 AM Manager 看全部。提醒只保存记录，Skill 要求随后用宿主日历创建 15 分钟事件。同时 `marketing_update_company` 不再要求“至少保留一个类型”（公司可以没有任何类型，只有创建要求）。旧 crm-copilot 插件的 UI 工具（`*_preview`、`customer_confirm_pending_operation` 等）已不存在。请先发后端（迁移 0092、0093），再更新插件。
 
 v0.42.0：配套后端新增值班 Trainer 周排班（网页 Settings → On-Call Schedule 维护，Marketing 日历标题行显示每周的 Primary 和 Secondary）：新增 3 个工具 `marketing_list_on_call_schedule`（所有登录用户可查）、`marketing_set_on_call_week`、`marketing_clear_on_call_week`（修改和清除需要 token 角色代码含 `admin` 或 `trainer`）。周按纽约时区周一到周日计，值班人用 trainer 的登录邮箱指定。新增 `references/on-call.md`，`SKILL.md` 路由和 `tool-boundary.md` 清单（75 个工具）同步。请先发后端、再更新插件。

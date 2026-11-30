@@ -21,7 +21,7 @@ Fill `CustomerDraft` from the message; field names accept camelCase or snake_cas
 2. `NOT_FOUND` → `customer_create_precheck(draft, source_text)`. Statuses:
    - `READY_TO_PREPARE` → `customer_prepare_create(draft, source_text, locale)`.
    - `CONFLICT` → stop creating; follow the returned match into merge or candidate selection.
-   - `NEED_MORE_INPUT` / `BLOCKED` with `issues` → ask the user only for those items, then rerun the precheck. Common issue codes: `CUSTOMER_TYPE_REQUIRED` (ask ICC or BANK), `ORGANIZATION_DOMAIN_REQUIRED`, `ORGANIZATION_CONFIRMATION_REQUIRED` (several similar companies: show them and ask), `ADDRESS_NOT_FOUND` / `GEO_UNRESOLVED` (ask for a more concrete address or city), `RELATION_CONFIRMATION_REQUIRED`, `INVALID_PHONE` / `INVALID_EMAIL` / `INVALID_DATE`, `IDENTITY_REQUIRED` (a name, phone or email is needed).
+   - `NEED_MORE_INPUT` / `BLOCKED` with `issues` → ask the user only for those items, then rerun the precheck. Common issue codes: `CUSTOMER_TYPE_REQUIRED` (ask ICC or BANK), `ORGANIZATION_DOMAIN_REQUIRED`, `ORGANIZATION_CONFIRMATION_REQUIRED` (several similar companies: show them and ask), `ADDRESS_NOT_FOUND` / `GEO_UNRESOLVED` (ask only which city and state or country it is; never ask for a street), `RELATION_CONFIRMATION_REQUIRED`, `INVALID_PHONE` / `INVALID_EMAIL` / `INVALID_DATE`, `IDENTITY_REQUIRED` (a name, phone or email is needed).
 3. Show the preview (customer, jobs, addresses, relations, interests, dates, resulting level, which companies will be created) and ask the user to save.
 4. User says an explicit save command → `customer_confirm(confirmation_id, confirmed=true, confirmation_text=<their words>, locale)`.
 5. Report `customerCode`, level and what was saved. The creating AM is assigned automatically.
@@ -37,7 +37,11 @@ The company is looked up first; an existing company is linked, never changed. A 
 
 ### Addresses
 
-`customer_geo_resolve(raw_location)` checks one place against the standard geo database (China and US) and can be used to confirm a city before drafting. `NOT_FOUND` means the address cannot be saved yet: ask for a more concrete place. A city-only address is allowed. The precheck verifies new addresses through Google and returns the verified result; echo `google_address` and `google_address_proof` unchanged if you must resubmit, and never invent them. Changing an address's text needs a new precheck.
+`customer_geo_resolve(raw_location)` checks one place against the standard geo database (China and US) and can be used to confirm a city before drafting. `NOT_FOUND` means the address cannot be saved yet: ask for a more concrete place. **The street is always optional: never ask for a street, unit or full address.** When the user only names a place ("works in New York", "lives in Brooklyn", a district), pass it as `raw` with no `addressLine`; it is saved at city level (the preview shows `precision: CITY`). Add `addressLine` only when the user volunteered one.
+
+**Show the resolved place and check it against the context.** After every precheck that contains an address, put the resolved place from the result in your message (`geo_name`, and `google_address.formatted_address`) so the user sees what will be saved. A bare place name can resolve to the wrong state or country (for example "Brooklyn" to Brooklyn, Ohio when the user is in New York). When the resolved state or country is not what the user implied or said earlier, do not carry on silently: ask "Brooklyn, NY?" (or the state or country that fits), then rerun the precheck with the state in `raw` (for example "Brooklyn, New York"), and send no old `google_address` or `google_address_proof` along. If it did resolve to what the user meant, just show it in the preview.
+
+A city-only address is allowed. The precheck verifies new addresses through Google and returns the verified result; echo `google_address` and `google_address_proof` unchanged if you must resubmit, and never invent them. Changing an address's text needs a new precheck.
 
 ## 3. Existing customer: merge or update
 
