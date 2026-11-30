@@ -1,10 +1,10 @@
 # Verified tool boundary
 
-The combined capability contract lists **64 tools** (companies 5, candidates 3, consultant form and resume 5, candidate attachments 5, positions/vendors 5, Vendor AMs 3, On-Call Schedule 3, submissions 10, offers 10, people 7, interviews 7, interview questions 1). The 52 entries that existed before the candidate change were individually rechecked against their actual decorators in the local backend checkout for this documentation change. This is source-contract verification, not a claim that the connected deployment has these tools. The four candidate tools were checked against the deployed backend (image 0.1.0-169): their tags include `marketing`; local declarations alone do not establish deployed availability. Allow only tools whose actual decorator tags include `marketing`. The connected deployment must expose the matching schema; stop on missing tools, unverified tags or incompatible schemas. This list does not authorize future tools solely because their names look similar.
+The combined capability contract lists **75 tools** (companies 6, candidates 4, consultant form and resume 5, candidate attachments 5, positions/vendors 7, Vendor AMs 3, On-Call Schedule 3, submissions 11, offers 11, people 8, interviews 8, interview questions 4). The 52 entries that existed before the candidate change were individually rechecked against their actual decorators in the local backend checkout for this documentation change. This is source-contract verification, not a claim that the connected deployment has these tools. The four candidate tools were checked against the deployed backend (image 0.1.0-169): their tags include `marketing`; local declarations alone do not establish deployed availability. Allow only tools whose actual decorator tags include `marketing`. The connected deployment must expose the matching schema; stop on missing tools, unverified tags or incompatible schemas. This list does not authorize future tools solely because their names look similar.
 
 Source paths below are code provenance under `backend/app/`, not runtime calls or relative file links.
 
-## Companies (5)
+## Companies (6)
 
 Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `marketing`, `companies`.
 
@@ -12,13 +12,15 @@ Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `market
 - `marketing_company_capabilities`
 - `marketing_create_company`
 - `marketing_get_company`
+- `marketing_list_companies`
 - `marketing_update_company`
 
-## Candidates (3)
+## Candidates (4)
 
 Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on the token permissions (`candidate::view`, `create`, `edit`, `note`, `delete`, `assign_am`), so a tool is only listed for a user who holds the matching permission; the four below need `view` (search, detail) or `create` (add, search addable people).
 
 - `marketing_add_candidate`
+- `marketing_search_candidates`
 - `marketing_search_addable_people`
 - `marketing_get_candidate_detail`
 
@@ -48,19 +50,23 @@ Source: `modules/marketing/mcp/attachments.py` (added 2026-11-23). Gated by toke
 
 These five were checked against their decorators in the local backend checkout; verify the tags on the connected deployment before use.
 
-## Interview questions (1)
+## Interview questions (4)
 
 Source: `modules/marketing/mcp/interview_questions.py`. Each listed decorator has tags `marketing`, `interview-questions`. Workflow: [Interview questions](interview-questions.md).
 
+- `marketing_get_interview_document`
+- `marketing_get_question_frequency`
 - `marketing_refresh_interview_questions`
+- `marketing_search_interview_questions`
 
-## Submissions (10)
+## Submissions (11)
 
 Source: `modules/marketing/mcp/submissions.py`. Each listed decorator has tags `marketing`, `submissions`.
 
 - `marketing_check_submission`
 - `marketing_create_submission`
 - `marketing_get_workspace_submission`
+- `marketing_list_submissions`
 - `marketing_reject_submission`
 - `marketing_reopen_submission`
 - `marketing_search_submission_candidates`
@@ -70,13 +76,14 @@ Source: `modules/marketing/mcp/submissions.py`. Each listed decorator has tags `
 - `marketing_submission_options`
 - `marketing_update_workspace_submission`
 
-## Offers (10)
+## Offers (11)
 
 Source: `modules/marketing/mcp/offers.py`. Each listed decorator has tags `marketing`, `offers`.
 
 - `marketing_create_offer`
 - `marketing_get_offer`
 - `marketing_get_offer_history`
+- `marketing_list_offers`
 - `marketing_offer_options`
 - `marketing_preview_offer_submission`
 - `marketing_search_offer_po_vendors`
@@ -85,7 +92,7 @@ Source: `modules/marketing/mcp/offers.py`. Each listed decorator has tags `marke
 - `marketing_update_offer`
 - `marketing_cancel_offer`
 
-## People (7)
+## People (8)
 
 Source: `modules/staffing/mcp/tools.py`. Tags: `marketing`, `people`.
 
@@ -95,16 +102,18 @@ Source: `modules/staffing/mcp/tools.py`. Tags: `marketing`, `people`.
 - `marketing_get_person_history`
 - `marketing_get_person`
 - `marketing_import_people`
+- `marketing_list_people`
 - `marketing_update_person`
 
 `marketing_get_person_history` reads Staffing-module audit records only; it cannot verify the Marketing-module candidate create/conversion or creator-assignment audit. See [Create candidate](create-candidate.md) for the resulting unknown-outcome limits.
 
-## Interviews (7)
+## Interviews (8)
 
 Source: `modules/staffing/mcp/tools.py`. Tags contain `marketing`, `interviews`; existing shared list/get/create/update/delete also retain `staffing` for compatibility.
 
 - `marketing_search_interview_submissions`
 - `marketing_get_interview_submission`
+- `marketing_list_interviews`
 - `marketing_get_interview`
 - `marketing_get_interview_history`
 - `marketing_create_interview`
@@ -113,11 +122,13 @@ Source: `modules/staffing/mcp/tools.py`. Tags contain `marketing`, `interviews`;
 
 Use the submission selector/context for per-position choices. No staffing option tool (`marketing_list_candidate_options`, `marketing_list_interview_options`, `marketing_list_slot_options`) fallback is needed. A shared tool's tags do not import staffing's workflow/automatic ONB rules into marketing.
 
-## Positions and Vendor selection (5)
+## Positions and Vendor selection (7)
 
 Source: `modules/marketing/mcp/position_tools.py`; each listed decorator checked. Position tags: `marketing`, `positions`; Vendor list tags: `marketing`, `vendors`.
 
+- `marketing_list_vendors`
 - `marketing_list_position_clients`
+- `marketing_list_positions`
 - `marketing_get_position`
 - `marketing_create_position`
 - `marketing_update_position`
@@ -146,13 +157,3 @@ Source: `modules/marketing/mcp/on_call.py` (added 2026-11-24); each listed decor
 Staffing options, candidate update / responsible-AM / note / history tools (not part of any workflow in this skill), Slot, legacy ONB/offboarding, old submission, generic history, ingest, other delete and staffing-only position-management tools do not qualify merely because their names begin `marketing_`. Insights/statistics are outside this boundary. Do not load staffing or call REST/SQL/scripts to bypass a missing marketing capability. Person and Interview tools listed above qualify because their decorators explicitly include `marketing`, despite their source module name.
 
 Only single Person/Interview deletion is included. There is no bulk delete, candidate deletion, offer deletion or batch-create tool in this inventory. Dependency orchestration uses multiple existing calls, not a new nested/batch-create tool; see [Create orchestration](create-orchestration.md). The legacy staffing onboarding / offboarding tools were removed; formal OFR offers use the tools above. See [Interview](interview.md), [Person](person.md), and [Offer](offer.md) for each workflow's explicit confirmation and field requirements.
-
-## Moved to the data-warehouse plugin (read-only)
-
-These lookups are no longer on this server. They now live in the `data-warehouse` plugin (server `data-warehouse`, same names without the
-`marketing_` prefix; this skill writes them as `dw:<name>`): `dw:search_candidates`, `dw:list_people`, `dw:list_positions`, `dw:list_vendors`,
-`dw:list_companies`, `dw:list_offers`, `dw:list_submissions`, `dw:list_interviews`, `dw:search_interview_questions`, `dw:get_question_frequency`,
-`dw:get_interview_document` and `dw:match_candidates`. A `dw:` tool is allowed here only for finding a code or reading; every change still uses a
-`marketing_` tool of this server. The data-warehouse copy can lag the live system by a minute or so and has no per-user visibility rules; its
-`dw:search_candidates` has no `current_status` or `lead` filter (read a candidate's progress with `marketing_get_candidate` and a `position_code`
-instead). If the `data-warehouse` plugin is not connected, say so and ask the user to connect it; never replace it with REST, SQL or scripts.

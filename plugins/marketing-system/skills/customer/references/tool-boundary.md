@@ -35,4 +35,4 @@ Tool descriptions are the contract for parameters; this page only fixes the boun
 
 ## Marketing tools this skill may call for companies and positions
 
-Only read tools of the `marketing` skill, and only to resolve a company or answer a company or position question: `dw:list_companies` and `dw:list_positions` (read-only lookups of the separate `data-warehouse` plugin; if it is not connected, say so), `marketing_get_company`, `marketing_check_company`. Creating or editing companies and roles stays in the `marketing` skill; the customer flow creates a missing company itself at save time, without a role.
+Only read tools of the `marketing` skill, and only to resolve a company or answer a company or position question: `marketing_list_companies`, `marketing_get_company`, `marketing_check_company`, `marketing_list_positions`. Creating or editing companies and roles stays in the `marketing` skill; the customer flow creates a missing company itself at save time, without a role.

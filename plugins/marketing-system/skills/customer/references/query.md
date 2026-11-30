@@ -14,11 +14,11 @@ All tools here are read-only and only see customers the caller may see (assigned
 
 ## Customers of a company
 
-Resolve the company with the marketing tools first (`dw:list_companies` or `marketing_check_company`). When several companies match, list them with the one whose display name equals the user's words first, marked as the likely one, and also show a related company whose legal name mentions it (a rebranded company, for example Tenarai, previously Infogain); ask which one, and the answer "both" means one call for each. Then `customer_list_by_employer(company_id)` with the company's decimal-string `company_id`. It lists customers who currently or previously worked there. Zero results is a normal answer, not an error. It has `hasMore` and `offset` like `customer_query`; say that the list covers the customers the user can see.
+Resolve the company with the marketing tools first (`marketing_list_companies` or `marketing_check_company`). When several companies match, list them with the one whose display name equals the user's words first, marked as the likely one, and also show a related company whose legal name mentions it (a rebranded company, for example Tenarai, previously Infogain); ask which one, and the answer "both" means one call for each. Then `customer_list_by_employer(company_id)` with the company's decimal-string `company_id`. It lists customers who currently or previously worked there. Zero results is a normal answer, not an error. It has `hasMore` and `offset` like `customer_query`; say that the list covers the customers the user can see.
 
 ## Companies and positions
 
-These belong to the marketing tools, not to customer tools. A company's information: `dw:list_companies` then `marketing_get_company`. A company's positions: `dw:list_positions` (see the `marketing` skill's position and scope-filter references). Never answer a named company's positions from a web search; if the marketing tools are unavailable, say it is a connection or tool availability problem.
+These belong to the marketing tools, not to customer tools. A company's information: `marketing_list_companies` then `marketing_get_company`. A company's positions: `marketing_list_positions` (see the `marketing` skill's position and scope-filter references). Never answer a named company's positions from a web search; if the marketing tools are unavailable, say it is a connection or tool availability problem.
 
 ## Recommendations and places
 
