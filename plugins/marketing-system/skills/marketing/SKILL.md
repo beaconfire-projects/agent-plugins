@@ -5,9 +5,7 @@ description: Manage the Marketing workspace's companies, candidates (new intake 
 
 # Marketing workspace
 
-Use only the connected `marketing-system` MCP tools in the [verified tag inventory](references/tool-boundary.md). The code's decorator `tags` must contain `marketing`: neither a name prefix nor a module directory grants permission. Do not use REST, SQL, scripts, another plugin or staffing-only tools to bypass this boundary; the one exception is the `dw:` lookups below. If a required tool is unavailable or its tag cannot be verified, stop and report the gap.
-
-**Lookups moved out.** `dw:<name>` tools belong to the separate `data-warehouse` plugin: read-only lookups (find a code, list, search) whose data is copied from this system, so a change made a minute ago may not show yet and there are no per-user visibility rules. Use them only to find or read; every change uses a `marketing_` tool. If the plugin is not connected, say so and ask the user to connect it. See the moved-tools note in [Tool boundary](references/tool-boundary.md).
+Use only the connected `marketing-system` MCP tools in the [verified tag inventory](references/tool-boundary.md). The code's decorator `tags` must contain `marketing`: neither a name prefix nor a module directory grants permission. Do not use REST, SQL, scripts, another plugin or staffing-only tools to bypass this boundary. If a required tool is unavailable or its tag cannot be verified, stop and report the gap.
 
 ## Pick the workflow
 

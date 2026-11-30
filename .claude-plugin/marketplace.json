@@ -105,19 +105,6 @@
         "interviews",
         "onboarding"
       ]
-    },
-    {
-      "name": "data-warehouse",
-      "source": "./plugins/data-warehouse",
-      "description": "Read-only Beaconfireinc Data Warehouse MCP: look up people, candidates, positions, companies, submissions, interviews, offers and on-call, search interview questions and shortlist candidates.",
-      "category": "integration",
-      "tags": [
-        "mcp",
-        "data-warehouse",
-        "read-only",
-        "beaconfireinc",
-        "oauth"
-      ]
     }
   ]
 }
