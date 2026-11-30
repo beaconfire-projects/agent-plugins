@@ -6,7 +6,7 @@ Formal Offers are independent records (`OFR-…`), not a submission's Offered la
 
 ## Lookup and history
 
-Call `marketing_list_offers(query={q, status, page, page_size})` with optional fields (q defaults empty, page 1, size 25, max 100); `status` is an array of the four derived statuses. Resolve the specific code, then `marketing_get_offer(code)` (fields, derived status, version, history). Read actual history with `marketing_get_offer_history(code)`; never synthesize events from dates or neighboring offers. `marketing_offer_options()` returns statuses, cancel parties, PO companies, states, offboarding reasons and next steps. History masks sensitive changes (addresses, marketing email, rate, BGC contact, notes) as `changed`.
+Call `dw:list_offers(query={q, status, page, page_size})` with optional fields (q defaults empty, page 1, size 25, max 100); `status` is an array of the four derived statuses. Resolve the specific code, then `marketing_get_offer(code)` (fields, derived status, version, history). Read actual history with `marketing_get_offer_history(code)`; never synthesize events from dates or neighboring offers. `marketing_offer_options()` returns statuses, cancel parties, PO companies, states, offboarding reasons and next steps. History masks sensitive changes (addresses, marketing email, rate, BGC contact, notes) as `changed`.
 
 ## Create after interview review
 
