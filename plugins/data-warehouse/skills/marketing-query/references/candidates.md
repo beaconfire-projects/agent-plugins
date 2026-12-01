@@ -1,6 +1,6 @@
 # Candidates
 
-Tools: `search_candidates`, `get_candidate`, `list_candidate_notes`, `list_candidate_options` (`candidate::read`). A Candidate is a person marked
+Tools: `search_candidates`, `get_candidate`, `list_candidate_notes`, `list_candidate_options`. A Candidate is a person marked
 `is_candidate`.
 
 - `search_candidates`: `query` is words of the ID, name, email or phone (all words must match). Filters: `vendor` / `client` / `position`

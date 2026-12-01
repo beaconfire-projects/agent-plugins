@@ -8,8 +8,7 @@ answers from data replicated out of the Marketing System, so every change (creat
 https://api-data-warehouse-system.beaconfireinc.com/mcp
 ```
 
-Sign in through the MCP panel (`plugin:data-warehouse:data-warehouse`) with your Beaconfire account. Each tool needs its own permission
-string in your token (for example `candidate::read`); a tool you lack is rejected. Do not fall back to another server for it.
+Sign in through the MCP panel (`plugin:data-warehouse:data-warehouse`) with your Beaconfire account. Each tool needs its own permission; a tool you lack is rejected. Do not fall back to another server for it.
 
 ## Skills
 
@@ -26,7 +25,7 @@ longer there. Install both plugins: this one to find and read, `marketing-system
 
 ## Differences from the Marketing System tools
 
-DW has no per-user visibility rules (a permission string grants the whole table), so results can include people, positions or vendors the
+DW has no per-user visibility rules (a permission grants the whole table), so results can include people, positions or vendors the
 Marketing System would hide from that user. It also leaves out rates, SSN, addresses, resume and attachment download links, audit history
 and free-text notes of submissions, interviews and offers.
 

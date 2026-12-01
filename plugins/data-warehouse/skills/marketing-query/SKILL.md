@@ -6,7 +6,7 @@ description: Look up Marketing business data (read-only) through the Data Wareho
 # Marketing query (Data Warehouse, read-only)
 
 Use only the connected `data-warehouse` MCP tools listed in [tool boundary](references/tool-boundary.md). If a tool you need is missing, the
-user lacks its permission string or the server is not connected: say so and stop. Never substitute REST, SQL, scripts or another server.
+user lacks its permission or the server is not connected: say so and stop. Never substitute REST, SQL, scripts or another server.
 
 This skill **only reads**. The moment the user wants to create, change, cancel, delete, assign or send something, hand off to the
 `marketing-system` plugin's `marketing` / `staffing` skills (their tools are prefixed `marketing_`); a code found here works there.
@@ -30,7 +30,7 @@ This skill **only reads**. The moment the user wants to create, change, cancel, 
    `BAT-nnnnnn`. Find a code with the matching list/search tool first; when several rows match, show them and let the user choose.
 2. **Replicated data.** The Data Warehouse copies data from the Marketing System, so a change made a minute ago may not be visible yet. If the
    user says something was just changed and it is missing, say the copy may lag and offer the `marketing-system` tool for the live value.
-3. **Whole-table access.** A permission string grants the whole table: there are no per-user vendor, pool or AM visibility rules here, so a
+3. **Whole-table access.** A permission grants the whole table: there are no per-user vendor, pool or AM visibility rules here, so a
    result can include records the user could not open in the Marketing System. Share only what they asked for; keep contact data, notes and
    scores to the purpose of the question.
 4. **Left out on purpose:** rates, SSN, addresses, resume and attachment links, audit history, and free text of submissions, interviews and
@@ -44,5 +44,5 @@ This skill **only reads**. The moment the user wants to create, change, cancel, 
 ## Error handling
 
 - `not_found: … not found`: the code does not exist in the warehouse (it may be new, see rule 2). Do not hunt for a way around it.
-- A permission message means the user's token lacks that tool's `…::read` string; tell them which tool and stop.
+- A permission-denied message means the user is not allowed to use that tool; say so and stop.
 - Any other tool error hides its details on purpose; the call wrote nothing, so one retry is safe. Report persistent failures.
