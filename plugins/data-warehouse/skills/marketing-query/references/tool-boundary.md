@@ -13,7 +13,7 @@ The connected `data-warehouse` server exposes these read-only tools (permission 
 | Offers | `list_offers`, `get_offer`, `offer_options` | `marketing.offer::read` |
 | Interviews | `list_interviews`, `get_interview`, `list_interview_options` | `marketing.interview::read` |
 | On-call | `list_on_call_schedule` | `marketing.on_call::read` |
-| Recruiting history | `get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters; no contact data) | `recruiting_history::read` |
+| Recruiting history | `get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters; no contact data) | `recruiting.recruiting_history::read` |
 | Interview questions | `search_interview_questions`, `get_question_frequency`, `get_interview_document` | `marketing.interview_questions::read` (skill `interview-question-search`) |
 | Matching | `match_candidates` | `marketing.candidate_matching::read` (skill `candidate-matching`) |
 
