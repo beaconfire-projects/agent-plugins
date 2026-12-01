@@ -6,7 +6,7 @@ description: Search historical interview questions, see which questions are aske
 # Interview question search
 
 Use only the connected `data-warehouse` MCP tools `search_interview_questions`, `get_question_frequency` and `get_interview_document`
-(all tagged `interview-questions`; they need the `interview_questions::read` permission). If one is missing, the user lacks the permission or
+(all tagged `interview-questions`; they need the `marketing.interview_questions::read` permission). If one is missing, the user lacks the permission or
 the server is not connected: say so and stop. Do not use the `marketing-system` plugin, REST, SQL or scripts as a substitute.
 
 Re-fetching a document and changing an interview's link are **writes**: they belong to the `marketing-system` plugin

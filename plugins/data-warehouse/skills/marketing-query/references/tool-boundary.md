@@ -4,18 +4,18 @@ The connected `data-warehouse` server exposes these read-only tools (permission 
 
 | Area | Tools | Permission |
 | --- | --- | --- |
-| People | `list_people`, `get_person`, `get_person_options` | `people::read` |
-| Candidates | `search_candidates`, `get_candidate`, `list_candidate_notes`, `list_candidate_options` | `candidate::read` |
-| Positions | `list_positions`, `get_position`, `list_vendors` | `position::read` |
-| Companies | `list_companies`, `get_company` | `company::read` |
-| Vendor AMs | `list_vendor_ams` | `vendor_am::read` |
-| Submissions | `list_submissions`, `get_submission` | `submission::read` |
-| Offers | `list_offers`, `get_offer`, `offer_options` | `offer::read` |
-| Interviews | `list_interviews`, `get_interview`, `list_interview_options` | `interview::read` |
-| On-call | `list_on_call_schedule` | `on_call::read` |
+| People | `list_people`, `get_person`, `get_person_options` | `hr.person::read` |
+| Candidates | `search_candidates`, `get_candidate`, `list_candidate_notes`, `list_candidate_options` | `marketing.candidate::read` |
+| Positions | `list_positions`, `get_position`, `list_vendors` | `marketing.position::read` |
+| Companies | `list_companies`, `get_company` | `marketing.company::read` |
+| Vendor AMs | `list_vendor_ams` | `marketing.vendor_am::read` |
+| Submissions | `list_submissions`, `get_submission` | `marketing.submission::read` |
+| Offers | `list_offers`, `get_offer`, `offer_options` | `marketing.offer::read` |
+| Interviews | `list_interviews`, `get_interview`, `list_interview_options` | `marketing.interview::read` |
+| On-call | `list_on_call_schedule` | `marketing.on_call::read` |
 | Recruiting history | `get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters; no contact data) | `recruiting_history::read` |
-| Interview questions | `search_interview_questions`, `get_question_frequency`, `get_interview_document` | `interview_questions::read` (skill `interview-question-search`) |
-| Matching | `match_candidates` | `candidate_matching::read` (skill `candidate-matching`) |
+| Interview questions | `search_interview_questions`, `get_question_frequency`, `get_interview_document` | `marketing.interview_questions::read` (skill `interview-question-search`) |
+| Matching | `match_candidates` | `marketing.candidate_matching::read` (skill `candidate-matching`) |
 
 `hello` and `ping` only check the connection.
 

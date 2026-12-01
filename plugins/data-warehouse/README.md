@@ -9,7 +9,7 @@ https://api-data-warehouse-system.beaconfireinc.com/mcp
 ```
 
 Sign in through the MCP panel (`plugin:data-warehouse:data-warehouse`) with your Beaconfire account. Each tool needs its own permission
-string in your token (for example `candidate::read`); a tool you lack is rejected. Do not fall back to another server for it.
+string in your token (for example `marketing.candidate::read`); a tool you lack is rejected. Do not fall back to another server for it.
 
 ## Skills
 

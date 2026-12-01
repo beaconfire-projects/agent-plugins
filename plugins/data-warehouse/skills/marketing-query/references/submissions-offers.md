@@ -1,6 +1,6 @@
 # Submissions and offers
 
-Tools: `list_submissions`, `get_submission` (`submission::read`); `list_offers`, `get_offer`, `offer_options` (`offer::read`).
+Tools: `list_submissions`, `get_submission` (`marketing.submission::read`); `list_offers`, `get_offer`, `offer_options` (`marketing.offer::read`).
 
 ## Submissions
 

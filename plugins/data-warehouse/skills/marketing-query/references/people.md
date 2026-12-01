@@ -1,6 +1,6 @@
 # People
 
-Tools: `list_people`, `get_person`, `get_person_options` (`people::read`).
+Tools: `list_people`, `get_person`, `get_person_options` (`hr.person::read`).
 
 - `list_people`: `query` searches Person ID, first / middle / last / preferred name, email, phone and WeCom ID; **every word must match**,
   order and case do not matter, and with several words a single letter (middle initial) is ignored. Filters `batch` (BAT-…), `visa_type`,

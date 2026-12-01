@@ -1,6 +1,6 @@
 # Interviews
 
-Tools: `list_interviews`, `get_interview`, `list_interview_options` (`interview::read`).
+Tools: `list_interviews`, `get_interview`, `list_interview_options` (`marketing.interview::read`).
 
 - `list_interviews`: filters `candidate_code`, `result` (the stored value, case-insensitive; **`Cleared` also matches the old name `Passed`**),
   `round` (L1, L2, C1, …, Practice), `date_from` / `date_to` (the date as written on the interview, in its own time zone; for today's
