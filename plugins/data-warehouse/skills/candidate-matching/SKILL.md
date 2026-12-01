@@ -5,8 +5,7 @@ description: Recommend up to five candidates from the Marketing pool (In Marketi
 
 # Candidate matching
 
-Use only the connected `data-warehouse` MCP tool `match_candidates` (tags `marketing`, `candidate-matching`; permission
-`marketing.candidate_matching::read`). If it is missing the user lacks the permission or the server is not connected: say so and stop. Do not rank
+Use only the connected `data-warehouse` MCP tool `match_candidates` (tags `marketing`, `candidate-matching`). If it is missing the user lacks the permission or the server is not connected: say so and stop. Do not rank
 people with `search_candidates`, the `marketing-system` plugin, REST, SQL or scripts. Reading a recommended person is the
 `marketing-query` skill's job.
 

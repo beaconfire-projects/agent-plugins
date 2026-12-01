@@ -1,7 +1,7 @@
 # Positions, vendors, companies
 
-Tools: `list_positions`, `get_position`, `list_vendors` (`marketing.position::read`); `list_companies`, `get_company` (`marketing.company::read`);
-`list_vendor_ams` (`marketing.vendor_am::read`).
+Tools: `list_positions`, `get_position`, `list_vendors`; `list_companies`, `get_company`;
+`list_vendor_ams`.
 
 - A company is one record that can be a **Vendor**, a **Client** or both (`is_vendor`, `is_client`; also `is_own_entity`, `is_po_vendor`,
   `is_c2c_company`). Do not treat them as separate entities.
