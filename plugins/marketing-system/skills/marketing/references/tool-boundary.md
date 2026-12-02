@@ -147,12 +147,33 @@ Staffing options, candidate update / responsible-AM / note / history tools (not 
 
 Only single Person/Interview deletion is included. There is no bulk delete, candidate deletion, offer deletion or batch-create tool in this inventory. Dependency orchestration uses multiple existing calls, not a new nested/batch-create tool; see [Create orchestration](create-orchestration.md). The legacy staffing onboarding / offboarding tools were removed; formal OFR offers use the tools above. See [Interview](interview.md), [Person](person.md), and [Offer](offer.md) for each workflow's explicit confirmation and field requirements.
 
-## Moved to the data-warehouse plugin (read-only)
+## Data Warehouse read tools (`dw:<name>`)
 
-These lookups are no longer on this server. They now live in the `data-warehouse` plugin (server `data-warehouse`, same names without the
-`marketing_` prefix; this skill writes them as `dw:<name>`): `dw:search_candidates`, `dw:list_people`, `dw:list_positions`, `dw:list_vendors`,
-`dw:list_companies`, `dw:list_offers`, `dw:list_submissions`, `dw:list_interviews`, `dw:search_interview_questions`, `dw:get_question_frequency`,
-`dw:get_interview_document` and `dw:match_candidates`. A `dw:` tool is allowed here only for finding a code or reading; every change still uses a
-`marketing_` tool of this server. The data-warehouse copy can lag the live system by a minute or so and has no per-user visibility rules; its
-`dw:search_candidates` has no `current_status` or `lead` filter (read a candidate's progress with `marketing_get_candidate` and a `position_code`
-instead). If the `data-warehouse` plugin is not connected, say so and ask the user to connect it; never replace it with REST, SQL or scripts.
+Lookups are no longer served by this server's `marketing_` query tools. Read them from the `data-warehouse` MCP server (read-only; this skill
+writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each tool needs its own permission; a tool the user lacks is rejected.
+
+| Area | Tools |
+| --- | --- |
+| People | `dw:list_people`, `dw:get_person`, `dw:get_person_options` |
+| Candidates | `dw:search_candidates`, `dw:get_candidate`, `dw:list_candidate_notes`, `dw:list_candidate_options` |
+| Positions | `dw:list_positions`, `dw:get_position`, `dw:list_vendors` |
+| Companies | `dw:list_companies`, `dw:get_company` |
+| Vendor AMs | `dw:list_vendor_ams` |
+| Submissions | `dw:list_submissions`, `dw:get_submission` |
+| Offers | `dw:list_offers`, `dw:get_offer`, `dw:offer_options` |
+| Interviews | `dw:list_interviews`, `dw:get_interview`, `dw:list_interview_options` |
+| On-call | `dw:list_on_call_schedule` |
+| Recruiting history | `dw:get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters) |
+| Interview questions | `dw:search_interview_questions`, `dw:get_question_frequency`, `dw:get_interview_document` (skill `interview-question-search`) |
+| Matching | `dw:match_candidates` (skill `candidate-matching`) |
+
+`hello` and `ping` only check the connection.
+
+**Use a `dw:` tool for** finding a code, listing, searching and plain reads. **Stay on the `marketing_` tool for** the `version` of a record you are
+about to change, the read-back after a write (the copy lags by about a minute), and what the warehouse does not hold: audit history (`*_history`),
+interview slots, assignable AMs and trainers (Authsome), attachment and resume download links, consultant-form status, the interview overview and
+other statistics (metrics service), and the search helpers of the create flows. `dw:search_candidates` has no `current_status` or `lead` filter:
+read a candidate's progress with `marketing_get_candidate_detail` and a `position_code`.
+
+If a `dw:` tool is missing, the user lacks its permission, or its schema differs from what the references describe, stop and report the gap;
+never replace it with REST, SQL or a script.

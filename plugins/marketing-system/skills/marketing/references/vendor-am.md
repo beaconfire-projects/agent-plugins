@@ -6,7 +6,7 @@ An AM sees the data of the vendors they are assigned to; admins and managers see
 
 ## Look up
 
-`marketing_list_vendor_ams(q?)` returns every vendor (newest first) with `client_count` and its `ams` (`person_code`, `name`, `email`). `q` matches vendor name or code, or an AM's name or email. A vendor with an empty `ams` has no AM: only managers and admins can see its data. Use the returned `vendor_code` (`COM-nnnnnn`) when assigning; never invent codes. Resolve ambiguous vendor names with the user.
+For a plain look-up use `dw:list_vendor_ams(q?)` (read-only copy, may lag a minute; needs the `marketing.vendor_am::read` permission). Before and after a write use the live `marketing_list_vendor_ams(q?)`. Either returns every vendor (newest first) with `client_count` and its `ams` (`person_code`, `name`, `email`). `q` matches vendor name or code, or an AM's name or email. A vendor with an empty `ams` has no AM: only managers and admins can see its data. Use the returned `vendor_code` (`COM-nnnnnn`) when assigning; never invent codes. Resolve ambiguous vendor names with the user.
 
 ## Assign (batch)
 

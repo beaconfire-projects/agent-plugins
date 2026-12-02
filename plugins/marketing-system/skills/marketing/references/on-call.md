@@ -14,7 +14,7 @@
 
 ## 前置条件和权限
 
-- **查看**（`marketing_list_on_call_schedule`）：所有登录用户都能用。
+- **查看**（`dw:list_on_call_schedule`，只读，数据有约一分钟延迟）：持有 `marketing.on_call::read` 权限的用户都能用。修改前后要看**实时值**时用 `marketing_list_on_call_schedule`。
 - **修改和清除**（`marketing_set_on_call_week`、`marketing_clear_on_call_week`）：token 的角色代码必须含 `admin` 或 `trainer`；其他人这两个工具不在工具列表里。此时直接说明权限不足并停止，不要找别的办法。
 - 值班人必须是 Authsome 里**持有 trainer 角色**的在职成员，用**登录邮箱**指定，不接受姓名；不要凭姓名猜邮箱。邮箱不确定时，先向用户确认，或让用户在网页 Settings 里选。
 
@@ -28,7 +28,7 @@
 
 ### 查看
 
-1. `marketing_list_on_call_schedule(date_from?, date_to?)`：不传日期返回本周；两个日期都传时，返回和这个区间重叠的所有周，区间最长约 800 天。
+1. `dw:list_on_call_schedule(date_from?, date_to?)`：参数和返回见 [query/on-call.md](query/on-call.md)。不传日期返回本周；两个日期都传时，返回和这个区间重叠的所有周，区间最长约 800 天。
 2. 返回的每一项有 `week_start`、`week_end`、`primary`（`email`、`name`）、`secondary`（可为 null）、`note`。
 
 ### 修改（先查、再确认、再写）

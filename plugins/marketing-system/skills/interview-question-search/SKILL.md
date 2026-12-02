@@ -29,7 +29,7 @@ holds a replicated copy, so a document fetched a moment ago may not be here yet.
 1. **Search.** `q` is literal text. `query_text` ranks by meaning (for example "kafka consumer lag"); it sends only that text, with emails,
    URLs and phone numbers removed, to OpenAI. Combine with `question_type` (`code` / `non_code`), `tech` (text in the position's tech family
    or stack), `round_type`, `candidate_code`, `date_from` / `date_to`, and `vendor` / `client` / `position` company or position codes.
-   Look up an unknown code first with `list_vendors`, `list_companies` or `list_positions` (see `marketing-query`); never guess one.
+   Look up an unknown code first with `list_vendors`, `list_companies` or `list_positions` (see the `marketing` skill's [query references](../marketing/references/query/positions-companies.md)); never guess one.
 2. **Read `mode` and `notes`.** `semantic` = ranked by similarity (only questions that already have an embedding take part). `keyword` =
    filter matches, newest interview first. If the embedding service was unavailable the tool falls back to keyword and explains it in
    `notes`; tell the user the ranking is not semantic in that case.

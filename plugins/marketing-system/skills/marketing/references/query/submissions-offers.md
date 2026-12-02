@@ -19,4 +19,4 @@ Tools: `list_submissions`, `get_submission`; `list_offers`, `get_offer`, `offer_
   and actual last day), work location, offboarding status / reason / next step, and the cancellation (`cancel_party` Candidate or Company,
   reason, time). Offboarding free-text notes are not returned. `offer_options` lists the statuses and the offboarding values in use.
 
-Offer **history, creation, dates and cancellation** are in the `marketing-system` plugin.
+Offer **history, creation, dates and cancellation** are in the [Offer](../offer.md) and [Offer lifecycle](../offer-lifecycle.md) workflows (`marketing_*` tools).
