@@ -17,7 +17,6 @@ Inputs: `position_code`, `jd_text`, `interview_questions`, `interview_ids`, `inc
 No other tool qualifies for this skill, including:
 
 - staffing-only tools and tools without the `marketing` tag, even if their names begin `marketing_`;
-- the data-warehouse plugin's `match_candidates`, `ingest_resumes` and `get_candidate_history`;
 - REST, SQL or scripts that rank people or read the vector tables directly.
 
 Reading a person, checking a resume upload, sending the Consultant form, or looking up a position uses tools that belong to the `marketing` skill and its own [tool boundary](../../marketing/references/tool-boundary.md); do not call them from here as a substitute for a missing matching tool. If the tool is missing, its tags cannot be verified, or its schema differs, stop and report the capability gap; never replace it with another tool, REST, SQL or a script.

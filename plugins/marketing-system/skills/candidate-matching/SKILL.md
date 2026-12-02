@@ -5,7 +5,7 @@ description: Recommend up to five candidates from the Marketing pool (In Marketi
 
 # Candidate matching
 
-Use only the connected `marketing-system` MCP tool `marketing_match_candidates`, as listed in the [verified tool boundary](references/tool-boundary.md). Its decorator `tags` must contain `marketing` (it declares `marketing` and `candidate-matching`, source `modules/marketing/mcp/candidate_matching.py`): a name prefix or module directory is not proof, so verify the tag on the connected deployment. Do not use staffing-only tools, the data-warehouse plugin, REST, SQL or scripts to rank candidates. If the tool is missing, its tags cannot be verified, or its schema differs, stop and report the capability gap.
+Use only the connected `marketing-system` MCP tool `marketing_match_candidates`, as listed in the [verified tool boundary](references/tool-boundary.md). Its decorator `tags` must contain `marketing` (it declares `marketing` and `candidate-matching`, source `modules/marketing/mcp/candidate_matching.py`): a name prefix or module directory is not proof, so verify the tag on the connected deployment. Do not use staffing-only tools, REST, SQL or scripts to rank candidates. If the tool is missing, its tags cannot be verified, or its schema differs, stop and report the capability gap.
 
 Other Marketing work (reading a candidate, creating a submission, checking a resume upload) belongs to the `marketing` skill; this skill only produces the shortlist.
 
