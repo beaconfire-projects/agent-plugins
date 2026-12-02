@@ -49,5 +49,5 @@ If the PUT itself fails (for example 403 after the URLs expired), start again fr
 - Never ask for, display or log resume content, SSN or other form answers; the tools do not return them.
 - The form answers overwrite existing candidate data by design (business decision); there is no review step. Warn the user that a submission replaces the candidate's current phone, email, address, work authorization and education.
 - A `422 invalid_answers` style error comes from the candidate-facing page, not from these tools.
-- Do not use this workflow to change marketing status or submit the candidate. Running candidate matching is a separate skill (`candidate-matching`, tool `marketing_match_candidates`, needs `candidate::view`).
+- Do not use this workflow to change marketing status or submit the candidate. Running candidate matching is a separate skill (`candidate-matching` in the `data-warehouse` plugin, tool `match_candidates`).
 - Deleting a resume, downloading the original file and aborting an upload are web-only: there is no tool for them.

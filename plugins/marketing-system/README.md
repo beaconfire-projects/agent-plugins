@@ -1,6 +1,6 @@
 # marketing-system
 
-连接 Beaconfireinc Marketing System 的 MCP 服务（`https://api-marketing-mcp.beaconfireinc.com/mcp`），并提供 `marketing` 和 `staffing` Skills，用来对 Staffing（Meta Data Center 招聘流程）的数据做受控修改。目前只有生产环境（没有 dev 环境），所以只提供正式版插件 `marketing-system`。
+连接 Beaconfireinc Marketing System 的 MCP 服务（`https://api-marketing-mcp.beaconfireinc.com/mcp`），并提供 `marketing` 和 `staffing` Skills，用来对 Staffing（Meta Data Center 招聘流程）的数据做受控修改。同一个插件还连接 Beaconfireinc Data Warehouse 的只读 MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），提供 `marketing-query`、`interview-question-search`、`candidate-matching` 三个只读 Skills：查询人员、候选人、岗位、公司、Submission、面试、Offer、on-call 排班，检索面试题，按 JD 推荐候选人；所有修改仍走 `marketing` / `staffing`。目前只有生产环境（没有 dev 环境），所以只提供正式版插件 `marketing-system`。
 
 ## 安装
 
@@ -12,6 +12,10 @@
 首次使用时按提示完成 Authsome 登录。账号必须已被分配系统登记的角色，否则所有工具返回 403（`No role assigned` / `Role not allowed`）；分配角色后需要重新登录才生效。
 
 ## 工具名与版本
+
+v0.46.0：**`data-warehouse` 并回本插件**:`.mcp.json` 增加 `data-warehouse` MCP 服务,新增 `marketing-query`、`interview-question-search`、`candidate-matching` 三个 Skills(独立的 `data-warehouse` 插件已删除,不需要再单独安装)。
+
+v0.44.0：**只读查询工具迁到 Data Warehouse MCP 服务（只读，工具名去掉 `marketing_` 前缀）**，本服务不再提供这 12 个工具：`marketing_search_candidates`、`marketing_list_people`、`marketing_list_positions`、`marketing_list_vendors`、`marketing_list_companies`、`marketing_list_offers`、`marketing_list_submissions`、`marketing_list_interviews`、`marketing_search_interview_questions`、`marketing_get_question_frequency`、`marketing_get_interview_document`、`marketing_match_candidates`；`candidate-matching` Skill 随之移到 `data-warehouse` 插件。所有写操作、以及要读 `version` / 历史 / 写入选项的读取（`marketing_get_candidate_detail`、`marketing_get_person`、`marketing_get_position`、`marketing_get_company`、`marketing_get_offer`、`marketing_get_interview`、`marketing_get_workspace_submission`、各 `*_options`、`marketing_list_vendor_ams`、`marketing_list_on_call_schedule`、`marketing_list_candidate_notes` 等）仍留在本服务。Skill 里写成 `dw:<名字>` 的是 `data-warehouse` 插件的工具：用它找编号、列表、搜索，数据是复制来的（可能落后一分钟左右）、没有按用户的可见范围限制，**不要用它读 `version`**。注意能力变化：`dw:search_candidates` 没有 `current_status`（按面试进度）和 `lead` 两个筛选，原来用它们找人的流程要改成 `marketing_get_candidate` 带 `position_code` 逐个读、统计走 `insights_*`、名单看网页。使用本插件的人需要同时安装 `data-warehouse` 插件，并在 Authsome 上拿到对应的 `::read` 权限。`customer` Skill 里查公司、岗位的提示也同步改用 `dw:list_companies`、`dw:list_positions`。
 
 v0.43.4：配套后端新增两个提醒工具 `customer_reminder_list`（列出我的提醒，按时间先后、带时区和状态）和 `customer_reminder_cancel`（取消一条提醒，列表里保留为已取消，日历事件不会被删）；路由把“我有哪些提醒”“取消那个提醒”送到列表工具。同时 `customer_get`、`customer_query`、推荐和查重的卡片里每条任职都带公司的 `company_roles` / `companyRoles`（vendor、client，没有就是空），页面和回复里公司名旁可以显示 Vendor / Client 标记。skill 的工具清单从 30 个变成 32 个。请先发后端、再更新插件。
 
@@ -109,7 +113,7 @@ Interview Management 支持用人名、PER ID、邮箱/电话、Submission ID、
 
 ## 依赖的 MCP 工具
 
-`marketing_list_vendor_ams`、`marketing_assign_vendor_ams`、`marketing_unassign_vendor_ams`、`marketing_search_candidates`、`marketing_get_candidate`、`marketing_get_interview`、`marketing_list_interviews`、`marketing_update_interview`、`marketing_create_interview`、`marketing_list_offers`、`marketing_get_offer`、`marketing_get_offer_history`、`marketing_search_offer_submissions`、`marketing_preview_offer_submission`、`marketing_create_offer`、`marketing_update_offer`、`marketing_cancel_offer`、`marketing_undo_cancel_offer`、`marketing_offer_options`、`marketing_search_offer_po_vendors`、`marketing_get_candidate_detail`、`marketing_add_candidate`、`marketing_search_addable_people`、`marketing_get_workspace_submission`、`marketing_update_workspace_submission`、`marketing_reject_submission`、`marketing_reopen_submission`、`marketing_list_candidate_options`、`marketing_list_interview_options`、`marketing_list_slot_options`、`marketing_get_history`、`marketing_list_slots`、`marketing_create_slots`、`marketing_hold_slot`、`marketing_release_slot`、`marketing_cancel_slots`、`marketing_delete_interview`、`marketing_hold_slots`、`marketing_preview_mail_ingest`、`marketing_run_mail_ingest`、`marketing_get_mail_ingest_status`、`marketing_preview_chat_ingest`、`marketing_run_chat_ingest`、`marketing_get_chat_ingest_status`、`insights_list_metrics`、`insights_query`。
+`marketing_list_vendor_ams`、`marketing_assign_vendor_ams`、`marketing_unassign_vendor_ams`、`marketing_get_candidate`、`marketing_get_interview`、`marketing_update_interview`、`marketing_create_interview`、`marketing_get_offer`、`marketing_get_offer_history`、`marketing_search_offer_submissions`、`marketing_preview_offer_submission`、`marketing_create_offer`、`marketing_update_offer`、`marketing_cancel_offer`、`marketing_undo_cancel_offer`、`marketing_offer_options`、`marketing_search_offer_po_vendors`、`marketing_get_candidate_detail`、`marketing_add_candidate`、`marketing_search_addable_people`、`marketing_get_workspace_submission`、`marketing_update_workspace_submission`、`marketing_reject_submission`、`marketing_reopen_submission`、`marketing_list_candidate_options`、`marketing_list_interview_options`、`marketing_list_slot_options`、`marketing_get_history`、`marketing_list_slots`、`marketing_create_slots`、`marketing_hold_slot`、`marketing_release_slot`、`marketing_cancel_slots`、`marketing_delete_interview`、`marketing_hold_slots`、`marketing_preview_mail_ingest`、`marketing_run_mail_ingest`、`marketing_get_mail_ingest_status`、`marketing_preview_chat_ingest`、`marketing_run_chat_ingest`、`marketing_get_chat_ingest_status`、`insights_list_metrics`、`insights_query`。
 
 ## 说明
 

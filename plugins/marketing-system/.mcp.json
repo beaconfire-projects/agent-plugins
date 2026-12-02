@@ -3,6 +3,10 @@
     "marketing-system": {
       "type": "http",
       "url": "https://api-marketing-mcp.beaconfireinc.com/mcp"
+    },
+    "data-warehouse": {
+      "type": "http",
+      "url": "https://api-data-warehouse-system.beaconfireinc.com/mcp"
     }
   }
 }
