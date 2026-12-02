@@ -1,6 +1,6 @@
 # Delete an interview
 
-Tools: `dw:search_candidates`, `marketing_get_candidate`, `dw:list_interviews`, `marketing_delete_interview`.
+Tools: `marketing_search_candidates`, `marketing_get_candidate`, `marketing_list_interviews`, `marketing_delete_interview`.
 
 Deleting is **permanent**. Use it only for a record that was created from wrong data (a wrong email, a wrong legacy row, a person created twice). It is not the way to record that something did not happen: for an interview that did not take place set the result (Canceled, No-show, Need to Reschedule) instead, and for a candidate who dropped out set the status override (see `references/candidate.md`), and for an offer that was canceled (declined or rescinded) use the cancel workflow (see `references/offer.md`); offers cannot be deleted. If the user's wording could mean either ("remove", "get rid of"), ask which they mean before going further.
 
