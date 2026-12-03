@@ -23,7 +23,9 @@
 | `marketing_list_trainer_calendar(start, end, trainer?, group?, timezone?)` | 一个人、一个分组或全部人的日程 |
 | `marketing_find_available_trainers(start, end, group?, timezone?)` | 时间段内谁有空、谁忙、谁无法判断 |
 
-所有登录用户都能调用（只读）。事件的**标题、参会人和会议链接**只返回给 Admin、Trainer、AM Manager；其他角色拿到的是空值，结果里 `details_visible` 为 `false`。此时只报告"忙/闲"和时间，不要猜测事件内容，也不要说"系统不让看"之外的原因。
+只读。**只有 Admin、Trainer、AM Manager 能用这三个工具**（后端按角色代码判断）：其他角色（AM、HR、AA）的工具列表里没有它们，直接调用会被拒绝。这些角色能看到每个事件的标题、说明（`description`）、地点（`location`）、参会人和会议链接；`event_type` 是 Google 的事件类型（`workingLocation` 是 Office / Home 这类工作地点标记，不是日程；`outOfOffice`、`focusTime` 等），早期同步的事件可能为空。
+
+说明常常是很长的会议邀请正文，可能含会议密码：只在用户问到某个具体事件时才引用，且只摘要用户需要的部分，不要整段转发。
 
 ## 时间的写法
 
@@ -64,7 +66,7 @@
 ## 边界和隐私
 
 - 这些是内部同事的日历：只回答用户问的问题，不主动汇总某个人的行程、不推测他在做什么。
-- 没有权限看详情（`details_visible=false`）时，不要从时间长度、频率去猜会议性质。
+- 结果里 `details_visible` 为 `false` 时（正常情况下不会出现），只报告忙闲和时间，不要从时间长度、频率去猜会议性质。
 - 不要把查到的日程当成面试 Slot 或值班安排，也不要据此替用户去创建任何记录。
 - 日历是同步来的副本，不是实时的：刚在 Google 里加的会议可能还没出现，回答"有空"时可以说明"以同步数据为准"。
 
@@ -75,4 +77,4 @@
 - `More than one trainer matches ...`：把候选列给用户选。
 - `end must be after start` / `The range is limited to 62 days` / `Unknown time zone ...`：按提示改参数。
 - `trainer_calendar_query_failed`：读取失败，稍后重试一次；仍失败就如实告知，不要凭记忆回答谁有空。
-- 工具不在目录里：说明这个能力还没部署到当前环境，停止。
+- 工具不在目录里：可能是这个能力还没部署到当前环境，也可能是当前账号没有 Trainer 相关角色（Admin、Trainer、AM Manager）；如实说明这两种可能，停止，不要改用别的办法读日历。

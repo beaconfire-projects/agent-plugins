@@ -143,7 +143,7 @@ Source: `modules/marketing/mcp/on_call.py` (added 2026-11-24); each listed decor
 
 ## Trainer Calendar (3)
 
-Source: `modules/marketing/mcp/trainer_calendar.py` (added 2026-12-02); each listed decorator checked: tags `marketing`, `trainer-calendar`, read-only, no role rule (any signed-in user can call them). Event titles, attendees and meeting links are returned only to role codes `admin`, `trainer` or `am-manager`; the tools stay visible to everyone. See [Trainer Calendar](trainer-calendar.md).
+Source: `modules/marketing/mcp/trainer_calendar.py` (added 2026-12-02); each listed decorator checked: tags `marketing`, `trainer-calendar`, read-only, tool-level auth `TRAINER_CALENDAR_ACCESS` (role codes `admin`, `trainer` or `am-manager`), so other users do not see them. Event titles, descriptions, locations, attendees and meeting links are returned to those roles. See [Trainer Calendar](trainer-calendar.md).
 
 - `marketing_list_trainer_calendar_members`
 - `marketing_list_trainer_calendar`
