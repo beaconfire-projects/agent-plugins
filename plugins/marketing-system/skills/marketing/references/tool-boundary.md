@@ -16,7 +16,7 @@ Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `market
 
 ## Candidates (3)
 
-Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on the token permissions (`candidate::view`, `create`, `edit`, `note`, `delete`, `assign_am`), so a tool is only listed for a user who holds the matching permission; the four below need `view` (search, detail) or `create` (add, search addable people).
+Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on the token permissions, so a tool is only listed for a user who holds the matching permission; the four below need the read permission (search, detail) or the create permission (add, search addable people).
 
 - `marketing_add_candidate`
 - `marketing_search_addable_people`
@@ -26,7 +26,7 @@ Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22
 
 ## Consultant form and resume (5)
 
-Source: `modules/marketing/mcp/candidate_form.py`. Since 2026-11-22 these five are gated by token permissions too: `marketing_get_consultant_form_status` and `marketing_get_candidate_resume_status` need `candidate::view`, the other three need `candidate::edit` (they are no longer governed by role names). Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Consultant form and resume](consultant-form-resume.md).
+Source: `modules/marketing/mcp/candidate_form.py`. Since 2026-11-22 these five are gated by token permissions too: the two status tools need the read permission, the other three need the edit permission (they are no longer governed by role names). Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Consultant form and resume](consultant-form-resume.md).
 
 - `marketing_send_consultant_form_email`
 - `marketing_get_consultant_form_status`
@@ -38,7 +38,7 @@ These five were checked against their decorators in the local backend checkout; 
 
 ## Candidate attachments (5)
 
-Source: `modules/marketing/mcp/attachments.py` (added 2026-11-23). Gated by token permissions: `marketing_list_candidate_attachments` and `marketing_get_candidate_attachment_download_url` need `candidate::view`; the other three need `candidate::edit`. Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Candidate attachments](candidate-attachments.md).
+Source: `modules/marketing/mcp/attachments.py` (added 2026-11-23). Gated by token permissions: the list and download-link tools need the read permission; the other three need the edit permission. Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Candidate attachments](candidate-attachments.md).
 
 - `marketing_create_candidate_attachment_upload`
 - `marketing_complete_candidate_attachment_upload`

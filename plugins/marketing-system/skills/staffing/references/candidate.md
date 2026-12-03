@@ -2,7 +2,7 @@
 
 Tools: `dw:search_candidates`, `marketing_get_candidate_detail`, `marketing_get_candidate`, `marketing_list_candidate_options`, `marketing_add_candidate`, `marketing_search_addable_people`, `marketing_update_candidate`, the notes tools (`marketing_list_candidate_notes`, `marketing_add_candidate_note`, `marketing_update_candidate_note`, `marketing_delete_candidate_note`), the responsible-AM tools (`marketing_list_assignable_ams`, `marketing_assign_candidate_am`, `marketing_assign_candidates_am`, `marketing_unassign_candidate_am`) and `marketing_list_assignable_trainers`.
 
-**Which of these tools you see depends on the token's permissions, not on a role name** (the backend checks `candidate::view`, `candidate::create`, `candidate::edit`, `candidate::note`, `candidate::delete`, `candidate::assign_am`): reading and searching, the options and the trainer list need `view`; `marketing_add_candidate`, `marketing_search_addable_people` need `create`; `marketing_update_candidate` needs `edit`; writing and changing notes needs `note`; deleting a note needs `delete`; the responsible-AM tools need `assign_am`. A tool that is not in the list means the user was not granted that permission: say so and stop; never try another tool, REST or a script to get around it. The vendor scope below still applies on top of the permissions. Granting or changing permissions is done in Authsome, and the user must sign in again for a change to take effect.
+**Which of these tools you see depends on the token's permissions, not on a role name** (the backend checks read, create, edit, note, delete and assign-AM permissions separately): reading and searching, the options and the trainer list need the read permission; `marketing_add_candidate`, `marketing_search_addable_people` need create; `marketing_update_candidate` needs edit; writing and changing notes needs the note permission; deleting a note needs delete; the responsible-AM tools need assign-AM. A tool that is not in the list means the user was not granted that permission: say so and stop; never try another tool, REST or a script to get around it. The vendor scope below still applies on top of the permissions. Granting or changing permissions is done in Authsome, and the user must sign in again for a change to take effect.
 
 A candidate's data is in two places, and each has its own update tool:
 
@@ -69,7 +69,7 @@ Not editable anywhere on a candidate: offer status, start date and Current Statu
 
 A candidate can have several **responsible AMs** (the logins that maintain the candidate before a project); they decide who may edit the candidate when there is no offer. The candidate detail and every search row show them as `assigned_ams`; filter with `assigned_am` (login emails, or `Unassigned` for people nobody is responsible for).
 
-1. Needs `candidate::assign_am`. Read the choices with `marketing_list_assignable_ams` (active Authsome members; 503 means the list is unavailable, nothing else is affected). The email must be in that list.
+1. Needs the assign-AM permission. Read the choices with `marketing_list_assignable_ams` (active Authsome members; 503 means the list is unavailable, nothing else is affected). The email must be in that list.
 2. One candidate: `marketing_assign_candidate_am(code, email)`; take one off with `marketing_unassign_candidate_am(code, email)` (works even when the person left Authsome). Assigning someone already assigned changes nothing.
 3. Many candidates, one AM: `marketing_assign_candidates_am(codes, email)`, at most 500 IDs per call; IDs that do not exist, that you cannot see or that are not candidates are listed and skipped; repeating it is safe. To give every unassigned candidate an AM, search with `assigned_am: ["Unassigned"]`, show the count, confirm, then assign in batches.
 4. Confirm the AM and the candidate(s) before writing; report the result's `assigned_ams` (or the skipped list).
@@ -86,4 +86,4 @@ Notes are a comment record on the candidate. List them with `marketing_list_cand
 
 - Do not send unknown fields; the tools reject them.
 - Do not bulk-edit several candidates from one confirmation; confirm each candidate separately.
-- Deleting a candidate (or turning a Bench person back into a non-candidate) is not available here: it needs `candidate::delete` and is done in the web back office only. For an interview created from wrong data use `references/delete.md`; offers are canceled, not deleted (`references/offer.md`).
+- Deleting a candidate (or turning a Bench person back into a non-candidate) is not available here: it needs the delete permission and is done in the web back office only. For an interview created from wrong data use `references/delete.md`; offers are canceled, not deleted (`references/offer.md`).
