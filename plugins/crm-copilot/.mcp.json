@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "crm-copilot": {
-      "type": "http",
-      "url": "https://crm-copilot.beaconfireinc.com/mcp"
-    }
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "marketing-data-warehouse": {
-      "type": "http",
-      "url": "https://marketing-data-warehouse.beaconfireinc.com/mcp"
-    }
-  }
-}
