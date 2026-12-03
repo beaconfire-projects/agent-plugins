@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.48.0：版本升级,内容同 v0.46.0(`data-warehouse` MCP 并入本插件)。
+
 v0.46.0：**`data-warehouse` 并回本插件**:`.mcp.json` 增加 `data-warehouse` MCP 服务,`marketing` Skill 的查询(找编号、列表、搜索、值班)统一改用 DW 的只读工具(参考页在 `references/query/`),需要 `version` 的读和写之后的回读仍用 `marketing_*`;新增 `interview-question-search`、`candidate-matching` 两个只读 Skills(独立的 `data-warehouse` 插件已删除,不需要再单独安装)。
 
 v0.44.0：**只读查询工具迁到 Data Warehouse MCP 服务（只读，工具名去掉 `marketing_` 前缀）**，本服务不再提供这 12 个工具：`marketing_search_candidates`、`marketing_list_people`、`marketing_list_positions`、`marketing_list_vendors`、`marketing_list_companies`、`marketing_list_offers`、`marketing_list_submissions`、`marketing_list_interviews`、`marketing_search_interview_questions`、`marketing_get_question_frequency`、`marketing_get_interview_document`、`marketing_match_candidates`；`candidate-matching` Skill 随之移到 `data-warehouse` 插件。所有写操作、以及要读 `version` / 历史 / 写入选项的读取（`marketing_get_candidate_detail`、`marketing_get_person`、`marketing_get_position`、`marketing_get_company`、`marketing_get_offer`、`marketing_get_interview`、`marketing_get_workspace_submission`、各 `*_options`、`marketing_list_vendor_ams`、`marketing_list_on_call_schedule`、`marketing_list_candidate_notes` 等）仍留在本服务。Skill 里写成 `dw:<名字>` 的是 `data-warehouse` 插件的工具：用它找编号、列表、搜索，数据是复制来的（可能落后一分钟左右）、没有按用户的可见范围限制，**不要用它读 `version`**。注意能力变化：`dw:search_candidates` 没有 `current_status`（按面试进度）和 `lead` 两个筛选，原来用它们找人的流程要改成 `marketing_get_candidate` 带 `position_code` 逐个读、统计走 `insights_*`、名单看网页。使用本插件的人需要同时安装 `data-warehouse` 插件，并在 Authsome 上拿到对应的 `::read` 权限。`customer` Skill 里查公司、岗位的提示也同步改用 `dw:list_companies`、`dw:list_positions`。
