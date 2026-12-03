@@ -13,7 +13,7 @@
 
 ## 工具名与版本
 
-v0.48.0：版本升级,内容同 v0.46.0(`data-warehouse` MCP 并入本插件)。
+v0.48.0：版本升级,内容含 v0.47.0 的培训师日历查询和 v0.46.0(`data-warehouse` MCP 并入本插件)。
 
 v0.46.0：**`data-warehouse` 并回本插件**:`.mcp.json` 增加 `data-warehouse` MCP 服务,`marketing` Skill 的查询(找编号、列表、搜索、值班)统一改用 DW 的只读工具(参考页在 `references/query/`),需要 `version` 的读和写之后的回读仍用 `marketing_*`;新增 `interview-question-search`、`candidate-matching` 两个只读 Skills(独立的 `data-warehouse` 插件已删除,不需要再单独安装)。
 
