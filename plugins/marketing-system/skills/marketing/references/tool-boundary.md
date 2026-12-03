@@ -1,6 +1,6 @@
 # Verified tool boundary
 
-The combined capability contract lists **64 tools** (companies 5, candidates 3, consultant form and resume 5, candidate attachments 5, positions/vendors 5, Vendor AMs 3, On-Call Schedule 3, submissions 10, offers 10, people 7, interviews 7, interview questions 1). The 52 entries that existed before the candidate change were individually rechecked against their actual decorators in the local backend checkout for this documentation change. This is source-contract verification, not a claim that the connected deployment has these tools. The four candidate tools were checked against the deployed backend (image 0.1.0-169): their tags include `marketing`; local declarations alone do not establish deployed availability. Allow only tools whose actual decorator tags include `marketing`. The connected deployment must expose the matching schema; stop on missing tools, unverified tags or incompatible schemas. This list does not authorize future tools solely because their names look similar.
+The combined capability contract lists **67 tools** (companies 5, candidates 3, consultant form and resume 5, candidate attachments 5, positions/vendors 5, Vendor AMs 3, On-Call Schedule 3, Trainer Calendar 3, submissions 10, offers 10, people 7, interviews 7, interview questions 1). The 52 entries that existed before the candidate change were individually rechecked against their actual decorators in the local backend checkout for this documentation change. This is source-contract verification, not a claim that the connected deployment has these tools. The four candidate tools were checked against the deployed backend (image 0.1.0-169): their tags include `marketing`; local declarations alone do not establish deployed availability. Allow only tools whose actual decorator tags include `marketing`. The connected deployment must expose the matching schema; stop on missing tools, unverified tags or incompatible schemas. This list does not authorize future tools solely because their names look similar.
 
 Source paths below are code provenance under `backend/app/`, not runtime calls or relative file links.
 
@@ -141,6 +141,14 @@ Source: `modules/marketing/mcp/on_call.py` (added 2026-11-24); each listed decor
 - `marketing_set_on_call_week`
 - `marketing_clear_on_call_week`
 
+## Trainer Calendar (3)
+
+Source: `modules/marketing/mcp/trainer_calendar.py` (added 2026-12-02); each listed decorator checked: tags `marketing`, `trainer-calendar`, read-only, no role rule (any signed-in user can call them). Event titles, attendees and meeting links are returned only to role codes `admin`, `trainer` or `am-manager`; the tools stay visible to everyone. See [Trainer Calendar](trainer-calendar.md).
+
+- `marketing_list_trainer_calendar_members`
+- `marketing_list_trainer_calendar`
+- `marketing_find_available_trainers`
+
 ## Explicit exclusions
 
 Staffing options, candidate update / responsible-AM / note / history tools (not part of any workflow in this skill), Slot, legacy ONB/offboarding, old submission, generic history, ingest, other delete and staffing-only position-management tools do not qualify merely because their names begin `marketing_`. Insights/statistics are outside this boundary. Do not load staffing or call REST/SQL/scripts to bypass a missing marketing capability. Person and Interview tools listed above qualify because their decorators explicitly include `marketing`, despite their source module name.
@@ -170,7 +178,7 @@ writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each 
 `hello` and `ping` only check the connection.
 
 **Use a `dw:` tool for** finding a code, listing, searching and plain reads. **Stay on the `marketing_` tool for** the `version` of a record you are
-about to change, the read-back after a write (the copy lags by about a minute), and what the warehouse does not hold: audit history (`*_history`),
+about to change, the read-back after a write (the copy lags by about a minute), and what the warehouse does not hold: trainer calendars (the three Trainer Calendar tools above are the only way to read them), audit history (`*_history`),
 interview slots, assignable AMs and trainers (Authsome), attachment and resume download links, consultant-form status, the interview overview and
 other statistics (metrics service), and the search helpers of the create flows. `dw:search_candidates` has no `current_status` or `lead` filter:
 read a candidate's progress with `marketing_get_candidate_detail` and a `position_code`.
