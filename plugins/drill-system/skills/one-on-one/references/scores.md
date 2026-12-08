@@ -1,0 +1,8 @@
+# Weekly scores
+
+1. `get_week_scores(batch_id, week_no?, person_id?)` for the current values (communication, behavior, tech, comments, the week's Trainer, the trainee's AM).
+2. Levels are `EXCELLENT`, `GOOD`, `AVERAGE`, `POOR`, `BAD`; an empty string clears a field.
+3. Preview the changed fields only, then `drill_set_week_score(batch_id, person_id, week_no, side, ...)`:
+   - `side = TRAINER`: the Trainer assigned for that week; writes communication, behavior, tech and comment.
+   - `side = AM`: the trainee's AM or one of the AM's DMs; writes communication, behavior and comment (no tech). Pass `operator_person_id` = the caller's own `master.person.id` (look it up with the people tools by the caller's name or email; ask the user if it is not unique).
+4. Only the fields you pass change; comments are up to 4000 characters.

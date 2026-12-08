@@ -19,6 +19,20 @@
         "interviews",
         "onboarding"
       ]
+    },
+    {
+      "name": "drill-system",
+      "source": "./plugins/drill-system",
+      "description": "Connect Claude Code to the Beaconfireinc Drill System write MCP and the read-only Data Warehouse MCP for Trainer and One-on-One work: batches and categories, trainee summary, attendance, weekly 1-on-1 scoring, decisions and ranking.",
+      "category": "integration",
+      "tags": [
+        "mcp",
+        "beaconfireinc",
+        "drill-system",
+        "trainer",
+        "one-on-one",
+        "attendance"
+      ]
     }
   ]
 }
