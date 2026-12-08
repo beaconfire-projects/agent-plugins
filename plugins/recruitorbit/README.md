@@ -3,7 +3,11 @@
 连接 RecruitOrbit 客资系统的 MCP 服务（`https://api-recruitorbit.beaconfireinc.com/mcp`），并提供 `leads` Skill：
 
 - **Recruiter**：查看分配给自己的客资，包括有联系方式的 Direct 客资（有邮箱）和没有联系方式的 LinkedIn 客资（在自己的 LinkedIn Project 里）；看概况、按类型 / 方向 / 等级列出、看单个客资详情和简历下载链接；在对话里确认后拒绝客资或设为稍后跟进。
+- **报表（两种角色都能用）**：已上 ATS 的客资名单（教育、工作经历、手机号是否为造的号、ATS ID、上传时间），LinkedIn 客资报表（所在 Project、联系状态、是否回复、最后一条消息、收到的 LinkedIn 简历），单个客资的 LinkedIn 聊天记录。recruiter 只看到自己的，管理员看到全部。
+- **页面**：让 Claude 做一个可以分享的名单页面（claude.ai Artifact）。页面不保存任何客资数据，谁打开就用谁自己的 RecruitOrbit 登录实时查询，支持筛选、搜索、分页、查看简历和聊天记录、导出 CSV。
 - **Admin**：只读查看任意 recruiter 的客资（按 recruiter、类型、方向、等级、分配时间列出，看单个客资详情，含联系方式），看每个 recruiter 手上的客资数量；查看和调整每个方向（DE、AI、Backend）的分配比例（例如 AI 2:2:1:1），先展示调整前后，明确确认后才保存。
+
+所有时间都是美东时间（America/New_York）：返回的时间带纽约时区偏移，日期筛选按美东自然日算，起止两天都包含在内。所有列表都支持分页（每页最多 100 条）和搜索（姓名、邮箱、手机、学校、专业、公司等）。
 
 只有生产环境。
 
@@ -27,19 +31,24 @@
 | 工具 | 说明 |
 | --- | --- |
 | `get_my_profile` | 当前 Recruiter 和待处理客资概况（按类型、等级、方向，最近的截止时间） |
-| `list_my_leads` | 我的客资列表，可按 `leadType`（`DIRECT` 有邮箱 / `LINKEDIN` 无邮箱）、`direction`、`grade` 筛选，`scope=all` 包含已关闭的 |
+| `list_my_leads` | 我的客资列表，可按 `leadType`（`DIRECT` 有邮箱 / `LINKEDIN` 无邮箱）、`direction`、`grade`、分配日期筛选，`q` 搜索，`scope=all` 包含已关闭的 |
 | `get_lead` | 单个客资详情：联系方式、教育、最近职位、技能、LinkedIn Project、简历文件名 |
-| `get_lead_resume` | 简历的临时下载链接 |
+| `get_lead_resume` | 简历的临时下载链接（管理员可取任意客资的） |
 | `list_reason_options` | 拒绝和稍后跟进的原因代码、允许的跟进月数 |
 | `reject_lead` | 拒绝一个客资，此人不再分配给任何人 |
 | `follow_up_lead` | 关闭客资并在 1 / 3 / 6 / 12 个月后重新可分配 |
 | `list_leads` | （admin，只读）所有或某个 recruiter（ID、邮箱或名字）的客资，可按类型、方向、等级、分配时间筛选，每行带 recruiter 和联系方式 |
 | `get_any_lead` | （admin，只读）任意一个客资的详情和所属 recruiter |
 | `lead_summary` | （admin，只读）每个 recruiter 手上的客资数量（按类型、方向），可加时间范围看期间分配了多少 |
+| `ats_leads_report` | （两种角色，只读）已上 ATS 的客资名单，含完整背景、造的号标记、ATS ID 和上传时间 |
+| `linkedin_leads_report` | （两种角色，只读）LinkedIn 客资报表：Project、联系状态、聊天条数、是否回复、最后一条消息、LinkedIn 简历 |
+| `get_lead_conversation` | （两种角色，只读）一个客资的 LinkedIn 聊天记录，分页 |
 | `get_distribution_policy` | （admin）各方向成员和权重 |
 | `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
 
 ## 版本
+
+v0.3.0：新增 `ats_leads_report`、`linkedin_leads_report`、`get_lead_conversation` 和可分享的实时名单页面；所有列表支持搜索（`q`）和分页（`hasMore`）；时间统一为美东时间，日期筛选按美东自然日。需要后端先部署对应版本。
 
 v0.2.0：新增管理员只读查询客资（`list_leads`、`get_any_lead`、`lead_summary`）。需要后端先部署对应版本。
 

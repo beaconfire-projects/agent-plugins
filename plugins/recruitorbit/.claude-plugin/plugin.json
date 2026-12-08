@@ -1,8 +1,8 @@
 {
   "name": "recruitorbit",
   "displayName": "Beaconfireinc RecruitOrbit Leads",
-  "version": "0.2.0",
-  "description": "Connect Claude to the RecruitOrbit lead system (MCP, Authsome sign-in). Recruiters look up the Leads assigned to them, both Direct Leads (with an email) and LinkedIn Leads (no email, in their LinkedIn Project): summary, lists by type, direction and grade, one Lead in full, the resume link, and reject or follow up a Lead after confirming in chat. Admins look up any Recruiter's Leads read only (lists by Recruiter, type, direction, grade and assignment time, one Lead in full, counts per Recruiter) and read and change the distribution weights of each direction (DE, AI, Backend), with the before and after shown and explicit confirmation.",
+  "version": "0.3.0",
+  "description": "Connect Claude to the RecruitOrbit lead system (MCP, Authsome sign-in). Recruiters look up and search the Leads assigned to them, both Direct Leads (with an email) and LinkedIn Leads (no email, in their LinkedIn Project): summary, paged lists by type, direction, grade and assigned date, one Lead in full, the resume link, the LinkedIn chat, and reject or follow up a Lead after confirming in chat. Both roles get the list of Leads uploaded to ATS and the LinkedIn Leads report (contact status, replies, resumes), and Claude can build a shareable page of either that queries RecruitOrbit live for whoever opens it. Admins look up any Recruiter's Leads read only and read and change the distribution weights of each direction (DE, AI, Backend). All times are US Eastern.",
   "author": {
     "name": "Beaconfire Engineering"
   },
@@ -14,6 +14,7 @@
     "leads",
     "recruiting",
     "distribution",
-    "oauth"
+    "oauth",
+    "reports"
   ]
 }

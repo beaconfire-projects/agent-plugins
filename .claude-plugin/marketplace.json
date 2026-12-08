@@ -37,7 +37,7 @@
     {
       "name": "recruitorbit",
       "source": "./plugins/recruitorbit",
-      "description": "Connect Claude to the RecruitOrbit lead system: Recruiters look up their own Leads (Direct Leads with an email and LinkedIn Leads without one), read one in full with the resume link, and reject or follow up a Lead after confirming; admins read and change the distribution weights of each direction.",
+      "description": "Connect Claude to the RecruitOrbit lead system: Recruiters look up and search their own Leads (Direct Leads with an email and LinkedIn Leads without one), read one in full with the resume link and LinkedIn chat, and reject or follow up a Lead after confirming; everyone gets the ATS upload list and the LinkedIn Leads report and can have Claude build a live, shareable page of either; admins read any Recruiter's Leads and read and change the distribution weights of each direction. Times are US Eastern.",
       "category": "integration",
       "tags": [
         "mcp",
