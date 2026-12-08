@@ -1,6 +1,6 @@
 # Decisions and ranking
 
-**Decisions** (`get_trainee_reviews(batch_id)` shows them with the display rank): `drill_set_decision(batch_id, person_id, which, decision?, comment?, operator_person_id?)`.
+**Decisions** (`dw:get_trainee_reviews(batch_id)` shows them with the display rank): `drill_set_decision(batch_id, person_id, which, decision?, comment?, operator_person_id?)`.
 - `which`: `TRAINER` (an assigned Trainer), `AM` (the trainee's AM or the AM's DMs; needs `operator_person_id`), `OVERALL` (either side).
 - `decision`: `STRONG_HIRE`, `HIRE`, `WEAK_HIRE`, `PROBATION`, `CAN_LET_GO`, `MUST_LET_GO`; empty string clears. Only the fields you pass change.
 

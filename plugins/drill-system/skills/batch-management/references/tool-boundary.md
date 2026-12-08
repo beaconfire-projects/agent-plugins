@@ -1,7 +1,24 @@
-# Tool inventory
+# Verified tool boundary
 
-Write (`drill-system`): `drill_create_batch`, `drill_update_batch`, `drill_create_batch_category`, `drill_update_batch_category`.
+Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
 
-Read (`data-warehouse`): `list_batch_categories`, `list_batches`, `get_batch_options`.
+## Writes: `drill-system` MCP (4)
 
-The write tools forward to the training service; they do not write the teaching tables. Whether the caller may use them is decided by the server.
+Source: `modules/attendance/mcp/batch_tools.py`; decorator tags `drill`, `batch`.
+
+- `drill_create_batch`
+- `drill_update_batch`
+- `drill_create_batch_category`
+- `drill_update_batch_category`
+
+They forward to the training service's whitelisted batch-command endpoints (the signed-in user's login email is sent as the operator). They do **not** write the teaching tables or the audit table, and drill never touches the training Mongo. Whether the caller may use them is decided by the server; a tool the user cannot use is not in the tool list.
+
+## Reads: `data-warehouse` MCP (3)
+
+Source: `modules/batches/mcp/tools.py` in the warehouse backend; tags `teaching`, `batch`; permission `dw.batch::read`. Written `dw:<name>` in the references.
+
+- `dw:list_batch_categories`
+- `dw:list_batches`
+- `dw:get_batch_options`
+
+The data is a copy of the marketing tables `master.batch_categories` and `master.batches`, filled from the training service, and lags about a minute. Details: [Query: batches](query/batches.md).
