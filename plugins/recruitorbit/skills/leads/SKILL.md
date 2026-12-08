@@ -1,6 +1,6 @@
 ---
 name: leads
-description: Use the connected RecruitOrbit MCP server (`recruitorbit`) for a Recruiter's own Leads (客资) and for the distribution weights of each direction. Recruiters - what is waiting for me, how many Leads I have, list my Leads (all, only Direct Leads with an email / 有联系方式, or only LinkedIn Leads without an email / 没有联系方式, by direction DE / AI / Backend or by grade A / B / C, open or including closed), one Lead in full (contact, education, positions, skills, LinkedIn Project), the resume download link, and reject a Lead or put it back for a later follow-up (拒绝 / 稍后跟进) after the Recruiter confirms in chat. Admins - show the distribution weights of each direction and change them (for example AI 2:2:1:1, 调整方向比例 / 分配比例), with the before and after shown and explicit confirmation. Not for Candidates of the Marketing system (use the marketing-system plugin).
+description: Use the connected RecruitOrbit MCP server (`recruitorbit`) for a Recruiter's own Leads (客资) and for the distribution weights of each direction. Recruiters - what is waiting for me, how many Leads I have, list my Leads (all, only Direct Leads with an email / 有联系方式, or only LinkedIn Leads without an email / 没有联系方式, by direction DE / AI / Backend or by grade A / B / C, open or including closed), one Lead in full (contact, education, positions, skills, LinkedIn Project), the resume download link, and reject a Lead or put it back for a later follow-up (拒绝 / 稍后跟进) after the Recruiter confirms in chat. Admins - look up any Recruiter's Leads read only (某个 recruiter 手上的客资, 每个人各有多少客资, 今天分出去了哪些, one Lead in full with contact details), and show or change the distribution weights of each direction (for example AI 2:2:1:1, 调整方向比例 / 分配比例) with the before and after shown and explicit confirmation. Not for Candidates of the Marketing system (use the marketing-system plugin).
 ---
 
 # RecruitOrbit Leads
@@ -11,7 +11,8 @@ Use only the tools of the connected `recruitorbit` MCP server. Do not call the R
 
 - A **Lead** is a person assigned to one Recruiter. Each tool call acts as the signed-in person; the server decides what they can see. A Recruiter sees only their own Leads. Another Recruiter's Lead, a closed one that cannot be acted on, or an unknown ID comes back as not found: say so, do not probe with other IDs.
 - Recruiter tools need the `recruiter` role and a Recruiter registered with the sign-in email. "does not have the Recruiter role" or "No active Recruiter is registered for this email" means the account is not set up as a Recruiter: tell the user to ask an admin; do not retry.
-- Admin tools (`get_distribution_policy`, `set_distribution_weights`) need the `admin` role. Without it the server says "does not have the admin role": tell the user, do not retry.
+- Admin tools (`list_leads`, `get_any_lead`, `lead_summary`, `get_distribution_policy`, `set_distribution_weights`) need the `admin` role. Without it the server says "does not have the admin role": tell the user, do not retry.
+- An admin is usually not a Recruiter: for an admin asking about Leads (their own question has no "my", or the Recruiter tools answer "does not have the Recruiter role"), use the admin Lead queries instead of the Recruiter tools.
 - Role changes take effect after signing in again (re-authenticate the connector).
 
 ## Lead types
@@ -33,6 +34,7 @@ Directions are `DE`, `AI`, `BACKEND` (Backend, formerly Java). Grades are `A` (b
 | One Lead in full | `get_lead(assignmentId)`; take the ID from a list, never guess it. To find a person by name, list the Leads and match the name; ask when several match. |
 | The resume | `get_lead_resume(assignmentId)`: a short-lived link. Give the link; do not download or summarize the file unless asked. |
 | Reject, or follow up later | [Reject and follow up](references/actions.md) |
+| Any Recruiter's Leads, counts per Recruiter, Leads assigned in a period (admin, read only) | [Admin Lead queries](references/admin-leads.md) |
 | Show or change direction weights (admin) | [Distribution weights](references/weights.md) |
 
 ## Rules
