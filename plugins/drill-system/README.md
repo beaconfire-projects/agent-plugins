@@ -34,5 +34,6 @@
 
 ## 版本
 
+v0.2.1：trainee-summary 加入只读工具 `drill_list_trainee_tag_options`（打标签时的建议标签）。
 v0.2.0：每个 Skill 增加 `references/query/`（DW 只读查询的参数、口径和注意事项）、查询规则和核对过的工具清单，读写边界和 `marketing-system` 保持一致。
 v0.1.0：首个版本，四个 Skills（batch-management、trainee-summary、attendance、one-on-one）。
