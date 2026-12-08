@@ -3,7 +3,7 @@
 连接 RecruitOrbit 客资系统的 MCP 服务（`https://api-recruitorbit.beaconfireinc.com/mcp`），并提供 `leads` Skill：
 
 - **Recruiter**：查看分配给自己的客资，包括有联系方式的 Direct 客资（有邮箱）和没有联系方式的 LinkedIn 客资（在自己的 LinkedIn Project 里）；看概况、按类型 / 方向 / 等级列出、看单个客资详情和简历下载链接；在对话里确认后拒绝客资或设为稍后跟进。
-- **Admin**：查看和调整每个方向（DE、AI、Backend）的分配比例（例如 AI 2:2:1:1），先展示调整前后，明确确认后才保存。
+- **Admin**：只读查看任意 recruiter 的客资（按 recruiter、类型、方向、等级、分配时间列出，看单个客资详情，含联系方式），看每个 recruiter 手上的客资数量；查看和调整每个方向（DE、AI、Backend）的分配比例（例如 AI 2:2:1:1），先展示调整前后，明确确认后才保存。
 
 只有生产环境。
 
@@ -19,7 +19,7 @@
 ## 权限
 
 - 查客资：Authsome 账号要有 `recruiter` 角色，并且登录邮箱在 RecruitOrbit 里登记为 Recruiter（分配设置页）。只能看到自己的客资。
-- 调比例：Authsome 账号要有 `admin` 角色。
+- 管理员查客资、调比例：Authsome 账号要有 `admin` 角色。管理员通常不是 recruiter，用「我的客资」类工具查不到，要用下面的管理员查询工具。
 - 角色变更后要重新登录（在 `/mcp` 里重新 Authenticate）才生效。
 
 ## 工具
@@ -33,9 +33,14 @@
 | `list_reason_options` | 拒绝和稍后跟进的原因代码、允许的跟进月数 |
 | `reject_lead` | 拒绝一个客资，此人不再分配给任何人 |
 | `follow_up_lead` | 关闭客资并在 1 / 3 / 6 / 12 个月后重新可分配 |
+| `list_leads` | （admin，只读）所有或某个 recruiter（ID、邮箱或名字）的客资，可按类型、方向、等级、分配时间筛选，每行带 recruiter 和联系方式 |
+| `get_any_lead` | （admin，只读）任意一个客资的详情和所属 recruiter |
+| `lead_summary` | （admin，只读）每个 recruiter 手上的客资数量（按类型、方向），可加时间范围看期间分配了多少 |
 | `get_distribution_policy` | （admin）各方向成员和权重 |
 | `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
 
 ## 版本
+
+v0.2.0：新增管理员只读查询客资（`list_leads`、`get_any_lead`、`lead_summary`）。需要后端先部署对应版本。
 
 v0.1.0：首个版本，接入 RecruitOrbit 客资 MCP（Recruiter 查自己的客资、拒绝和稍后跟进；Admin 查看和调整方向比例）。
