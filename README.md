@@ -1,9 +1,10 @@
 # Beaconfireinc Agent Plugins
 
-Beaconfireinc 内部 Claude Code 插件市场，当前只提供一个插件：
+Beaconfireinc 内部 Claude Code 插件市场，当前提供三个插件：
 
 - `marketing-system`：连接 Beaconfireinc Marketing System MCP 服务和只读的 Data Warehouse MCP 服务，包含 `marketing`、`staffing`、`customer`、`interview-question-search`、`candidate-matching` 等 Skills。详见 [`plugins/marketing-system/README.md`](plugins/marketing-system/README.md)。
 - `training`：连接 Beaconfireinc Drill System 写入 MCP 和只读 Data Warehouse MCP，包含 `batch-management`、`trainee-summary`、`attendance`、`one-on-one` 等 Skills，查询走 DW、写入走 drill。详见 [`plugins/training/README.md`](plugins/training/README.md)。
+- `recruitorbit`：连接 RecruitOrbit 客资系统的 MCP 服务，包含 `leads` Skill（Recruiter 查自己的客资、拒绝和稍后跟进；Admin 查看和调整方向比例）。详见 [`plugins/recruitorbit/README.md`](plugins/recruitorbit/README.md)。
 
 `mgt`、`crm-copilot`、`crm-copilot-dev`、`crm-reminder-dev`、`marketing-data-warehouse`、`marketing-data-warehouse-dev` 已下线并从仓库删除（Data Warehouse 的能力已并入 `marketing-system`，客户管理由 `marketing-system` 的 `customer` Skill 接管）。
 
