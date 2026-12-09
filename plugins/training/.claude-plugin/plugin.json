@@ -1,7 +1,7 @@
 {
   "name": "training",
   "displayName": "Beaconfireinc Training",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Connect Claude to the Beaconfireinc Drill System write MCP server and the read-only Data Warehouse MCP server for Trainer and One-on-One work: batches and categories, trainee profiles (tags, comments, exit status), attendance (manual or Zoom auto check-in), and weekly 1-on-1 meetings (Trainers, AMs, scores, decisions, ranking). Reads use the Data Warehouse tools, writes use the drill_* tools with a preview and confirmation. Works in chat and as the tool layer for artifact pages.",
   "author": {
     "name": "Beaconfire Engineering"
