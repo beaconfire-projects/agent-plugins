@@ -2,7 +2,7 @@
   "mcpServers": {
     "drill-system": {
       "type": "http",
-      "url": "https://drill-system.beaconfireinc.com/mcp"
+      "url": "https://training-system.beaconfireinc.com/mcp"
     },
     "data-warehouse": {
       "type": "http",

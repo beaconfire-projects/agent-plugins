@@ -1,6 +1,6 @@
 # training
 
-连接 Beaconfireinc Drill System 的**写入** MCP 服务（`https://drill-system.beaconfireinc.com/mcp`，工具名 `drill_*`）和只读的 Data Warehouse MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），用于 Trainer / One-on-One 的日常操作，可在聊天里直接用，也可作为 Artifacts 页面的工具层。
+连接 Beaconfireinc Drill System 的**写入** MCP 服务（`https://training-system.beaconfireinc.com/mcp`，工具名 `drill_*`）和只读的 Data Warehouse MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），用于 Trainer / One-on-One 的日常操作，可在聊天里直接用，也可作为 Artifacts 页面的工具层。
 
 ## 分工（重要）
 
