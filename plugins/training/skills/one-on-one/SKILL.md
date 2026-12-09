@@ -1,13 +1,13 @@
 ---
 name: one-on-one
-description: Run the weekly One-on-One meetings of a batch. Reads (who meets whom this week, trainees without a Trainer, weekly scores, Trainer / AM / Overall decisions, ranking, trainees who left, AM-DM pairs) use the Data Warehouse tools; every change uses the verified drill_* tools of the drill-system MCP. Use for "who meets whom this week / which trainees have no trainer", "assign or change a trainee's trainer for week N", "set a trainee's AM", "score a trainee's week (Trainer or AM side)", "set the Trainer / AM / Overall decision", "show or change the ranking", "add or remove an AM-DM pair", "show scores, reviews or trainees who left". Every write follows read, preview and explicit confirmation. Not for batches, attendance or trainee profile work (use those skills).
+description: Run the weekly One-on-One meetings of a batch. Reads (who meets whom this week, trainees without a Trainer, weekly scores, Trainer / AM / Overall decisions, ranking, trainees who left, AM-DM pairs) use the Data Warehouse tools; every change uses the verified drill_* tools of the training MCP. Use for "who meets whom this week / which trainees have no trainer", "assign or change a trainee's trainer for week N", "set a trainee's AM", "score a trainee's week (Trainer or AM side)", "set the Trainer / AM / Overall decision", "show or change the ranking", "add or remove an AM-DM pair", "show scores, reviews or trainees who left". Every write follows read, preview and explicit confirmation. Not for batches, attendance or trainee profile work (use those skills).
 ---
 
 # One-on-One
 
 Each week of a batch (weeks start at 1) gives every active trainee one Trainer. Scores come from two sides, the assigned Trainer and the trainee's AM (or the AM's DMs). The weekly assignment also runs as a background job in drill, so a manual change is a correction.
 
-**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `drill-system` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
+**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `training` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
 
 ## Pick the workflow
 

@@ -15,7 +15,7 @@
 /plugin install training@beaconfireinc
 ```
 
-安装后在 MCP 面板中分别对 `drill-system` 和 `data-warehouse` 选择 **Authenticate** 完成 Authsome 登录。Token 由 Claude Code 管理，绝不能提交到仓库。DW 的 `dw.*::read` 权限码需要在 Authsome 里授予。
+安装后在 MCP 面板中分别对 `training` 和 `data-warehouse` 选择 **Authenticate** 完成 Authsome 登录。Token 由 Claude Code 管理，绝不能提交到仓库。DW 的 `dw.*::read` 权限码需要在 Authsome 里授予。
 
 ## Skills
 

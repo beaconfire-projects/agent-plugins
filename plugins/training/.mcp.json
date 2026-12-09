@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "drill-system": {
+    "training": {
       "type": "http",
       "url": "https://training-system.beaconfireinc.com/mcp"
     },

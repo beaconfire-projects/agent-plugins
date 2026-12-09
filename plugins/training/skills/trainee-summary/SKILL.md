@@ -1,13 +1,13 @@
 ---
 name: trainee-summary
-description: Look up and maintain trainee (学员) summary data. Reads (the trainees of a batch, who quit in week N, trainees with a tag, one trainee's batch history, Trainer comments, the audit log) use the Data Warehouse tools; every change uses the verified drill_* tools of the drill-system MCP. Use for "show the trainees of a batch / who quit in week N / trainees with tag X", "add or remove a tag", "add, edit or delete a trainer comment", "update a trainee's location or relocation preference", "upload or remove an avatar", "link a trainee to a teaching account", "mark a trainee as quit / filtered or undo it". Every write follows read, preview and explicit confirmation. Not for batches, attendance or weekly 1-on-1 scoring (use those skills).
+description: Look up and maintain trainee (学员) summary data. Reads (the trainees of a batch, who quit in week N, trainees with a tag, one trainee's batch history, Trainer comments, the audit log) use the Data Warehouse tools; every change uses the verified drill_* tools of the training MCP. Use for "show the trainees of a batch / who quit in week N / trainees with tag X", "add or remove a tag", "add, edit or delete a trainer comment", "update a trainee's location or relocation preference", "upload or remove an avatar", "link a trainee to a teaching account", "mark a trainee as quit / filtered or undo it". Every write follows read, preview and explicit confirmation. Not for batches, attendance or weekly 1-on-1 scoring (use those skills).
 ---
 
 # Trainee summary
 
 A trainee's batch membership is created by recruiting when an offer is signed; this skill only maintains the Summary data around it. Training status is not stored: the warehouse computes it from the recruiting offer pipeline.
 
-**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `drill-system` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
+**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `training` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
 
 ## Pick the workflow
 

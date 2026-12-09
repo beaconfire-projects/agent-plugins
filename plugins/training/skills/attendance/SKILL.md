@@ -1,13 +1,13 @@
 ---
 name: attendance
-description: Show and record trainee attendance. Reads (who attended on a date, the attendance grid of a batch, Zoom names, attendance comments) use the Data Warehouse tools; every change uses the verified drill_* tools of the drill-system MCP. Use for "who attended on a date / show the attendance grid of a batch", "mark someone present or absent", "check in from today's Zoom", "set or fix a trainee's Zoom name", "add, edit or delete an attendance comment". Trainers and admins; every write follows read, preview and explicit confirmation. Not for trainee profile or weekly 1-on-1 work (use those skills).
+description: Show and record trainee attendance. Reads (who attended on a date, the attendance grid of a batch, Zoom names, attendance comments) use the Data Warehouse tools; every change uses the verified drill_* tools of the training MCP. Use for "who attended on a date / show the attendance grid of a batch", "mark someone present or absent", "check in from today's Zoom", "set or fix a trainee's Zoom name", "add, edit or delete an attendance comment". Trainers and admins; every write follows read, preview and explicit confirmation. Not for trainee profile or weekly 1-on-1 work (use those skills).
 ---
 
 # Attendance
 
 Attendance has two kinds of record per trainee and day: `MANUAL` (a trainer saved it) and `AUTO` (matched from the Zoom meeting by the trainee's Zoom names). An automatic record is never removed by a manual one.
 
-**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `drill-system` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
+**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `training` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
 
 ## Pick the workflow
 

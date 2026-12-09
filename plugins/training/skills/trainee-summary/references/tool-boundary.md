@@ -2,7 +2,7 @@
 
 Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
 
-## Writes: `drill-system` MCP (13)
+## Writes: `training` MCP (13)
 
 Decorator tags `drill`, `trainee-summary`.
 

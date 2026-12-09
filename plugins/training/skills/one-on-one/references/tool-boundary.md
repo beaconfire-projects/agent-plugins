@@ -2,7 +2,7 @@
 
 Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
 
-## Writes: `drill-system` MCP (8)
+## Writes: `training` MCP (8)
 
 Decorator tags `drill`, `one-on-one`; access rules in `modules/one_on_one/mcp/policies.py`.
 
