@@ -1,4 +1,4 @@
-# drill-system
+# training
 
 连接 Beaconfireinc Drill System 的**写入** MCP 服务（`https://drill-system.beaconfireinc.com/mcp`，工具名 `drill_*`）和只读的 Data Warehouse MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），用于 Trainer / One-on-One 的日常操作，可在聊天里直接用，也可作为 Artifacts 页面的工具层。
 
@@ -12,7 +12,7 @@
 
 ```text
 /plugin marketplace add https://github.com/beaconfire-projects/agent-plugins
-/plugin install drill-system@beaconfireinc
+/plugin install training@beaconfireinc
 ```
 
 安装后在 MCP 面板中分别对 `drill-system` 和 `data-warehouse` 选择 **Authenticate** 完成 Authsome 登录。Token 由 Claude Code 管理，绝不能提交到仓库。DW 的 `dw.*::read` 权限码需要在 Authsome 里授予。
