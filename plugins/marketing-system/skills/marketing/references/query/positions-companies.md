@@ -12,7 +12,7 @@ Tools: `list_positions`, `get_position`, `list_vendors`; `list_companies`, `get_
   responsibilities, visa requirement, …), allowed interview rounds and the special requirements candidates answer. No notes or history.
 - `list_vendors`: every vendor with counts of clients, positions, candidates on a project (an open offer), submissions, interviews and open
   offers; vendors without positions are included.
-- `list_vendor_ams`: every vendor with its account managers and client count. In the Marketing System only admins and managers see this, so
-  share it deliberately.
+- `list_vendor_ams`: every vendor with its account managers and client count. It needs `dw.vendor_am::read`; share it
+  deliberately.
 
 Use these to turn a name into a code before filtering other tools by `vendor` / `client` / `position`.

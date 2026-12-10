@@ -2,7 +2,7 @@
 
 Tools: `insights_list_metrics`, `insights_query`. To find the **people** behind a number use `dw:search_candidates`, `dw:list_interviews` or `dw:list_offers`; to read one record use the lookup workflows.
 
-**Scope.** The numbers only include the vendors you can see: an AM sees the vendors they are responsible for, a manager or admin sees all of them. If a number looks too small or an expected row is missing, say that the figures are limited to the user's vendors instead of treating it as a data problem. If the tools answer that statistics are not available, the user has no vendor assigned yet: they should ask an admin.
+**Scope.** The tools need `dw.insights::read`. The numbers only include the vendors the user can see (the same data scope as submissions and interviews): an AM the vendors they are responsible for, an am-manager also those of their subordinates, scope All every vendor. If a number looks too small or an expected row is missing, say that the figures are limited to the user's vendors instead of treating it as a data problem. If the tools answer that statistics are not available, the user has no vendor in scope yet: they should ask whoever manages Vendor AMs.
 
 Use this workflow for "how many", "what share", "by level / visa / status / round", "per week / per month" and "compare". The numbers are computed by the metrics service (Cube), the single place where the counting rules live, and they match what the Staffing Dashboard shows. **Never count by paging through candidates or interviews yourself**: it is slow, it can miss rows, and it can drift from the Dashboard.
 
@@ -36,7 +36,7 @@ Use this workflow for "how many", "what share", "by level / visa / status / roun
 
 ### Vendor and Client questions (positions, submissions, candidates, offers)
 
-Only if `insights_list_metrics` shows `positions.*` and `submissions.*`; these are limited to Admin users, so for anyone else they are simply not in the list: say it is not available to them and do not try to work it out another way.
+Only if `insights_list_metrics` shows `positions.*` and `submissions.*`; if they are not in the list, say it is not available to the user and do not try to work it out another way.
 
 | The user asks | Use |
 | --- | --- |

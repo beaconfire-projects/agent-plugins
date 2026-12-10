@@ -24,7 +24,7 @@ Fill `CustomerDraft` from the message; field names accept camelCase or snake_cas
    - `NEED_MORE_INPUT` / `BLOCKED` with `issues` → ask the user only for those items, then rerun the precheck. Common issue codes: `CUSTOMER_TYPE_REQUIRED` (ask ICC or BANK), `ORGANIZATION_DOMAIN_REQUIRED` (first check with `dw:list_companies` or `marketing_check_company` whether the company already exists, also under another name or alias: an existing company needs no domain; only ask the user for the domain of a company that really is new, and never guess it), `ORGANIZATION_CONFIRMATION_REQUIRED` (several similar companies: show them and ask), `ADDRESS_NOT_FOUND` / `GEO_UNRESOLVED` (ask only which city and state or country it is; never ask for a street), `RELATION_CONFIRMATION_REQUIRED`, `INVALID_PHONE` / `INVALID_EMAIL` / `INVALID_DATE`, `IDENTITY_REQUIRED` (a name, phone or email is needed).
 3. Show the preview (customer, jobs, addresses, relations, interests, dates, resulting level, which companies will be created) and ask the user to save.
 4. User says an explicit save command → `customer_confirm(confirmation_id, confirmed=true, confirmation_text=<their words>, locale)`.
-5. Report `customerCode`, level and what was saved. Whoever created the customer (AM, AM Manager or Admin) is assigned as its AM automatically.
+5. Report `customerCode`, level and what was saved. Whoever created the customer is assigned as its AM automatically.
 6. If the user chose "create as a new customer" despite candidates, rerun `customer_create_precheck` and `customer_prepare_create` with `allow_new_customer=true`. Only then. Never save from a candidate list.
 
 ### Companies
@@ -32,7 +32,7 @@ Fill `CustomerDraft` from the message; field names accept camelCase or snake_cas
 The company is looked up first; an existing company is linked, never changed. A company that does not exist yet is created **at save time, in the same transaction, with no Vendor or Client role** (an AM sets the roles on the company later with the marketing company tools).
 
 - **`organization.domain` is required for a company that does not exist yet** (for example `acme.com`). Look it up or ask the user; never guess. The domain identifies the company and prevents duplicates. A company that already exists is found by name or alias and needs no domain.
-- Leave `organization.roles` empty. Pass `["client"]` or `["vendor"]` only when the user explicitly says the company is one. A Vendor needs the same permission as `marketing_create_company` (role code `am`, `admin` or `am-manager`); if the server refuses, report it and do not retry with another role.
+- Leave `organization.roles` empty. Pass `["client"]` or `["vendor"]` only when the user explicitly says the company is one. A Vendor needs the same permission as `marketing_create_company` (`dw.company::create`, plus the operator's own Person record); if the server refuses, report it and do not retry another way.
 - Several existing companies match the name: show them and let the user choose (`ORGANIZATION_CONFIRMATION_REQUIRED`).
 
 ### Addresses

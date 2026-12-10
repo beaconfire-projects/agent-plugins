@@ -4,9 +4,11 @@ The combined capability contract lists **67 tools** (companies 5, candidates 3, 
 
 Source paths below are code provenance under `backend/app/`, not runtime calls or relative file links.
 
+**Permission codes.** Every tool declares exactly one Authsome permission code `dw.<resource>::<action>` (`@mcp.tool(auth=...)`): a user without the code does not see the tool in the tool list and a call is rejected. Codes per group are given below; roles are configured in Authsome and are not part of this contract. If a needed tool is missing, say which code is missing and stop. Rows are further limited by the data scope (an AM: their own Vendors; an am-manager: own and subordinates' Vendors; scope All: every Vendor), see [Scope filters](scope-filters.md).
+
 ## Companies (5)
 
-Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `marketing`, `companies`.
+Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `marketing`, `companies`. Codes: `dw.company::read` (check, capabilities, get), `::create`, `::edit`.
 
 - `marketing_check_company`
 - `marketing_company_capabilities`
@@ -16,7 +18,7 @@ Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `market
 
 ## Candidates (3)
 
-Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on the token permissions, so a tool is only listed for a user who holds the matching permission; the four below need the read permission (search, detail) or the create permission (add, search addable people).
+Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on its permission code, so a tool is only listed for a user who holds it; the four below need `dw.candidate::read` (search, detail) or `dw.candidate::create` (add, search addable people). Other candidate tools: notes `::note` (deleting a note `::delete`), responsible AMs `::assign_am`, updates `::edit`.
 
 - `marketing_add_candidate`
 - `marketing_search_addable_people`
@@ -26,7 +28,7 @@ Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22
 
 ## Consultant form and resume (5)
 
-Source: `modules/marketing/mcp/candidate_form.py`. Since 2026-11-22 these five are gated by token permissions too: the two status tools need the read permission, the other three need the edit permission (they are no longer governed by role names). Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Consultant form and resume](consultant-form-resume.md).
+Source: `modules/marketing/mcp/candidate_form.py`. Since 2026-11-22 these five are gated by token permissions too: the two status tools need `dw.candidate::read`, the other three need `dw.candidate::edit`. Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Consultant form and resume](consultant-form-resume.md).
 
 - `marketing_send_consultant_form_email`
 - `marketing_get_consultant_form_status`
@@ -38,7 +40,7 @@ These five were checked against their decorators in the local backend checkout; 
 
 ## Candidate attachments (5)
 
-Source: `modules/marketing/mcp/attachments.py` (added 2026-11-23). Gated by token permissions: the list and download-link tools need the read permission; the other three need the edit permission. Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Candidate attachments](candidate-attachments.md).
+Source: `modules/marketing/mcp/attachments.py` (added 2026-11-23). All five need `dw.candidate::attachment` (the same code as the web; reading no longer needs only the candidate read code). Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Workflow: [Candidate attachments](candidate-attachments.md).
 
 - `marketing_create_candidate_attachment_upload`
 - `marketing_complete_candidate_attachment_upload`
@@ -50,13 +52,13 @@ These five were checked against their decorators in the local backend checkout; 
 
 ## Interview questions (1)
 
-Source: `modules/marketing/mcp/interview_questions.py`. Each listed decorator has tags `marketing`, `interview-questions`. Workflow: [Interview questions](interview-questions.md).
+Source: `modules/marketing/mcp/interview_questions.py`. Each listed decorator has tags `marketing`, `interview-questions`. Code: `dw.interview_questions::edit` (refresh). Workflow: [Interview questions](interview-questions.md).
 
 - `marketing_refresh_interview_questions`
 
 ## Submissions (10)
 
-Source: `modules/marketing/mcp/submissions.py`. Each listed decorator has tags `marketing`, `submissions`.
+Source: `modules/marketing/mcp/submissions.py`. Each listed decorator has tags `marketing`, `submissions`. Codes: `dw.submission::read` / `::create` / `::edit` (reject and reopen are `edit`).
 
 - `marketing_check_submission`
 - `marketing_create_submission`
@@ -72,7 +74,7 @@ Source: `modules/marketing/mcp/submissions.py`. Each listed decorator has tags `
 
 ## Offers (10)
 
-Source: `modules/marketing/mcp/offers.py`. Each listed decorator has tags `marketing`, `offers`.
+Source: `modules/marketing/mcp/offers.py`. Each listed decorator has tags `marketing`, `offers`. Codes: `dw.offer::read` / `::create` / `::edit` (cancel and undo are `edit`); which offer fields may be changed is decided by field permissions (`denied_fields` error).
 
 - `marketing_create_offer`
 - `marketing_get_offer`
@@ -87,7 +89,7 @@ Source: `modules/marketing/mcp/offers.py`. Each listed decorator has tags `marke
 
 ## People (7)
 
-Source: `modules/staffing/mcp/tools.py`. Tags: `marketing`, `people`.
+Source: `modules/staffing/mcp/tools.py`. Tags: `marketing`, `people`. Codes: `dw.person::read` / `::create` / `::edit` / `::delete` / `::import`.
 
 - `marketing_create_person`
 - `marketing_delete_person`
@@ -101,7 +103,7 @@ Source: `modules/staffing/mcp/tools.py`. Tags: `marketing`, `people`.
 
 ## Interviews (7)
 
-Source: `modules/staffing/mcp/tools.py`. Tags contain `marketing`, `interviews`; existing shared list/get/create/update/delete also retain `staffing` for compatibility.
+Source: `modules/staffing/mcp/tools.py`. Tags contain `marketing`, `interviews`; existing shared list/get/create/update/delete also retain `staffing` for compatibility. Codes: `dw.interview::read` / `::create` / `::edit` / `::delete`.
 
 - `marketing_search_interview_submissions`
 - `marketing_get_interview_submission`
@@ -115,7 +117,7 @@ Use the submission selector/context for per-position choices. No staffing option
 
 ## Positions and Vendor selection (5)
 
-Source: `modules/marketing/mcp/position_tools.py`; each listed decorator checked. Position tags: `marketing`, `positions`; Vendor list tags: `marketing`, `vendors`.
+Source: `modules/marketing/mcp/position_tools.py`; each listed decorator checked. Position tags: `marketing`, `positions`; Vendor list tags: `marketing`, `vendors`. Codes: `dw.position::read` (incl. JD parse and scope options) / `::create` / `::edit`.
 
 - `marketing_list_position_clients`
 - `marketing_get_position`
@@ -127,7 +129,7 @@ These names previously belonged to Staffing; require the deployed Marketing tags
 
 ## Vendor AMs (3)
 
-Source: `modules/marketing/mcp/vendor_ams.py`; each listed decorator checked: tags `marketing`, `vendors`, and the tool-level auth `VENDOR_AM_ACCESS` (role codes `admin` or `am-manager`), so other users do not see them. See [Vendor AMs](vendor-am.md).
+Source: `modules/marketing/mcp/vendor_ams.py`; each listed decorator checked: tags `marketing`, `vendors`, and the permission codes `dw.vendor_am::read` (list) / `dw.vendor_am::edit` (assign, unassign), so users without them do not see them. See [Vendor AMs](vendor-am.md).
 
 - `marketing_list_vendor_ams`
 - `marketing_assign_vendor_ams`
@@ -135,7 +137,7 @@ Source: `modules/marketing/mcp/vendor_ams.py`; each listed decorator checked: ta
 
 ## On-Call Schedule (3)
 
-Source: `modules/marketing/mcp/on_call.py` (added 2026-11-24); each listed decorator checked: tags `marketing`, `on-call`. `marketing_list_on_call_schedule` has no role rule (any signed-in user); the other two carry the tool-level auth `ON_CALL_MANAGE` (role codes `admin` or `trainer`), so other users do not see them. See [On-Call Schedule](on-call.md).
+Source: `modules/marketing/mcp/on_call.py` (added 2026-11-24); each listed decorator checked: tags `marketing`, `on-call`. `marketing_list_on_call_schedule` needs `dw.on_call::read`; the other two need `dw.on_call::edit`, so users without it do not see them. See [On-Call Schedule](on-call.md).
 
 - `marketing_list_on_call_schedule`
 - `marketing_set_on_call_week`
@@ -143,7 +145,7 @@ Source: `modules/marketing/mcp/on_call.py` (added 2026-11-24); each listed decor
 
 ## Trainer Calendar (3)
 
-Source: `modules/marketing/mcp/trainer_calendar.py` (added 2026-12-02); each listed decorator checked: tags `marketing`, `trainer-calendar`, read-only, tool-level auth `TRAINER_CALENDAR_ACCESS` (role codes `admin`, `trainer` or `am-manager`), so other users do not see them. Event titles, descriptions, locations, attendees and meeting links are returned to those roles. See [Trainer Calendar](trainer-calendar.md).
+Source: `modules/marketing/mcp/trainer_calendar.py` (added 2026-12-02); each listed decorator checked: tags `marketing`, `trainer-calendar`, read-only, permission code `dw.trainer_calendar::read`, so users without it do not see them. Event details (titles, descriptions, locations, attendees, meeting links) also need `dw.trainer_calendar::read_detail`. See [Trainer Calendar](trainer-calendar.md).
 
 - `marketing_list_trainer_calendar_members`
 - `marketing_list_trainer_calendar`
@@ -158,7 +160,7 @@ Only single Person/Interview deletion is included. There is no bulk delete, cand
 ## Data Warehouse read tools (`dw:<name>`)
 
 Lookups are no longer served by this server's `marketing_` query tools. Read them from the `data-warehouse` MCP server (read-only; this skill
-writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each tool needs its own permission; a tool the user lacks is rejected.
+writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each tool needs its `dw.<resource>::read` code (DW slot tools: `dw.slot::read`) and applies the same data scope and field permissions as the Marketing System; a tool the user lacks is not listed.
 
 | Area | Tools |
 | --- | --- |

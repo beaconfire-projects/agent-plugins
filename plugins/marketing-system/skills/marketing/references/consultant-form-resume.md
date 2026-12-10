@@ -10,7 +10,7 @@ Use this reference when the user wants to (1) email a candidate the one-time **C
 
 ## Prerequisites
 
-- The candidate must exist and be visible to the caller (otherwise `not_found`). **Permissions come from the token, not from a role name:** reading the form or resume status and sending the form email or uploading a resume are separate permissions. A tool that is not in the tool list means the user was not granted that permission: say so and stop. On top of that the caller must be allowed to edit this candidate (the same rule as editing candidate details: Admin/Manager, the assigned AM, or an AM of the offer's Vendor); otherwise `forbidden` with the reason. There is no special rule for HR any more: whether HR may do this depends only on the permissions Authsome grants them.
+- The candidate must exist and be visible to the caller (otherwise `not_found`). **Permissions come from the token, not from a role name:** the two status tools need `dw.candidate::read`; sending the form email and the resume upload tools need `dw.candidate::edit`. A tool that is not in the tool list means the user was not granted that code: say so and stop. On top of that the caller must be allowed to edit this candidate (the same rule as editing candidate details: with an open offer only the AMs of the offer's Vendor, otherwise the assigned AMs; the server decides and answers `forbidden` with the reason).
 - The candidate needs an email address (`no_email` otherwise): fix it through the candidate update workflow first; this skill does not edit contact data.
 - Sending needs the deployment's mail settings; `mail_not_configured` / `mail_failed` mean the email was **not** sent and the new link was canceled. Report it; do not retry in a loop.
 

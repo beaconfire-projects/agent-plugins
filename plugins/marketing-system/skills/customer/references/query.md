@@ -1,6 +1,6 @@
 # Query customers
 
-All tools here are read-only and only see customers the caller may see (assigned AM; Admin and AM Manager see all). Results are shown in chat as short cards: name, level, phones, emails, company and title, address, and for recommendations why it matched. Deleted customers are excluded unless `include_deleted` is set.
+All tools here are read-only and need `dw.customer::read` and only see customers the caller may see (assigned AM; an am-manager also their subordinates'; data scope All sees all). Results are shown in chat as short cards: name, level, phones, emails, company and title, address, and for recommendations why it matched. Deleted customers are excluded unless `include_deleted` is set.
 
 ## One named person ("查看 Provine", "look up Alice")
 

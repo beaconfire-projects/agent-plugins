@@ -8,7 +8,7 @@ Tools: `list_people`, `get_person`, `get_person_options`.
   from `get_person_options`; never invent a value. Newest person first; `page_size` up to 500.
 - `get_person(code)`: name, display name, contact emails and phones, birth date, YOE (whole years from the work start month), work
   authorizations, consultant information, HR fields (employment status, recruiter, POCs, W2 start, termination reason, WeCom ID) and the
-  current batch. No SSN, address or HR free-text notes.
+  current batch. SSN last 4, addresses and HR free-text notes come back only if the user's field permissions allow them.
 - For someone's recruiting-system history (applications, interviews, offer letters) use `get_recruiting_history(person_code)`.
 
 A person is not necessarily a candidate: `get_candidate` returns not found for people who are not Candidates. Contact data and birth dates are

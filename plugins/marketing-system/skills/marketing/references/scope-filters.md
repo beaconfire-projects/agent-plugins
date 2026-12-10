@@ -1,6 +1,6 @@
 # Scope options, filters and search (shared by every list tool)
 
-**What you may see.** Admin and Manager see every Vendor, Client and Position; an AM sees only the Vendors they are assigned to. Positions without a Primary Vendor are visible to Admin / Manager only. Every list and read tool applies this scope on the server, so never try to widen it.
+**Row scope (Authsome data scope).** An AM only sees and changes data of the Vendors they are assigned to (Vendor AM); an am-manager sees their own Vendors and those of their subordinate AMs (the Authsome org chart); users whose data scope is All see every Vendor. Positions without a Primary Vendor, and their submissions, interviews, slots and offers, are visible only with scope All. Every list, read and write tool applies this scope on the server (out of scope = `Not found`), so never try to widen it. Without `dw.position::view_all_types` a user only sees `fake` positions and their records.
 
 **Choices for filters.** Call `marketing_list_scope_options()` once: it returns the visible `positions` (code, title, vendor, client), `vendors` and `clients` (a client lists the `vendor_codes` it has positions under). Use these exact codes in filters. A code outside your scope returns an empty result, not an error.
 
