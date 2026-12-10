@@ -2,7 +2,7 @@
 
 Tools: `dw:get_week_scores`, `dw:get_trainee_reviews`, `dw:list_exited_trainees`. Permission `dw.trainee_one_on_one::read`; they only read.
 
-- `dw:get_week_scores(batch_id, week_no?, person_id?)`: per student and week the Trainer scores (communication, behavior, tech) and the AM-side scores (communication, behavior), with the week's Trainer name and the student's AM id and name. Omit `week_no` for all weeks, `person_id` for all students.
+- `dw:get_week_scores(batch_id, week_no?, trainee_candidate_id?)`: per student and week the Trainer scores (communication, behavior, tech) and the AM-side scores (communication, behavior), with the week's Trainer name and the student's AM id and name. Omit `week_no` for all weeks, `trainee_candidate_id` for all students.
 - `dw:get_trainee_reviews(batch_id)`: the Trainer, AM and Overall Decisions of the students currently on the roster, with the **display rank** (the roster numbered 1..n by stored rank, so students who quit leave no gap).
 - `dw:list_exited_trainees(batch_id)`: students who have assignment, score or review rows in the batch but are no longer on its roster (quit or fired), with the exit status, date and reason when the Summary knows them.
 
