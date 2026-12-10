@@ -13,7 +13,7 @@ Three tools for full lists and for pages. They work for both roles: a Recruiter 
 
 Direct Leads (with an email) whose person was uploaded to ATS. A Direct Lead not uploaded (waiting, failed, or already in ATS before us) is not in it; use `list_my_leads` / `list_leads` with `leadType=DIRECT` for those.
 
-- Filters: `scope` (`open` default: held now; `all`), `recruiter` (admin), `direction`, `grade`, `uploadedFrom` / `uploadedTo`, `assignedFrom` / `assignedTo`, `phone` (`real` / `placeholder`), `graduation` (`within3`, `from4to6`, `within6`, `graduated`, `unknown`), `maxAge`, `q`.
+- Filters: `scope` (`open` default: held now; `all`), `recruiter` (admin), `direction`, `grade`, `uploadedFrom` / `uploadedTo`, `assignedFrom` / `assignedTo`, `phone` (`real` / `placeholder`), `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `maxAge`, `q`.
 - `sort`: `uploaded` (default, newest first), `grade` (A first, then soonest graduation), `graduation`, `age`, `name`.
 - Per row: contact; `phone` is the number sent to ATS; `placeholderPhone: true` means the person had no usable US phone and we sent a made-up number (造的号), `originalPhone` is the unusable one; grade, direction, age, `graduation` (`month`, `monthsToGraduation`: negative = graduated that many months ago, `monthAssumed`, `estimated`), `degree`, `major`, `relatedMajor`, `education[]`, `positions[]` (up to 8), nationality, location, work authorization, Recruiter, `ats` (`candidateId`, `uploadedAt`, `recruiterSync`), `unverified` facts, `hasResume`.
 
@@ -34,6 +34,6 @@ One Lead's synced messages, newest first, paged: time, `from` (person / recruite
 
 ## Answering
 
-- Numbers: use `total` with filters (for example `replied=true`, `contact=NOT_CONTACTED`), never count by paging.
+- Numbers: use `total` (and for admins, `byRecruiter` for each Recruiter's count under the current filters) with filters (for example `replied=true`, `contact=NOT_CONTACTED`, `graduation=graduatedWithin12`), never count by paging. `byRecruiter` is returned for admins only.
 - Lists in chat: name, grade, direction and the facts asked about; contact details only for the people the user asked about.
 - A full list of more than about 20 people belongs on a page, not in chat: offer [Lead pages](pages.md).

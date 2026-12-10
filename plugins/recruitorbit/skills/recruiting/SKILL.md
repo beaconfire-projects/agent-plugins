@@ -38,7 +38,7 @@ Directions are `DE`, `AI`, `BACKEND` (Backend, formerly Java). Grades are `A` (b
 | The user wants | Do |
 | --- | --- |
 | What is waiting, how many Leads, nearest deadline | `get_my_profile` |
-| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `assignedFrom` / `assignedTo` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total`, and say when there are more pages. |
+| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total`, and say when there are more pages. |
 | One Lead in full | `get_lead(assignmentId)`; take the ID from a list, never guess it. To find a person by name, list with `q` set to the name; ask when several match. |
 | The resume | `get_lead_resume(assignmentId)`: a short-lived link. Give the link; do not download or summarize the file unless asked. |
 | Reject, or follow up later | [Reject and follow up](references/actions.md) |
