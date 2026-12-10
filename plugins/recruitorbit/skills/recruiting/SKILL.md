@@ -1,5 +1,5 @@
 ---
-name: leads
+name: recruiting
 description: Use the connected RecruitOrbit MCP server (`recruitorbit`) for Leads (客资) and the distribution weights of each direction. Recruiters - what is waiting for me, how many Leads I have, list or search my Leads (all, only Direct Leads with an email / 有联系方式, or only LinkedIn Leads without an email / 没有联系方式, by direction DE / AI / Backend, grade A / B / C, assigned date, or a name, school or company), one Lead in full, the resume link, the LinkedIn chat of a Lead (聊天记录), who replied or sent a resume, and reject a Lead or put it back for a later follow-up (拒绝 / 稍后跟进) after the Recruiter confirms in chat. Both roles - the list of Leads uploaded to ATS (上传 ATS 的名单) and the LinkedIn Leads report with contact status, replies and resumes, and a shareable page of either (做一个页面 / 名单页面) that queries RecruitOrbit live for whoever opens it. Admins - any Recruiter's Leads read only (某个 recruiter 手上的客资, 每个人各有多少客资, 今天分出去了哪些), and show or change the distribution weights of each direction (调整方向比例 / 分配比例) with the before and after shown and explicit confirmation. All times are US Eastern. Not for Candidates of the Marketing system (use the marketing-system plugin).
 ---
 

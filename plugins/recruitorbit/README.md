@@ -1,6 +1,6 @@
 # recruitorbit
 
-连接 RecruitOrbit 客资系统的 MCP 服务（`https://api-recruitorbit.beaconfireinc.com/mcp`），并提供 `leads` Skill：
+连接 RecruitOrbit 客资系统的 MCP 服务（`https://api-recruitorbit.beaconfireinc.com/mcp`），并提供 `recruiting` Skill：
 
 - **Recruiter**：查看分配给自己的客资，包括有联系方式的 Direct 客资（有邮箱）和没有联系方式的 LinkedIn 客资（在自己的 LinkedIn Project 里）；看概况、按类型 / 方向 / 等级列出、看单个客资详情和简历下载链接；在对话里确认后拒绝客资或设为稍后跟进。
 - **报表（两种角色都能用）**：已上 ATS 的客资名单（教育、工作经历、手机号是否为造的号、ATS ID、上传时间），LinkedIn 客资报表（所在 Project、联系状态、是否回复、最后一条消息、收到的 LinkedIn 简历），单个客资的 LinkedIn 聊天记录。recruiter 只看到自己的，管理员看到全部。
@@ -47,6 +47,8 @@
 | `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
 
 ## 版本
+
+v0.4.0：Skill 名称从 `leads` 改为 `recruiting`（`/recruiting`）。
 
 v0.3.0：新增 `ats_leads_report`、`linkedin_leads_report`、`get_lead_conversation` 和可分享的实时名单页面；所有列表支持搜索（`q`）和分页（`hasMore`）；时间统一为美东时间，日期筛选按美东自然日。需要后端先部署对应版本。
 
