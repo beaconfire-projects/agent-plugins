@@ -2,7 +2,7 @@
 
 仅可使用实际声明 tags 含 `marketing` 的 MCP 工具；本页公司工具已核对 `marketing/mcp/tools.py` 的 `{"marketing", "companies"}` 声明。无法验证标签或缺少合规工具时停止，不得通过 Staffing、REST、SQL 或脚本绕过。
 
-Vendor and Client are additive roles on one shared company. All admitted users can read/create Clients and edit basic fields. Adding Vendor requires a lowercase JWT role code `am`, `admin` or `am-manager`, plus exactly one person whose primary email matches the operator; that person is automatically bound as AM. Flags `is_own_entity` and `is_po_vendor` are independent and do not assign an AM.
+Vendor and Client are additive roles on one shared company. Reading needs `dw.company::read`, creating `dw.company::create`, editing `dw.company::edit` (a tool missing from the tool list means the code is missing: say so and stop). Adding the Vendor role also needs exactly one person whose primary email matches the operator; that person is automatically bound as the Vendor's AM. `marketing_company_capabilities` says whether the caller can add a Vendor and why not. Flags `is_own_entity` and `is_po_vendor` are independent and do not assign an AM.
 
 Use [Create orchestration](create-orchestration.md) for search-first dependency creation and partial-failure recovery.
 

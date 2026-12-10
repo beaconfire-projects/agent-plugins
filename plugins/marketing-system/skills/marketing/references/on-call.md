@@ -15,7 +15,7 @@
 ## 前置条件和权限
 
 - **查看**（`dw:list_on_call_schedule`，只读，数据有约一分钟延迟）。修改前后要看**实时值**时用 `marketing_list_on_call_schedule`。
-- **修改和清除**（`marketing_set_on_call_week`、`marketing_clear_on_call_week`）：token 的角色代码必须含 `admin` 或 `trainer`；其他人这两个工具不在工具列表里。此时直接说明权限不足并停止，不要找别的办法。
+- **修改和清除**（`marketing_set_on_call_week`、`marketing_clear_on_call_week`）：需要权限码 `dw.on_call::edit`(查看是 `dw.on_call::read`)；没有这个码的人工具列表里没有这两个工具。此时直接说明权限不足并停止，不要找别的办法。
 - 值班人必须是 Authsome 里**持有 trainer 角色**的在职成员，用**登录邮箱**指定，不接受姓名；不要凭姓名猜邮箱。邮箱不确定时，先向用户确认，或让用户在网页 Settings 里选。
 
 ## 周的定义

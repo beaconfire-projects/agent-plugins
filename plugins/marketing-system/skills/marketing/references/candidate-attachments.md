@@ -16,7 +16,7 @@ Use this reference when the user wants to (1) upload a candidate's **EAD, visa o
 
 ## Prerequisites
 
-- The candidate must exist and be visible to the caller (otherwise `not_found`). **Permissions come from the token:** reading and writing are separate permissions. A tool that is not in the tool list means the user was not granted that permission: say so and stop. For writes the caller must also be allowed to edit this candidate (Admin/Manager, the assigned AM, or an AM of the offer's Vendor); otherwise `forbidden` with the reason.
+- The candidate must exist and be visible to the caller (otherwise `not_found`). **Permissions come from the token:** all five attachment tools need `dw.candidate::attachment` (the same code on the web and in MCP). A tool that is not in the tool list means the user was not granted that code: say so and stop. For writes the caller must also be allowed to edit this candidate (with an open offer only the AMs of the offer's Vendor, otherwise the assigned AMs; the server decides); otherwise `forbidden` with the reason.
 
 ## Tools and order
 

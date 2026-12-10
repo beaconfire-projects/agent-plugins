@@ -9,10 +9,11 @@
 /plugin install marketing-system@beaconfireinc
 ```
 
-首次使用时按提示完成 Authsome 登录。账号必须已被分配系统登记的角色，否则所有工具返回 403（`No role assigned` / `Role not allowed`）；分配角色后需要重新登录才生效。
+首次使用时按提示完成 Authsome 登录。每个工具需要一个权限码 `dw.<resource>::<action>`（由 Authsome 按角色授予），**看不到工具即无权限**；数据范围（AM 只看自己 Vendor 的数据，am-manager 看自己及下属）和字段可见性也由 Authsome 决定。权限改了需要重新登录、MCP 断开重连才生效。
 
 ## 工具名与版本
 
+v0.49.0：配套后端的 Authsome 权限三层接入(先发后端、再更新插件;后端未发布前不要发布本版本)。**所有工具改为按权限码 `dw.<resource>::<action>` 门禁**,没有码的工具不在工具列表里(DW 的 Slot 工具改用 `dw.slot::read`,`read_all` 类权限码取消);**行级按 Authsome 数据范围**:AM 只能看和改自己 Vendor 名下的数据,am-manager 为自己及下属(Authsome 组织架构),范围 All 的人看全部,DW 的读工具也按同一范围过滤(原来 DW 看整张表);**字段级**由字段权限决定,看不到的字段不返回,写入受保护字段报 `denied_fields`(取代 HR / AA 的 Offer 字段白名单)。各 skill 参考文档里"Admin / Manager / Trainer 才能…"的说法全部改成"需要权限码 X,看不到工具即无权限",权限码清单见 `marketing/references/tool-boundary.md`、`customer/references/tool-boundary.md`;工具和标签都没有变化。
 v0.48.0：版本升级,内容含 v0.47.0 的培训师日历查询和 v0.46.0(`data-warehouse` MCP 并入本插件)。
 v0.48.1：培训师日历只开放给 Admin、Trainer、AM Manager,查询结果新增事件说明、地点和事件类型。
 

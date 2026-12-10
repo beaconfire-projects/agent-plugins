@@ -6,4 +6,4 @@ One row per week, Monday to Sunday in America/New_York, with the primary trainer
 when the email belongs to a person in the data) and a note. With no dates it returns this week; with `date_from` / `date_to` it returns every
 week that overlaps the range (at most 800 days). **A week that is not in the result is not scheduled**: say that rather than guessing.
 
-Setting or clearing a week is in the [On-Call Schedule](../on-call.md) workflow (admins and trainers only).
+Setting or clearing a week is in the [On-Call Schedule](../on-call.md) workflow (needs `dw.on_call::edit`).

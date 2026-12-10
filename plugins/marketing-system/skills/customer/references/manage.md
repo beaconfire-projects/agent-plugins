@@ -30,11 +30,11 @@ When the route returns `COMPOSITE`, extract the operations in order and call `cu
 - One `customer_confirm` saves it. Operations succeed or fail independently (not a transaction): the result is `COMMITTED`, `PARTIAL_COMMITTED` or `COMPOSITE_FAILED` with a status for each operation. Report each operation's outcome separately, and never say "all saved" on a partial result.
 - After a successful reminder inside a composite, create its host notification ([Reminders](reminders.md)).
 
-## Assigned AMs (Admin and AM Manager only)
+## Assigned AMs (needs `dw.customer::assign_am`)
 
-An AM's access to a customer comes from the assignment. Ordinary AMs cannot use these tools (they get an error).
+An AM's access to a customer comes from the assignment. Assigning and unassigning need `dw.customer::assign_am`; without it the tools are not in the tool list: say so and stop.
 
 - `customer_list_assigned_ams(customer_id)`: who is assigned (any caller who can see the customer).
 - `customer_list_assignable_ams(refresh?)`: members that can be assigned, from Authsome. If it reports `AMS_UNAVAILABLE`, tell the user the member list cannot be read now and that nothing changed; do not guess an email.
-- `customer_assign_am(customer_id, emails)` adds one to 50 AMs; `customer_unassign_am(customer_id, emails)` removes them. Use the email shown by the assignable list. Confirm the target customer and the emails with the user before removing; removing the last AM hides the customer from every ordinary AM (Admin and AM Manager still see it). Assigning an email that is not an active member returns `AM_NOT_ASSIGNABLE`.
+- `customer_assign_am(customer_id, emails)` adds one to 50 AMs; `customer_unassign_am(customer_id, emails)` removes them. Use the email shown by the assignable list. Confirm the target customer and the emails with the user before removing; removing the last AM hides the customer from everyone whose data scope is not All. Assigning an email that is not an active member returns `AM_NOT_ASSIGNABLE`.
 - Read back with `customer_list_assigned_ams`.
