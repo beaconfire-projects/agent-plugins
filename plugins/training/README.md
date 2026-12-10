@@ -1,6 +1,6 @@
-# drill-system
+# training
 
-连接 Beaconfireinc Drill System 的**写入** MCP 服务（`https://drill-system.beaconfireinc.com/mcp`，工具名 `drill_*`）和只读的 Data Warehouse MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），用于 Trainer / One-on-One 的日常操作，可在聊天里直接用，也可作为 Artifacts 页面的工具层。
+连接 Beaconfireinc Drill System 的**写入** MCP 服务（`https://training-system.beaconfireinc.com/mcp`，工具名 `drill_*`）和只读的 Data Warehouse MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），用于 Trainer / One-on-One 的日常操作，可在聊天里直接用，也可作为 Artifacts 页面的工具层。
 
 ## 分工（重要）
 
@@ -12,10 +12,10 @@
 
 ```text
 /plugin marketplace add https://github.com/beaconfire-projects/agent-plugins
-/plugin install drill-system@beaconfireinc
+/plugin install training@beaconfireinc
 ```
 
-安装后在 MCP 面板中分别对 `drill-system` 和 `data-warehouse` 选择 **Authenticate** 完成 Authsome 登录。Token 由 Claude Code 管理，绝不能提交到仓库。DW 的 `dw.*::read` 权限码需要在 Authsome 里授予。
+安装后在 MCP 面板中分别对 `training` 和 `data-warehouse` 选择 **Authenticate** 完成 Authsome 登录。Token 由 Claude Code 管理，绝不能提交到仓库。DW 的 `dw.*::read` 权限码需要在 Authsome 里授予。
 
 ## Skills
 
@@ -34,5 +34,6 @@
 
 ## 版本
 
+v0.2.1：trainee-summary 加入只读工具 `drill_list_trainee_tag_options`（打标签时的建议标签）。
 v0.2.0：每个 Skill 增加 `references/query/`（DW 只读查询的参数、口径和注意事项）、查询规则和核对过的工具清单，读写边界和 `marketing-system` 保持一致。
 v0.1.0：首个版本，四个 Skills（batch-management、trainee-summary、attendance、one-on-one）。

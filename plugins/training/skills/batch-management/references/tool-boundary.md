@@ -2,7 +2,7 @@
 
 Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
 
-## Writes: `drill-system` MCP (4)
+## Writes: `training` MCP (4)
 
 Source: `modules/attendance/mcp/batch_tools.py`; decorator tags `drill`, `batch`.
 

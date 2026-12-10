@@ -1,13 +1,13 @@
 ---
 name: attendance
-description: Show and record trainee attendance. Reads (who attended on a date, the attendance grid of a batch, Zoom names, attendance comments) use the Data Warehouse tools; every change uses the verified drill_* tools of the drill-system MCP. Use for "who attended on a date / show the attendance grid of a batch", "mark someone present or absent", "check in from today's Zoom", "set or fix a trainee's Zoom name", "add, edit or delete an attendance comment". Trainers and admins; every write follows read, preview and explicit confirmation. Not for trainee profile or weekly 1-on-1 work (use those skills).
+description: Show and record trainee attendance. Reads (who attended on a date, the attendance grid of a batch, Zoom names, attendance comments) use the Data Warehouse tools; every change uses the verified drill_* tools of the training MCP. Use for "who attended on a date / show the attendance grid of a batch", "mark someone present or absent", "check in from today's Zoom", "set or fix a trainee's Zoom name", "add, edit or delete an attendance comment". Trainers and admins; every write follows read, preview and explicit confirmation. Not for trainee profile or weekly 1-on-1 work (use those skills).
 ---
 
 # Attendance
 
 Attendance has two kinds of record per trainee and day: `MANUAL` (a trainer saved it) and `AUTO` (matched from the Zoom meeting by the trainee's Zoom names). An automatic record is never removed by a manual one.
 
-**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `drill-system` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
+**Reads use the Data Warehouse.** Every lookup (list, find, show, count) uses a `data-warehouse` MCP tool, written `dw:<name>` in the references; see [Query rules](#query-rules-dw-reads). Every change uses a `drill_*` tool of the `training` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `data-warehouse` server is not connected, say so and ask the user to connect it.
 
 ## Pick the workflow
 
@@ -21,7 +21,7 @@ Attendance has two kinds of record per trainee and day: `MANUAL` (a trainer save
 
 1. Resolve exactly one record from ids you read; ask when several rows match. Never invent ids, dates or defaults.
 2. Read before writing. Before every write show a preview in chat (what changes, for whom, which batch, old to new values) and wait for an explicit yes. Reads need no confirmation.
-3. The `drill_*` write tools do **not** look anything up in the data warehouse. Take every id and date they need (`batch_id`, `person_id`, `class_date`, `zoom_meeting_id`, `zoom_name_id`, `comment_id`) from a `data-warehouse` result you just read, and say where each came from.
+3. The `drill_*` write tools do **not** look anything up in the data warehouse. Take every id and date they need (`batch_id`, `person_id`, `class_date`, `zoom_meeting_id`, `zoom_name_id`, `comment_id`) from a `data-warehouse` result you just read, and say where each came from. **Ids with 19 digits** (`person_id`, `trainer_person_id`, `am_person_id`, `dm_person_id`, `operator_person_id`) must be sent as **strings in quotes**, e.g. `"2130550156189700097"`, from the first attempt: as a JSON number the last digits are rounded (`...097` becomes `...000`) and the write fails with `NOT_FOUND` for a person that does not exist. That one failure (the id you sent ends in zeros and differs from the id you read) is the only case where you resend, with the string form; it changed nothing on the server.
 4. Send only the fields that change. Omitted fields are kept; an empty string clears a field where the reference says so.
 5. After a write, report only what the server returned. For a read-back use `data-warehouse`; it can lag about a minute behind, so an empty read right after a write is not a failure.
 6. A result of `UNCHANGED` is not an error: say that nothing changed. If a write returns an error code (`NOT_FOUND`, `FORBIDDEN`, `INVALID_ARGUMENT`, `CONFLICT`), show it as is and do not retry. After a timeout the outcome is unknown: read the current state first, then decide; never retry blindly.

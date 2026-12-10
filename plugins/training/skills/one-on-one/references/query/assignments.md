@@ -7,4 +7,4 @@ Tools: `dw:list_week_assignments`, `dw:get_trainer_meeting_stats`. Permission `d
 
 Good to know:
 - `person_id` and `trainer_person_id` are teaching `t_person.id`; the batch's `start_date` / `end_date` for `drill_set_week_trainer` come from `dw:list_batches` (same `batch_id`), not from this tool.
-- The weekly assignment also runs as a background job in drill (it assigns the current week), so a row you just read can change; read again right before a manual change.
+- Assignments only change when someone confirms a week or changes a Trainer by hand. The warehouse copy lags about a minute, so read again right before a change.

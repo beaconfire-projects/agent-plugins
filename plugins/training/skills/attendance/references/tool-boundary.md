@@ -2,7 +2,7 @@
 
 Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
 
-## Writes: `drill-system` MCP (7)
+## Writes: `training` MCP (7)
 
 Source: `modules/attendance/mcp/tools.py`; decorator tags `drill`, `attendance`; the access rule is a Trainer-level role check, so a caller without it does not see the tools.
 
