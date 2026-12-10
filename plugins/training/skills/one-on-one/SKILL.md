@@ -37,7 +37,7 @@ Each week of a batch (weeks start at 1) gives every active trainee one Trainer. 
 
 The `data-warehouse` tools only read; they write nothing.
 
-1. **Ids, not guesses.** `batch_id` is the Mongo batch id; `person_id` and `trainer_person_id` are teaching `t_person.id`; `am_person_id`, `dm_person_id` and `operator_person_id` are marketing `master.person.id`. Never mix the two kinds. Weeks start at 1. Find an id with the matching `dw:` list tool first; when several rows match, show them and let the user choose.
+1. **Ids, not guesses.** `batch_id` is the Mongo batch id; `person_id` and `trainer_person_id` are teaching `t_person.id`; `am_person_id` and `dm_person_id` are marketing `master.person.id`. Never mix the two kinds. Who is making the change is never an argument: the server finds the caller's own `master.person.id` from the login, so never ask the user for it. Weeks start at 1. Find an id with the matching `dw:` list tool first; when several rows match, show them and let the user choose.
 2. **Replicated data.** The warehouse copies data from the teaching database about a minute after it changes. If the user says something was just changed and it is missing, say the copy may lag; do not conclude the write failed.
 3. **Permissions.** Each read tool needs a `dw.*::read` permission. If a field is missing from a result (comments, avatar, audit changes), you may lack its permission: say so, do not guess it and do not look for another way. A permission-denied message means stop.
 4. **Computed values are authoritative.** The display rank and the training status are derived by the warehouse; the roster only has active trainees (trial students included) and quit trainees appear in `dw:list_exited_trainees`. `UNCHANGED` is a normal result for a write.
