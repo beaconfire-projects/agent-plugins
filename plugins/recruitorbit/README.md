@@ -31,13 +31,13 @@
 | 工具 | 说明 |
 | --- | --- |
 | `get_my_profile` | 当前 Recruiter 和待处理客资概况（按类型、等级、方向，最近的截止时间） |
-| `list_my_leads` | 我的客资列表，可按 `leadType`（`DIRECT` 有邮箱 / `LINKEDIN` 无邮箱）、`direction`、`grade`、分配日期筛选，`q` 搜索，`scope=all` 包含已关闭的 |
+| `list_my_leads` | 我的客资列表，可按 `leadType`（`DIRECT` 有邮箱 / `LINKEDIN` 无邮箱）、`direction`、`grade`、`graduation`（毕业时间窗口）、分配日期筛选，`q` 搜索，`scope=all` 包含已关闭的 |
 | `get_lead` | 单个客资详情：联系方式、教育、最近职位、技能、LinkedIn Project、简历文件名 |
 | `get_lead_resume` | 简历的临时下载链接（管理员可取任意客资的） |
 | `list_reason_options` | 拒绝和稍后跟进的原因代码、允许的跟进月数 |
 | `reject_lead` | 拒绝一个客资，此人不再分配给任何人 |
 | `follow_up_lead` | 关闭客资并在 1 / 3 / 6 / 12 个月后重新可分配 |
-| `list_leads` | （admin，只读）所有或某个 recruiter（ID、邮箱或名字）的客资，可按类型、方向、等级、分配时间筛选，每行带 recruiter 和联系方式 |
+| `list_leads` | （admin，只读）所有或某个 recruiter（ID、邮箱或名字）的客资，可按类型、方向、等级、毕业时间窗口、分配时间筛选，每行带 recruiter 和联系方式，并返回当前筛选条件下每个 recruiter 的数量（`byRecruiter`） |
 | `get_any_lead` | （admin，只读）任意一个客资的详情和所属 recruiter |
 | `lead_summary` | （admin，只读）每个 recruiter 手上的客资数量（按类型、方向），可加时间范围看期间分配了多少 |
 | `ats_leads_report` | （两种角色，只读）已上 ATS 的客资名单，含完整背景、造的号标记、ATS ID 和上传时间 |
@@ -47,6 +47,8 @@
 | `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
 
 ## 版本
+
+v0.5.0：所有客资列表和报表统一支持毕业时间窗口筛选（`within3` 距离毕业3个月内、`from4to6` 距离毕业3-6个月、`graduatedWithin12` 已经毕业1年内、`graduated13to18` 已经毕业1年-1年半等）；管理员调用 `list_leads`、`ats_leads_report`、`linkedin_leads_report` 时返回当前筛选条件下每个 recruiter 的客资数量（`byRecruiter`）。需要后端先部署对应版本。
 
 v0.4.0：Skill 名称从 `leads` 改为 `recruiting`（`/recruiting`）。
 
