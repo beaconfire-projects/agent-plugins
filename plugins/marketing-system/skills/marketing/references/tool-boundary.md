@@ -32,10 +32,11 @@ Source: `modules/marketing/mcp/candidate_form.py`. Since 2026-11-22 these five a
 
 - `marketing_send_consultant_form_email`
 - `marketing_get_consultant_form_status`
-- `marketing_create_candidate_resume_upload`
+- `marketing_create_candidate_resume_upload` (optional `kind` = `base` (default) / `submission`, `position_code` required for `submission`)
 - `marketing_complete_candidate_resume_upload`
-- `marketing_get_candidate_resume_status`
+- `marketing_get_candidate_resume_status` (optional `kind`, `position_code` filters; rows carry `kind`, `position_code`)
 
+The tool count is unchanged: the resume kinds are new optional parameters of existing tools, and `marketing_create_submission` now needs a Submission Resume for the candidate + position (`submission_resume_required`); the frozen copy is only visible as `submitted_resume` in `marketing_get_workspace_submission`.
 These five were checked against their decorators in the local backend checkout; verify the tags on the connected deployment before use.
 
 ## Candidate attachments (5)

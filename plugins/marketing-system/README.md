@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.50.0：配套后端把简历分成 Base Resume 和 Submission Resume(先发后端、再更新插件;DW 迁移 0019 要先于后端上线)。`marketing_create_candidate_resume_upload` / `marketing_get_candidate_resume_status` 新增可选参数 `kind`(`base` 默认 / `submission`)和 `position_code`;`marketing_create_submission` 在该 Candidate 没有这个 Position 的 Submission Resume 时返回 `submission_resume_required`,所以创建顺序是:`marketing_check_submission` → 没有就上传 Submission Resume(创建上传、PUT 到 S3、完成上传)→ 创建 Submission;每条 Submission 冻结自己的 Submitted Resume,之后重新上传不会改变它。工具数量不变。更新了 `consultant-form-resume.md`、`submission.md`、`create-orchestration.md`、`tool-boundary.md`。
+
 v0.49.0：配套后端的 Authsome 权限三层接入(先发后端、再更新插件;后端未发布前不要发布本版本)。**所有工具改为按权限码 `dw.<resource>::<action>` 门禁**,没有码的工具不在工具列表里(DW 的 Slot 工具改用 `dw.slot::read`,`read_all` 类权限码取消);**行级按 Authsome 数据范围**:AM 只能看和改自己 Vendor 名下的数据,am-manager 为自己及下属(Authsome 组织架构),范围 All 的人看全部,DW 的读工具也按同一范围过滤(原来 DW 看整张表);**字段级**由字段权限决定,看不到的字段不返回,写入受保护字段报 `denied_fields`(取代 HR / AA 的 Offer 字段白名单)。各 skill 参考文档里"Admin / Manager / Trainer 才能…"的说法全部改成"需要权限码 X,看不到工具即无权限",权限码清单见 `marketing/references/tool-boundary.md`、`customer/references/tool-boundary.md`;工具和标签都没有变化。
 v0.48.0：版本升级,内容含 v0.47.0 的培训师日历查询和 v0.46.0(`data-warehouse` MCP 并入本插件)。
 v0.48.1：培训师日历只开放给 Admin、Trainer、AM Manager,查询结果新增事件说明、地点和事件类型。
