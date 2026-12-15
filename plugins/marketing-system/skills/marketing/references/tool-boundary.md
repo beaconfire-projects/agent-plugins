@@ -1,6 +1,6 @@
 # Verified tool boundary
 
-The combined capability contract lists **67 tools** (companies 5, candidates 3, consultant form and resume 5, candidate attachments 5, positions/vendors 5, Vendor AMs 3, On-Call Schedule 3, Trainer Calendar 3, submissions 10, offers 10, people 7, interviews 7, interview questions 1). The 52 entries that existed before the candidate change were individually rechecked against their actual decorators in the local backend checkout for this documentation change. This is source-contract verification, not a claim that the connected deployment has these tools. The four candidate tools were checked against the deployed backend (image 0.1.0-169): their tags include `marketing`; local declarations alone do not establish deployed availability. Allow only tools whose actual decorator tags include `marketing`. The connected deployment must expose the matching schema; stop on missing tools, unverified tags or incompatible schemas. This list does not authorize future tools solely because their names look similar.
+The combined capability contract lists **70 tools** (companies 5, candidates 3, consultant form and resume 5, candidate attachments 5, trainer resume links 3, positions/vendors 5, Vendor AMs 3, On-Call Schedule 3, Trainer Calendar 3, submissions 10, offers 10, people 7, interviews 7, interview questions 1). The 52 entries that existed before the candidate change were individually rechecked against their actual decorators in the local backend checkout for this documentation change. This is source-contract verification, not a claim that the connected deployment has these tools. The four candidate tools were checked against the deployed backend (image 0.1.0-169): their tags include `marketing`; local declarations alone do not establish deployed availability. Allow only tools whose actual decorator tags include `marketing`. The connected deployment must expose the matching schema; stop on missing tools, unverified tags or incompatible schemas. This list does not authorize future tools solely because their names look similar.
 
 Source paths below are code provenance under `backend/app/`, not runtime calls or relative file links.
 
@@ -50,6 +50,16 @@ Source: `modules/marketing/mcp/attachments.py` (added 2026-11-23). All five need
 - `marketing_delete_candidate_attachment`
 
 These five were checked against their decorators in the local backend checkout; verify the tags on the connected deployment before use.
+
+## Trainer resume links (3)
+
+Source: `modules/marketing/mcp/candidates.py` (added 2026-12-15). Actual decorator tags: `marketing`, `candidates`, `staffing` (the `staffing` tag is kept for compatibility, like the other candidate tools). Codes: `dw.candidate::read` (list), `dw.candidate::edit` (add, remove). Workflow: [Candidate trainer resume links](candidate-trainer-resume-links.md).
+
+- `marketing_list_trainer_resume_links`
+- `marketing_add_trainer_resume_link`
+- `marketing_remove_trainer_resume_link`
+
+These three were checked against their decorators in the local backend checkout; verify the tags on the connected deployment before use.
 
 ## Interview questions (1)
 

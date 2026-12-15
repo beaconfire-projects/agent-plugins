@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.52.0：新增 Candidate「提供给 Trainer 的原始简历」链接(配套后端先发、再更新插件):`marketing_list_trainer_resume_links`、`marketing_add_trainer_resume_link`、`marketing_remove_trainer_resume_link`,只接受 drive.google.com / docs.google.com 的 https 链接,每人最多 10 条;读 `dw.candidate::read`,增删 `dw.candidate::edit`;`marketing` Skill 新增参考页 `candidate-trainer-resume-links.md`。
+
 v0.51.0：Submission Resume 不再绑定 Position(配套后端先发、再更新插件):`marketing_create_candidate_resume_upload` 的 `kind="submission"` 改为填 `vendor_name`(必填)、`client_name`、`tech_stack`(各最多 40 字符),`position_code` 不再接受(422 `position_code_removed`),上传后文件自动改名为 `姓名_Vendor_Client_TechStack_Resume`;不再有“当前 Submission Resume”,全部保留;`marketing_check_submission` 返回 `submission_resumes` 列表,`marketing_create_submission` 必填 `submission_resume_id`(由 creator 选一份,同一份可用于多条 Submission,仍各自冻结副本);`marketing_get_candidate_resume_status` 去掉 `position_code`。工具数量不变。更新了 `consultant-form-resume.md`、`submission.md`、`create-orchestration.md`、`tool-boundary.md`。
 
 v0.50.0：配套后端把简历分成 Base Resume 和 Submission Resume(先发后端、再更新插件;DW 迁移 0019 要先于后端上线)。`marketing_create_candidate_resume_upload` / `marketing_get_candidate_resume_status` 新增可选参数 `kind`(`base` 默认 / `submission`)和 `position_code`;`marketing_create_submission` 在该 Candidate 没有这个 Position 的 Submission Resume 时返回 `submission_resume_required`,所以创建顺序是:`marketing_check_submission` → 没有就上传 Submission Resume(创建上传、PUT 到 S3、完成上传)→ 创建 Submission;每条 Submission 冻结自己的 Submitted Resume,之后重新上传不会改变它。工具数量不变。更新了 `consultant-form-resume.md`、`submission.md`、`create-orchestration.md`、`tool-boundary.md`。
