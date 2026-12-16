@@ -26,6 +26,16 @@ Use only the tools of the connected `recruitorbit` MCP server. Do not call the R
 
 Directions are `DE`, `AI`, `BACKEND` (Backend, formerly Java). Grades are `A` (best), `B`, `C`.
 
+## What "assigned" means (real assignment)
+
+With `assignedFrom` / `assignedTo` the numbers are **real assignments**, always the sum of three groups, and `total` is that sum. Say so when you give a number and name the three parts from `counts`:
+
+1. **LinkedIn Project** (`channel: LINKEDIN`): the person was added to the Recruiter's LinkedIn Project (the add succeeded).
+2. **ATS** (`channel: ATS`): the person is in ATS under the Recruiter, whoever created them. `origin: ATS_DIRECT` means someone created them straight in ATS (not a Lead we distributed; read only, no reject or follow up).
+3. **Direct, not in ATS yet** (`channel: DIRECT_NOT_IN_ATS`, `counts.directNotInAts`): Direct Leads with an email (or phone) that the platform assigned but ATS does not hold yet, mostly because they have **no resume file** (`notInAts.reason: NO_RESUME`). They are not uploaded to ATS for now, but they are the Recruiter's Leads and are counted and listed. Other reasons: `ON_HOLD`, `LEFT_POOL`, `QUEUED`, `FAILED`, `IN_ATS_ELSEWHERE`.
+
+People still waiting for the LinkedIn add are not counted (`waiting.linkedin`). Never give "assigned today" from a list **without** dates: that is only what the Recruiter holds now. If `atsAvailable` is false, ATS could not be read and the second group is missing: say the number is too low.
+
 ## Time, paging and search
 
 - **US Eastern, always.** Every time the tools return carries the New York offset (`2026-12-08T09:30:00-05:00`) and results say `timeZone: "America/New_York"`. Show times as they are, labelled 美东时间; do not convert them to another zone unless the user asks.
@@ -38,7 +48,7 @@ Directions are `DE`, `AI`, `BACKEND` (Backend, formerly Java). Grades are `A` (b
 | The user wants | Do |
 | --- | --- |
 | What is waiting, how many Leads, nearest deadline | `get_my_profile` |
-| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total`, and say when there are more pages. |
+| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total` (with dates it is the three groups above, see `counts`), and say when there are more pages. |
 | One Lead in full | `get_lead(assignmentId)`; take the ID from a list, never guess it. To find a person by name, list with `q` set to the name; ask when several match. |
 | The resume | `get_lead_resume(assignmentId)`: a short-lived link. Give the link; do not download or summarize the file unless asked. |
 | Reject, or follow up later | [Reject and follow up](references/actions.md) |
