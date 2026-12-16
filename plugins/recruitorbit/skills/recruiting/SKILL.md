@@ -32,7 +32,7 @@ With `assignedFrom` / `assignedTo` the numbers are **real assignments**, always 
 
 1. **LinkedIn Project** (`channel: LINKEDIN`): the person was added to the Recruiter's LinkedIn Project (the add succeeded).
 2. **ATS** (`channel: ATS`): the person is in ATS under the Recruiter, whoever created them. `origin: ATS_DIRECT` means someone created them straight in ATS (not a Lead we distributed; read only, no reject or follow up).
-3. **Direct, not in ATS yet** (`channel: DIRECT_NOT_IN_ATS`, `counts.directNotInAts`): Direct Leads with an email (or phone) that the platform assigned but ATS does not hold yet, mostly because they have **no resume file** (`notInAts.reason: NO_RESUME`). They are not uploaded to ATS for now, but they are the Recruiter's Leads and are counted and listed. Other reasons: `ON_HOLD`, `LEFT_POOL`, `QUEUED`, `FAILED`, `IN_ATS_ELSEWHERE`.
+3. **Direct, no resume** (`channel: DIRECT_NOT_IN_ATS`, `counts.directNotInAts`): Direct Leads with an email (maybe a phone) that the platform assigned but that have **no resume file**, so nothing can be uploaded to ATS (`notInAts.reason: NO_RESUME`). They are the Recruiter's Leads and are counted and listed. People merely not in ATS under the Recruiter yet (upload queued or failed, or already in ATS under someone else) are not counted and not listed; do not mention them as a group.
 
 People still waiting for the LinkedIn add are not counted (`waiting.linkedin`). Never give "assigned today" from a list **without** dates: that is only what the Recruiter holds now. If `atsAvailable` is false, ATS could not be read and the second group is missing: say the number is too low.
 

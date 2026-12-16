@@ -11,7 +11,7 @@ Three tools for full lists and for pages. They work for both roles: a Recruiter 
 
 ## `ats_leads_report`
 
-Direct Leads (with an email) whose person was uploaded to ATS. The Direct Leads we assigned that ATS does not hold yet (mostly no resume) are in `directNotInAts` (`count`, and `items` with name, email, Recruiter, `reason`): they are the third group of a real assignment, counted together with the ATS people (see the section "What \"assigned\" means" in the skill).
+Direct Leads (with an email) whose person was uploaded to ATS. The Direct Leads we assigned that have no resume file are in `directNotInAts` (`count`, and `items` with name, email, Recruiter, `reason: NO_RESUME`): they are the third group of a real assignment, counted together with the ATS people (see the section "What \"assigned\" means" in the skill).
 
 - Filters: `scope` (`open` default: held now; `all`), `recruiter` (admin), `direction`, `grade`, `uploadedFrom` / `uploadedTo`, `assignedFrom` / `assignedTo`, `phone` (`real` / `placeholder`), `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `maxAge`, `q`.
 - `sort`: `uploaded` (default, newest first), `grade` (A first, then soonest graduation), `graduation`, `age`, `name`.
