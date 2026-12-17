@@ -24,6 +24,7 @@
 | `batch-management` | 创建 / 修改 Batch 和 Batch 分类 |
 | `trainee-summary` | 学员档案：标签、评论、所在地、头像、绑定教学账号、退出状态 |
 | `attendance` | 签到（手动 / Zoom 自动）、Zoom 名字、签到备注 |
+| `close-batch` | 关班(`drill_close_batch`):预览、二次确认后把 Batch 的 ACTIVE 学员交给 Marketing 转成 Candidate;只有 Trainer Manager / Admin,每个 Batch 只能关一次 |
 | `one-on-one` | 每周 1-1：分配 Trainer 和 AM、评分、Decision、排名、AM/DM 关系 |
 
 每个 Skill 的结构和 `marketing-system` 一致：`SKILL.md`（流程路由表 + 通用规则 + DW 查询规则），`references/` 下是写流程的详细步骤，`references/query/` 下是**只读查询**（DW 工具，文档里写作 `dw:<名称>`），`references/tool-boundary.md` 是核对过的工具清单（写工具 31 个、读工具 17 个）。
@@ -34,6 +35,7 @@
 
 ## 版本
 
+v0.4.0：新增 `close-batch` Skill(`drill_close_batch`)。培训后进度的查询和写入在 `marketing-system` 插件的 `candidate-progress` Skill。
 v0.2.1：trainee-summary 加入只读工具 `drill_list_trainee_tag_options`（打标签时的建议标签）。
 v0.2.0：每个 Skill 增加 `references/query/`（DW 只读查询的参数、口径和注意事项）、查询规则和核对过的工具清单，读写边界和 `marketing-system` 保持一致。
 v0.1.0：首个版本，四个 Skills（batch-management、trainee-summary、attendance、one-on-one）。
