@@ -32,7 +32,7 @@ With `assignedFrom` / `assignedTo` the numbers are **real assignments**, always 
 
 1. **LinkedIn Project** (`channel: LINKEDIN`): the person was added to the Recruiter's LinkedIn Project (the add succeeded).
 2. **ATS** (`channel: ATS`): the person is in ATS under the Recruiter, whoever created them. `origin: ATS_DIRECT` means someone created them straight in ATS (not a Lead we distributed; read only, no reject or follow up).
-3. **Direct, no resume** (`channel: DIRECT_NOT_IN_ATS`, `counts.directNotInAts`): Direct Leads with an email (maybe a phone) that the platform assigned but that have **no resume file**, so nothing can be uploaded to ATS (`notInAts.reason: NO_RESUME`). They are the Recruiter's Leads and are counted and listed. People merely not in ATS under the Recruiter yet (upload queued or failed, or already in ATS under someone else) are not counted and not listed; do not mention them as a group.
+3. **Direct, no resume** (`channel: DIRECT_NOT_IN_ATS`, `counts.directNotInAts`): Direct Leads with an email (maybe a phone) that the platform assigned but that have **no resume file**, so nothing can be uploaded to ATS (`notInAts.reason: NO_RESUME`). They are the Recruiter's Leads and are counted and listed. People merely not in ATS under the Recruiter yet (upload queued or failed, or already in ATS under someone else) are not counted and not listed; do not mention them as a group. To list only one group pass `channel` (`LINKEDIN`, `ATS` or `DIRECT_NOT_IN_ATS`, one or a list; it needs `assignedFrom` / `assignedTo`): for "Direct Leads with an email and no resume" use `channel: DIRECT_NOT_IN_ATS`; `total` and `counts` then follow the filter.
 
 People still waiting for the LinkedIn add are not counted (`waiting.linkedin`). Never give "assigned today" from a list **without** dates: that is only what the Recruiter holds now. If `atsAvailable` is false, ATS could not be read and the second group is missing: say the number is too low.
 
@@ -48,7 +48,7 @@ People still waiting for the LinkedIn add are not counted (`waiting.linkedin`). 
 | The user wants | Do |
 | --- | --- |
 | What is waiting, how many Leads, nearest deadline | `get_my_profile` |
-| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total` (with dates it is the three groups above, see `counts`), and say when there are more pages. |
+| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo`, `channel` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total` (with dates it is the three groups above, see `counts`), and say when there are more pages. |
 | One Lead in full | `get_lead(assignmentId)`; take the ID from a list, never guess it. To find a person by name, list with `q` set to the name; ask when several match. |
 | The resume | `get_lead_resume(assignmentId)`: a short-lived link. Give the link; do not download or summarize the file unless asked. |
 | Reject, or follow up later | [Reject and follow up](references/actions.md) |
