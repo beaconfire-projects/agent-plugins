@@ -45,8 +45,11 @@
 | `get_lead_conversation` | （两种角色，只读）一个客资的 LinkedIn 聊天记录，分页 |
 | `get_distribution_policy` | （admin）各方向成员和权重 |
 | `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
+| `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。可按 `status`、`atsRecruiterId`、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
 
 ## 版本
+
+v0.6.0：新增 `list_offer_pipeline`（admin，只读）：查询 ATS Offer Pipeline 的人，并补充是否入职、是否加入 drill、是否加入 Slack 三个状态（Slack 暂无数据，返回 `null` 表示未知）。需要后端先部署对应版本，并在 RecruitOrbit 与数据仓库两边配好共享密钥，否则工具会返回数据仓库未配置。
 
 v0.5.0：所有客资列表和报表统一支持毕业时间窗口筛选（`within3` 距离毕业3个月内、`from4to6` 距离毕业3-6个月、`graduatedWithin12` 已经毕业1年内、`graduated13to18` 已经毕业1年-1年半等）；管理员调用 `list_leads`、`ats_leads_report`、`linkedin_leads_report` 时返回当前筛选条件下每个 recruiter 的客资数量（`byRecruiter`）。需要后端先部署对应版本。
 
