@@ -6,5 +6,6 @@
    - `drill_add_trainee_tag` / `drill_remove_trainee_tag`: tag 1 to 50 characters, case-insensitive; an existing or missing tag returns `UNCHANGED`.
    - `drill_list_trainee_tag_options`: the suggested tags to offer when adding one (currently Already signed, Sus, Internal, Defer). It is only a suggestion: any valid tag can still be added. Tags already in use come from `dw:list_trainee_tags`.
    - `drill_add_trainee_comment` (1 to 4000 characters), `drill_update_trainee_comment`, `drill_delete_trainee_comment` (soft delete; only the author or an admin). Get `comment_id` from `dw:list_trainee_comments`.
-   - `drill_update_trainee_profile`: current location and relocation preference; only passed fields change, an empty string clears. Do not retry blindly after a timeout; read the profile back first.
+   - `drill_update_trainee_profile`: relocation preference only; an empty string clears it. Do not retry blindly after a timeout; read the profile back first.
+   - The current location **cannot be changed**: it is the address from the trainee's HR onboarding (`current_location` in the warehouse) and is read-only. If the user asks to change it, say it has to be corrected in the HR onboarding; do not put a location into the relocation preference instead.
    - `drill_bind_trainee_person`: links a trainee to a teaching account `person_id`; only fills an empty link unless `force=true` (ask the user explicitly before forcing). One person cannot be linked to two trainees.

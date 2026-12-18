@@ -1,6 +1,6 @@
 ---
 name: recruiting
-description: Use the connected RecruitOrbit MCP server (`recruitorbit`) for Leads (客资) and the distribution weights of each direction. Recruiters - what is waiting for me, how many Leads I have, list or search my Leads (all, only Direct Leads with an email / 有联系方式, or only LinkedIn Leads without an email / 没有联系方式, by direction DE / AI / Backend, grade A / B / C, assigned date, or a name, school or company), one Lead in full, the resume link, the LinkedIn chat of a Lead (聊天记录), who replied or sent a resume, and reject a Lead or put it back for a later follow-up (拒绝 / 稍后跟进) after the Recruiter confirms in chat. Both roles - the list of Leads uploaded to ATS (上传 ATS 的名单) and the LinkedIn Leads report with contact status, replies and resumes, and a shareable page of either (做一个页面 / 名单页面) that queries RecruitOrbit live for whoever opens it. Admins - any Recruiter's Leads read only (某个 recruiter 手上的客资, 每个人各有多少客资, 今天分出去了哪些), and show or change the distribution weights of each direction (调整方向比例 / 分配比例) with the before and after shown and explicit confirmation. All times are US Eastern. Not for Candidates of the Marketing system (use the marketing-system plugin).
+description: Use the connected RecruitOrbit MCP server (`recruitorbit`) for Leads (客资) and the distribution weights of each direction. Recruiters - what is waiting for me, how many Leads I have, list or search my Leads (all, only Direct Leads with an email / 有联系方式, or only LinkedIn Leads without an email / 没有联系方式, by direction DE / AI / Backend, grade A / B / C, assigned date, or a name, school or company), one Lead in full, the resume link, the LinkedIn chat of a Lead (聊天记录), who replied or sent a resume, and reject a Lead or put it back for a later follow-up (拒绝 / 稍后跟进) after the Recruiter confirms in chat. Both roles - the list of Leads uploaded to ATS (上传 ATS 的名单) and the LinkedIn Leads report with contact status, replies and resumes, and a shareable page of either (做一个页面 / 名单页面) that queries RecruitOrbit live for whoever opens it. Admins and recruiter managers - any Recruiter's Leads read only (某个 recruiter 手上的客资, 每个人各有多少客资, 今天分出去了哪些), and show or change the distribution weights of each direction (调整方向比例 / 分配比例) with the before and after shown and explicit confirmation. All times are US Eastern. Not for Candidates of the Marketing system (use the marketing-system plugin).
 ---
 
 # RecruitOrbit Leads
@@ -11,9 +11,9 @@ Use only the tools of the connected `recruitorbit` MCP server. Do not call the R
 
 - A **Lead** is a person assigned to one Recruiter. Each tool call acts as the signed-in person; the server decides what they can see. A Recruiter sees only their own Leads. Another Recruiter's Lead, a closed one that cannot be acted on, or an unknown ID comes back as not found: say so, do not probe with other IDs.
 - Recruiter tools need the `recruiter` role and a Recruiter registered with the sign-in email. "does not have the Recruiter role" or "No active Recruiter is registered for this email" means the account is not set up as a Recruiter: tell the user to ask an admin; do not retry.
-- Admin tools (`list_leads`, `get_any_lead`, `lead_summary`, `get_distribution_policy`, `set_distribution_weights`) need the `admin` role. Without it the server says "does not have the admin role": tell the user, do not retry.
+- Admin tools (`list_leads`, `get_any_lead`, `lead_summary`, `get_distribution_policy`, `set_distribution_weights`) need the `admin` or `recruiter_manager` role. In this skill "admin" means either role: a recruiter manager has the same tools and the same scope for now. Without it the server says "does not have the admin or recruiter manager role": tell the user, do not retry.
 - Report tools (`ats_leads_report`, `linkedin_leads_report`, `get_lead_conversation`) and `get_lead_resume` work for both roles: a Recruiter gets their own Leads, an admin everyone's (or one Recruiter's with `recruiter`).
-- An admin is usually not a Recruiter: for an admin asking about Leads (their own question has no "my", or the Recruiter tools answer "does not have the Recruiter role"), use the admin Lead queries or the reports instead of the Recruiter tools.
+- An admin is usually not a Recruiter. An admin or recruiter manager asking about "my Leads" means everyone's: `list_my_leads` and `get_my_profile` already answer with the admin view (every Recruiter's Leads, the per-Recruiter summary; `recruiter` narrows to one) when the account has no Recruiter role, so use them or the admin Lead queries. `dw.admin` alone is enough for the admin tools and the reports; never tell an admin they cannot query Leads without trying the admin tools first.
 - Role changes take effect after signing in again (re-authenticate the connector).
 
 ## Lead types
@@ -25,6 +25,16 @@ Use only the tools of the connected `recruitorbit` MCP server. Do not call the R
 | all / 全部 / not said | omit `leadType`: both kinds together |
 
 Directions are `DE`, `AI`, `BACKEND` (Backend, formerly Java). Grades are `A` (best), `B`, `C`.
+
+## What "assigned" means (real assignment)
+
+With `assignedFrom` / `assignedTo` the numbers are **real assignments**, always the sum of three groups, and `total` is that sum. Say so when you give a number and name the three parts from `counts`:
+
+1. **LinkedIn Project** (`channel: LINKEDIN`): the person was added to the Recruiter's LinkedIn Project (the add succeeded).
+2. **ATS** (`channel: ATS`): the person is in ATS under the Recruiter, whoever created them. `origin: ATS_DIRECT` means someone created them straight in ATS (not a Lead we distributed; read only, no reject or follow up).
+3. **Direct, no resume** (`channel: DIRECT_NOT_IN_ATS`, `counts.directNotInAts`): Direct Leads with an email (maybe a phone) that the platform assigned but that have **no resume file**, so nothing can be uploaded to ATS (`notInAts.reason: NO_RESUME`). They are the Recruiter's Leads and are counted and listed. People merely not in ATS under the Recruiter yet (upload queued or failed, or already in ATS under someone else) are not counted and not listed; do not mention them as a group. To list only one group pass `channel` (`LINKEDIN`, `ATS` or `DIRECT_NOT_IN_ATS`, one or a list; it needs `assignedFrom` / `assignedTo`): for "Direct Leads with an email and no resume" use `channel: DIRECT_NOT_IN_ATS`; `total` and `counts` then follow the filter.
+
+People still waiting for the LinkedIn add are not counted (`waiting.linkedin`). Never give "assigned today" from a list **without** dates: that is only what the Recruiter holds now. If `atsAvailable` is false, ATS could not be read and the second group is missing: say the number is too low.
 
 ## Time, paging and search
 
@@ -38,7 +48,7 @@ Directions are `DE`, `AI`, `BACKEND` (Backend, formerly Java). Grades are `A` (b
 | The user wants | Do |
 | --- | --- |
 | What is waiting, how many Leads, nearest deadline | `get_my_profile` |
-| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total`, and say when there are more pages. |
+| List Leads | `list_my_leads` with `leadType`, `direction`, `grade`, `graduation` (`within3`: 距离毕业3个月内, `from4to6`: 距离毕业3-6个月, `within6`: 0-6个月, `graduatedWithin12`: 已经毕业1年内, `graduated13to18`: 已经毕业1年-1年半, `graduated`, `unknown`), `assignedFrom` / `assignedTo`, `channel` and `q` as asked; `scope=all` only when they ask for closed ones too. Report `total` (with dates it is the three groups above, see `counts`), and say when there are more pages. |
 | One Lead in full | `get_lead(assignmentId)`; take the ID from a list, never guess it. To find a person by name, list with `q` set to the name; ask when several match. |
 | The resume | `get_lead_resume(assignmentId)`: a short-lived link. Give the link; do not download or summarize the file unless asked. |
 | Reject, or follow up later | [Reject and follow up](references/actions.md) |

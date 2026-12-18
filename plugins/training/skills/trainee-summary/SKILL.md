@@ -1,6 +1,6 @@
 ---
 name: trainee-summary
-description: Look up and maintain trainee (学员) summary data. Reads (the trainees of a batch, who quit in week N, trainees with a tag, one trainee's batch history, Trainer comments, the audit log) use the Data Warehouse tools; every change uses the verified drill_* tools of the training MCP. Use for "show the trainees of a batch / who quit in week N / trainees with tag X", "add or remove a tag", "add, edit or delete a trainer comment", "update a trainee's location or relocation preference", "upload or remove an avatar", "link a trainee to a teaching account", "mark a trainee as quit / filtered or undo it". Every write follows read, preview and explicit confirmation. Not for batches, attendance or weekly 1-on-1 scoring (use those skills).
+description: Look up and maintain trainee (学员) summary data. Reads (the trainees of a batch, who quit in week N, trainees with a tag, one trainee's batch history, Trainer comments, the audit log) use the Data Warehouse tools; every change uses the verified drill_* tools of the training MCP. Use for "show the trainees of a batch / who quit in week N / trainees with tag X", "add or remove a tag", "add, edit or delete a trainer comment", "update a trainee's relocation preference", "upload or remove an avatar", "link a trainee to a teaching account", "mark a trainee as quit / filtered or undo it". Every write follows read, preview and explicit confirmation. Not for batches, attendance or weekly 1-on-1 scoring (use those skills).
 ---
 
 # Trainee summary
