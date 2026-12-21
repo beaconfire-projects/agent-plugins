@@ -22,6 +22,7 @@ One row per **Offer Pipeline record**, newest first, as on the ATS page: a perso
 
 - `status`: one or several of `ADDED`, `APPROVAL_PENDING`, `APPROVAL_REJECT`, `APPROVAL_ON_HOLD`, `OFFER_NOT_CREATED`, `OFFER_SENT`, `OFFER_REJECTED`, `OFFER_WITHDRAWN`, `OFFER_EXPIRED`, `OFFER_REACTIVATED`, `CONTRACT_PENDING_SIGNATURE`, `CONTRACT_SIGNED`, `CONTRACT_REJECTED`, `QUIT`, `FILTER`. "Signed" means the `CONTRACT_*` statuses plus `QUIT` and `FILTER` (those two are after signing); say which you used.
 - `atsRecruiterId`: the ATS recruiter id shown in the rows. Take it from a result, never guess it from a name; to see one recruiter's people, list first and read the id from a row of that recruiter.
+- `batch`: a batch id (exact) or part of the batch name, any case (for example `java full stack`); the rows show `batchId` and `batchName`. Use it for "the people of batch X" instead of paging through everything. It matches by name, so if a name matches more than one batch, say so.
 - `onboarded`, `inDrill`: `true` or `false`.
 - `page`, `pageSize` (up to 100, default 50). Results return `total`, `page`, `pageSize`, `hasMore`.
 
