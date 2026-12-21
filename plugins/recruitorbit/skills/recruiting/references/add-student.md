@@ -17,7 +17,7 @@ If `drill_add_student` is not available, tell the user which case applies and st
    ```
    then open `/mcp` and **Authenticate** `training`.
 2. **It is installed but not signed in** (the server shows as needing authentication): ask them to open `/mcp` and **Authenticate** `training`.
-3. **Signed in, but the tool is still missing:** the account has no `admin` or `recruiter` role in the Drill System. Ask an admin to grant it, then re-authenticate. Do not look for a workaround.
+3. **Signed in, but the tool is still missing:** the Drill System does not offer the tool to this connection (no role is needed, so this is a stale connection or a Drill System version without the tool). Ask them to re-authenticate `training` in `/mcp`; if it is still missing, tell them the Drill System has to be updated. Do not look for a workaround.
 
 ## Steps
 
@@ -36,7 +36,7 @@ If `drill_add_student` is not available, tell the user which case applies and st
    - `email_sent: false` while an email was wanted: the login email failed; the user must pass the login details to the student another way.
    - `CONFLICT`: an account with this email already exists in the organization. Nothing was created; do not retry.
    - `INVALID_ARGUMENT`: show the message (for example a field too long, or the trainee application not enabled for the organization) and ask what to fix.
-   - `FORBIDDEN` or an auth error: the account lacks the role (case 3 above).
+   - `FORBIDDEN`: the message says why. "shared key missing or different" is a deployment problem for ops (nothing was created); do not retry.
    - `UPSTREAM_UNKNOWN`: the result is unknown and the account may already exist. Do not retry on your own: ask the user to look in the trainee list of the trainer site first. A repeated email is rejected as already existing, so a retry is safe only after that check.
 
 Several students in one request: list them in a table (without passwords), get one confirmation for the whole list, then call the tool once per student, and report each result separately. A failure on one does not cancel the others, but say clearly which succeeded and which did not.
