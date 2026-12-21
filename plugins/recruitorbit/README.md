@@ -7,6 +7,8 @@
 - **页面**：让 Claude 做一个可以分享的名单页面（claude.ai Artifact）。页面不保存任何客资数据，谁打开就用谁自己的 RecruitOrbit 登录实时查询，支持筛选、搜索、分页、查看简历和聊天记录、导出 CSV。
 - **Admin**：只读查看任意 recruiter 的客资（按 recruiter、类型、方向、等级、分配时间列出，看单个客资详情，含联系方式），看每个 recruiter 手上的客资数量；查看和调整每个方向（DE、AI、Backend）的分配比例（例如 AI 2:2:1:1），先展示调整前后，明确确认后才保存。
 
+- **开学员账号（admin、recruiter）**：对话里确认后，给学生开 drill 账号（Pre-course org 的 trainee 账号，等同教师端 Trainee Management 页的 **Add Student** 弹窗：姓名、邮箱、密码，默认邮件发送登录信息）。这一步调用的是 **training 插件**的 `drill_add_student` 工具，本插件不内置也不声明它的 MCP 服务：没装 training 插件时 Claude 会提示你先安装并登录。
+
 所有时间都是美东时间（America/New_York）：返回的时间带纽约时区偏移，日期筛选按美东自然日算，起止两天都包含在内。所有列表都支持分页（每页最多 100 条）和搜索（姓名、邮箱、手机、学校、专业、公司等）。
 
 只有生产环境。
@@ -47,7 +49,20 @@
 | `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
 | `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。可按 `status`、`atsRecruiterId`、`batch`（Batch id，或 Batch 名字的一部分，不分大小写）、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
 
+## 依赖 training 插件（只在开学员账号时需要）
+
+开学员账号用的是 `training` 插件里的 `drill_add_student`，要先安装并登录它：
+
+```text
+/plugin install training@beaconfireinc
+```
+
+然后在 `/mcp` 里对 `training` 选择 **Authenticate**。该工具要求 Drill System 里有 `admin` 或 `recruiter` 角色（服务端校验，和 RecruitOrbit 的 Recruiter 登记无关）；没有这个角色时工具不会出现。密码只在工具调用里使用，不会出现在确认信息、文件或页面里。
+
 ## 版本
+
+v0.7.0：Skill 新增「开学员账号」：admin、recruiter 在对话里确认后，通过已安装的 training 插件调用 `drill_add_student`，在 Pre-course org 创建学员（trainee）账号，等同教师端 Add Student 弹窗。本插件不声明 training 的 MCP 服务，没装时提示安装。需要 training-module（trainer）和 drill-system 先部署对应版本。
+
 
 v0.6.0：新增 `list_offer_pipeline`（admin，只读）：查询 ATS Offer Pipeline 的人，并补充是否入职、是否加入 drill、是否加入 Slack 三个状态（Slack 暂无数据，返回 `null` 表示未知）。需要后端先部署对应版本，并在 RecruitOrbit 与数据仓库两边配好共享密钥，否则工具会返回数据仓库未配置。
 
