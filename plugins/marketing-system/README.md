@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.55.0：`candidate-progress` 的列表、批次下拉全部改走 Marketing 工具 `marketing_list_candidate_progress`、`marketing_list_progress_batches`,不再直接调 Data Warehouse;除"只有被分配的人才能改自己的任务"外暂不限制权限(需要先发 Marketing 后端,再更新插件)。
+
 v0.54.0：`candidate-progress` 新增 `marketing_delete_progress_round`(删除误录的一轮,后面的轮次序号前移,一轮不剩的任务回到 Not yet;需要先发 Marketing 后端,再更新插件;删除前要预览并得到明确确认)。
 v0.53.0：新增 `candidate-progress` Skill(培训后进度):读用 DW 的 `list_candidate_progress` 和 `marketing_get_candidate_progress`,写用 `marketing_add_progress_round`、`marketing_update_progress_round`、`marketing_set_progress_overall`、`marketing_reopen_progress_task`、`marketing_set_progress_assignee`(仅 Trainer Manager / Admin)、`marketing_replace_additional_stacks`(负责人名单读 DW 的 `list_assignable_ams(role_code=ta)` / `list_assignable_trainers`),权限码只用 `dw.candidate::read` / `::edit`。后端(DW、Marketing、drill)未发布前不要发布本版本。
 v0.52.0：新增 Candidate「提供给 Trainer 的原始简历」链接(配套后端先发、再更新插件):`marketing_list_trainer_resume_links`、`marketing_add_trainer_resume_link`、`marketing_remove_trainer_resume_link`,只接受 drive.google.com / docs.google.com 的 https 链接,每人最多 10 条;读 `dw.candidate::read`,增删 `dw.candidate::edit`;`marketing` Skill 新增参考页 `candidate-trainer-resume-links.md`。
