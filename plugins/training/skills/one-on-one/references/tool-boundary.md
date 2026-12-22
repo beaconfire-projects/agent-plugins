@@ -6,19 +6,19 @@ Source paths below are code provenance in the `beaconfire-drill-system` and `dat
 
 Decorator tags `drill`, `one-on-one`; access rules in `modules/one_on_one/mcp/policies.py`.
 
-- `drill_preview_week_assignment` (read-only preview), `drill_confirm_week_assignment`, `drill_set_week_trainer`, `drill_set_trainee_am` (`mcp/assignment.py`; Trainer-level role)
-- `drill_set_week_score`, `drill_set_decision` (`mcp/scoring.py`; any signed-in user, the service then checks that the caller is the assigned Trainer or the trainee's AM / DM)
+- `drill_preview_week_assignment` (read-only preview), `drill_confirm_week_assignment`, `drill_set_week_trainer` (`mcp/assignment.py`; Trainer-level role)
+- `drill_set_trainee_dm` (DM Manager or Admin), `drill_preview_dm_assignment` and `drill_confirm_dm_assignment` (DM Manager only) (`mcp/assignment.py`)
+- `drill_set_week_score`, `drill_set_decision` (`mcp/scoring.py`; any signed-in user, the service then checks that the caller is the assigned Trainer or the trainee's DM)
 - `drill_get_ranking`, `drill_set_rank` (`mcp/ranking.py`; Trainer-level role). `drill_get_ranking` can write when it normalizes ranks, so it is not a pure read.
-- `drill_add_am_dm`, `drill_remove_am_dm` (`mcp/am_dm.py`; the AM-DM admin role or admin)
 
 Each writes teaching tables with an audit row in one transaction. A caller without the access rule does not see the tool.
 
-## Reads: `data-warehouse` MCP (6, plus helpers)
+## Reads: `data-warehouse` MCP (5 One-on-One tools, plus helpers)
 
 Source: `modules/one_on_one/mcp/tools.py` in the warehouse backend; tags `teaching`, `one-on-one`; permission `dw.trainee_one_on_one::read`. Written `dw:<name>` in the references.
 
 - `dw:list_week_assignments`, `dw:get_trainer_meeting_stats`: [Query: assignments](query/assignments.md)
 - `dw:get_week_scores`, `dw:get_trainee_reviews`, `dw:list_exited_trainees`: [Query: scores and reviews](query/scores-reviews.md)
-- `dw:list_am_dm`: [Query: AM and DM](query/am-dm.md)
+- `dw:list_assignable_ams` (role_code `dm`): [Query: DMs](query/dm.md)
 
-The comment fields in scores and decisions need `dw.trainee_comment::read`. Helpers: `dw:list_batches` (batch dates, `dw.batch::read`) and `dw:list_people` / `dw:get_person` (marketing `master.person.id` of an AM or DM, `dw.person::read`).
+The comment fields in scores and decisions need `dw.trainee_comment::read`. Helpers: `dw:list_batches` (batch dates, `dw.batch::read`) and `dw:list_people` / `dw:get_person` (marketing `master.person.id` of a DM, `dw.person::read`).

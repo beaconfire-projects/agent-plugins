@@ -25,7 +25,7 @@
 | `trainee-summary` | 学员档案：标签、评论、所在地、头像、绑定教学账号、退出状态 |
 | `attendance` | 签到（手动 / Zoom 自动）、Zoom 名字、签到备注 |
 | `close-batch` | 关班(`drill_close_batch`):预览、二次确认后把 Batch 的 ACTIVE 学员交给 Marketing 转成 Candidate;只有 Trainer Manager / Admin,每个 Batch 只能关一次 |
-| `one-on-one` | 每周 1-1：分配 Trainer 和 AM、评分、Decision、排名、AM/DM 关系 |
+| `one-on-one` | 每周 1-1：分配 Trainer 和 DM(DM 支持自动均分)、评分、Decision、排名 |
 
 每个 Skill 的结构和 `marketing-system` 一致：`SKILL.md`（流程路由表 + 通用规则 + DW 查询规则），`references/` 下是写流程的详细步骤，`references/query/` 下是**只读查询**（DW 工具，文档里写作 `dw:<名称>`），`references/tool-boundary.md` 是核对过的工具清单（写工具 31 个、读工具 17 个）。
 

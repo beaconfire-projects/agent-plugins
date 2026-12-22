@@ -1,4 +1,4 @@
-# Trainer and AM assignment
+# Trainer and DM assignment
 
 The weekly assignment is started by a person, not by a job. Generating it is a two-step write; single changes are for corrections and exceptions.
 
@@ -6,7 +6,7 @@ The weekly assignment is started by a person, not by a job. Generating it is a t
 1. `dw:list_batches` for the batch's `start_date` / `end_date`.
 2. `drill_preview_week_assignment(batch_id, week_no, batch_start_date, batch_end_date?)`: read-only. It spreads the active trainees evenly over the batch's Trainers, avoids last week's Trainer where possible and prefers Trainers the trainee has met least. Show the plan (trainee, last week's Trainer, new Trainer, counts per Trainer); the user may change any Trainer.
 3. It is rejected when the week already has scores or comments: only single changes (below) are possible then.
-4. If the result has `has_existing_assignment: true`, tell the user that confirming **replaces the week's Trainers, including ones adjusted by hand** (AMs are kept) and ask for a second, explicit yes.
+4. If the result has `has_existing_assignment: true`, tell the user that confirming **replaces the week's Trainers, including ones adjusted by hand** (DMs are kept) and ask for a second, explicit yes.
 5. `drill_confirm_week_assignment(batch_id, week_no, assignments=[{trainee_candidate_id, trainer_person_id}, ...], batch_start_date, batch_end_date?, overwrite_existing?)`. Set `overwrite_existing: true` only after that second yes; without it a week that already has assignments is rejected. Send `trainer_person_id` as a string (19 digits); `trainee_candidate_id` is a plain number.
 
 **Trainer for a week**
@@ -15,4 +15,9 @@ The weekly assignment is started by a person, not by a job. Generating it is a t
 3. Take the batch's `start_date` and `end_date` from `dw:list_batches` (same `batch_id`).
 4. Preview, then `drill_set_week_trainer(batch_id, week_no, trainee_candidate_id, trainer_person_id, batch_start_date, batch_end_date?)`. `trainer_person_id` must be a Trainer of the batch. Omit `batch_end_date` when the batch has none. Creating an assignment is only allowed for the current week or later, as the server decides; show its error otherwise.
 
-**AM of a trainee**: find the AM's `master.person.id` (`dw:list_assignable_ams`: the active application members from Authsome with their `person_id`; or `dw:list_am_dm`, or the people tools `dw:list_people` / `dw:get_person`), preview, then `drill_set_trainee_am(batch_id, trainee_candidate_id, am_person_id)`. It updates all existing weekly rows of that trainee in the batch; later weeks inherit it.
+**DM of one trainee** (DM Manager or Admin): find the DM's `master.person.id` (`dw:list_assignable_ams(role_code="dm")`), preview, then `drill_set_trainee_dm(batch_id, trainee_candidate_id, dm_person_id)`. It updates all existing weekly rows of that trainee in the batch; later weeks inherit it. The trainee needs a Trainer assignment first.
+
+**Auto-assign DMs** (DM Manager only, and only when the user asks; nothing runs on a schedule):
+1. `dw:list_assignable_ams(role_code="dm")` for the DMs, then `drill_preview_dm_assignment(batch_id, dm_person_ids)`. It writes nothing. It splits only the ACTIVE trainees that have no DM, at random and as evenly as possible, and lists the trainees skipped because they have no Trainer yet (`without_trainer`).
+2. Show the preview (per DM: already held, added, total; then who goes to whom) and wait for an explicit yes.
+3. `drill_confirm_dm_assignment(batch_id, assignments)` with exactly the previewed pairs. It is all or nothing; on `CONFLICT` preview again.
