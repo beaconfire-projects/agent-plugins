@@ -45,8 +45,9 @@
 | `ats_leads_report` | （两种角色，只读）已上 ATS 的客资名单，含完整背景、造的号标记、ATS ID 和上传时间 |
 | `linkedin_leads_report` | （两种角色，只读）LinkedIn 客资报表：Project、联系状态、聊天条数、是否回复、最后一条消息、LinkedIn 简历 |
 | `get_lead_conversation` | （两种角色，只读）一个客资的 LinkedIn 聊天记录，分页 |
-| `get_distribution_policy` | （admin）各方向成员和权重 |
-| `set_distribution_weights` | （admin）修改一个方向里成员的权重，修改后该方向的计数从当前重新开始 |
+| `get_distribution_policy` | （admin）各方向成员的权重（简历渠道 `directWeight`、LinkedIn 渠道 `linkedinWeight`）、两个渠道各自的计数起点、每人两个每日上限和今天已分配数 |
+| `set_distribution_weights` | （admin）按渠道修改一个方向里成员的权重（`directWeight` / `linkedinWeight`，只传 `weight` 则两个渠道都改）；只有改动的渠道从当前重新计数，另一个渠道不受影响 |
+| `set_distribution_caps` | （admin）修改一个 recruiter 的每日上限：简历渠道 `directDailyCap`、LinkedIn 渠道 `linkedinDailyCap`（`null` 表示不限） |
 | `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。可按 `status`、`atsRecruiterId`、`batch`（Batch id，或 Batch 名字的一部分，不分大小写）、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
 
 ## 依赖 training 插件（只在开学员账号时需要）
