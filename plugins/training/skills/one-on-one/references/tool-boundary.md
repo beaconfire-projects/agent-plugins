@@ -2,11 +2,11 @@
 
 Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
 
-## Writes: `training` MCP (10)
+## Writes: `training` MCP (11)
 
 Decorator tags `drill`, `one-on-one`; access rules in `modules/one_on_one/mcp/policies.py`.
 
-- `drill_preview_week_assignment` (read-only preview), `drill_confirm_week_assignment`, `drill_set_week_trainer` (`mcp/assignment.py`; Trainer-level role)
+- `drill_preview_week_assignment` (read-only preview), `drill_confirm_week_assignment`, `drill_set_week_trainer`, `drill_add_week` (`mcp/assignment.py`; Trainer-level role)
 - `drill_set_trainee_dm` (DM Manager or Admin), `drill_preview_dm_assignment` and `drill_confirm_dm_assignment` (DM Manager only) (`mcp/assignment.py`)
 - `drill_set_week_score`, `drill_set_decision` (`mcp/scoring.py`; any signed-in user, the service then checks that the caller is the assigned Trainer or the trainee's DM)
 - `drill_get_ranking`, `drill_set_rank` (`mcp/ranking.py`; Trainer-level role). `drill_get_ranking` can write when it normalizes ranks, so it is not a pure read.
