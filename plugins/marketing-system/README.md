@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.56.1：`candidate-progress` 指定 TA / 主 Trainer 只限 Trainer Manager 和 Admin;需要先发 Marketing 后端,再更新插件。
+
 v0.56.0：去掉 `marketing_reopen_progress_task`,任务状态全部自动(轮次 → On going,最终结果 → Completed),已完成的任务直接改结果;需要先发 Marketing 后端,再更新插件。
 
 v0.55.1：`candidate-progress` 已完成的任务也可以新增、修改、删除轮次(状态保持 Completed);需要先发 Marketing 后端,再更新插件。

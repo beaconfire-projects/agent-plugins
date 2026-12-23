@@ -29,7 +29,7 @@ Task status: `not_yet` → `on_going` (first round written) → `completed` (fin
 - `marketing_update_progress_round(task_id, change)`: `round_no` + the round's `version` + the fields to change.
 - `marketing_delete_progress_round(task_id, change)`: `round_no` + the round's `version`. **Permanent**: for a wrongly entered round only. Later rounds move up so numbers stay 1..N; a task left with no round goes back to Not yet. Same limits as changing a round (assignee only, not locked).
 - `marketing_set_progress_overall(task_id, change)`: `version`, `overall` (`high_pass` / `pass` / `low_pass` / `failed`); needs at least one round; the task becomes Completed.
-- `marketing_set_progress_assignee(task_id, change)`: `version`, `assignee_person_id` (null clears). Anyone can assign for now.
+- `marketing_set_progress_assignee(task_id, change)`: `version`, `assignee_person_id` (null clears). Trainer Manager or Admin only (`can_assign`).
 - `marketing_replace_additional_stacks(code, items)`: the full list of (`stack_name`, `score` 0–10); rows not listed are removed.
 
 ## Rules
