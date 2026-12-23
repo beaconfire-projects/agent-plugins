@@ -1,7 +1,7 @@
 {
   "name": "recruitorbit",
   "displayName": "Beaconfireinc RecruitOrbit Leads",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Connect Claude to the RecruitOrbit lead system (MCP, Authsome sign-in). Recruiters look up and search the Leads assigned to them, both Direct Leads (with an email) and LinkedIn Leads (no email, in their LinkedIn Project): summary, paged lists by type, direction, grade and assigned date, one Lead in full, the resume link, the LinkedIn chat, and reject or follow up a Lead after confirming in chat. Both roles get the list of Leads uploaded to ATS and the LinkedIn Leads report (contact status, replies, resumes), and Claude can build a shareable page of either that queries RecruitOrbit live for whoever opens it. Admins look up any Recruiter's Leads read only and read and change the distribution weights of each direction (DE, AI, Backend) separately for the resume channel and the LinkedIn channel, and each Recruiter's daily caps, and list the people in the ATS Offer Pipeline with whether each is onboarded, in drill and Slack-activated. Recruiters and admins can add a student (a drill trainee account in the Pre-course organization) through the installed training plugin after explicit confirmation. All times are US Eastern.",
   "author": {
     "name": "Beaconfire Engineering"

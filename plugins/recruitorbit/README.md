@@ -48,7 +48,7 @@
 | `get_distribution_policy` | （admin）各方向成员的权重（简历渠道 `directWeight`、LinkedIn 渠道 `linkedinWeight`）、两个渠道各自的计数起点、每人两个每日上限和今天已分配数 |
 | `set_distribution_weights` | （admin）按渠道修改一个方向里成员的权重（`directWeight` / `linkedinWeight`，只传 `weight` 则两个渠道都改）；只有改动的渠道从当前重新计数，另一个渠道不受影响 |
 | `set_distribution_caps` | （admin）修改一个 recruiter 的每日上限：简历渠道 `directDailyCap`、LinkedIn 渠道 `linkedinDailyCap`（`null` 表示不限） |
-| `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。可按 `status`、`atsRecruiterId`、`batch`（Batch id，或 Batch 名字的一部分，不分大小写）、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
+| `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。另返回 ATS 的 Orientation 状态（`orientationStatus`：`NONE` / `SHOW` / `NO_SHOW`）。可按 `status`、`orientationStatus`、`atsRecruiterId`、`batch`（Batch id，或 Batch 名字的一部分，不分大小写）、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
 
 ## 依赖 training 插件（只在开学员账号时需要）
 
@@ -63,6 +63,8 @@
 ## 版本
 
 v0.7.1：开学员账号不再按角色限制（drill 的角色代码还没确认），登录后即可使用。
+
+v0.8.1：`list_offer_pipeline` 新增返回和筛选 Orientation 状态（`orientationStatus`：`NONE` / `SHOW` / `NO_SHOW`，没有值的记录算 `NONE`）。需要先部署数据仓库，再部署 RecruitOrbit 后端。
 
 v0.7.0：Skill 新增「开学员账号」：在对话里确认后，通过已安装的 training 插件调用 `drill_add_student`，在 Pre-course org 创建学员（trainee）账号，等同教师端 Add Student 弹窗。本插件不声明 training 的 MCP 服务，没装时提示安装。需要 training-module（trainer）和 drill-system 先部署对应版本。
 
