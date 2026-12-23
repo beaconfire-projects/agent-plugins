@@ -19,7 +19,7 @@ The weekly assignment is started by a person, not by a job. Generating it is a t
 3. Take the batch's `start_date` and `end_date` from `dw:list_batches` (same `batch_id`).
 4. Preview, then `drill_set_week_trainer(batch_id, week_no, trainee_candidate_id, trainer_person_id, batch_start_date, batch_end_date?)`. `trainer_person_id` must be a Trainer of the batch. Omit `batch_end_date` when the batch has none. Creating an assignment is only allowed for the current week or later, as the server decides; show its error otherwise.
 
-**DM of one trainee** (DM Manager or Admin): find the DM's `master.person.id` (`dw:list_assignable_ams(role_code="dm")`), preview, then `drill_set_trainee_dm(batch_id, trainee_candidate_id, dm_person_id, week_no?)`. With `week_no` it changes that week and the later weeks already added and keeps earlier ones; without it, every week. No Trainer is needed.
+**DM of one trainee** (DM Manager or Admin): find the DM's `master.person.id` (`dw:list_assignable_ams(role_code="dm")`), preview, then `drill_set_trainee_dm(batch_id, trainee_candidate_id, dm_person_id, week_no?)`. A trainee has one DM per batch, so every week of the trainee changes, earlier weeks included; say so in the preview. `week_no` only creates that week's row when the trainee has none. No Trainer is needed.
 
 **Auto-assign DMs** (DM Manager only, and only when the user asks; nothing runs on a schedule):
 1. `dw:list_assignable_ams(role_code="dm")` for the DMs, then `drill_preview_dm_assignment(batch_id, dm_person_ids)`. It writes nothing. It fills only the weeks without a DM (`weeks`: week 1 to the latest week with data). A trainee who already has a DM keeps it; the others are split at random and as evenly as possible. No Trainer is needed.
