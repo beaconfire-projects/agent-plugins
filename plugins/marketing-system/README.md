@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.55.1：`candidate-progress` 已完成的任务也可以新增、修改、删除轮次(状态保持 Completed);需要先发 Marketing 后端,再更新插件。
+
 v0.55.0：`candidate-progress` 的列表、批次下拉全部改走 Marketing 工具 `marketing_list_candidate_progress`、`marketing_list_progress_batches`,不再直接调 Data Warehouse;除"只有被分配的人才能改自己的任务"外暂不限制权限(需要先发 Marketing 后端,再更新插件)。
 
 v0.54.0：`candidate-progress` 新增 `marketing_delete_progress_round`(删除误录的一轮,后面的轮次序号前移,一轮不剩的任务回到 Not yet;需要先发 Marketing 后端,再更新插件;删除前要预览并得到明确确认)。
