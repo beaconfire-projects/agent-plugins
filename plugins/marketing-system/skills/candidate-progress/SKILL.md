@@ -1,6 +1,6 @@
 ---
 name: candidate-progress
-description: Post-training progress of a candidate after Close batch. Reads (progress list of a batch, one candidate's four tasks Tech Mock / Project Script / BQ Mock / FloCareer with status, final result, assignee and rounds, Additional Stack, visa, age, address, YOE, resume links) use the Marketing tools marketing_list_candidate_progress and marketing_get_candidate_progress; changes use the verified marketing_* progress tools. Every progress tool is in the Marketing system; the Data Warehouse is not called directly. Use for "show the post-training progress of a batch or candidate", "add a round to Tech Mock / BQ Mock / Project Script / FloCareer", "set the final result of a task", "reopen a completed task", "assign the TA or primary trainer of a task" , "update the Additional Stack". Every write follows read, preview and explicit confirmation. Not for Close batch itself (training plugin, close-batch skill) and not for Ready For Marketing status changes.
+description: Post-training progress of a candidate after Close batch. Reads (progress list of a batch, one candidate's four tasks Tech Mock / Project Script / BQ Mock / FloCareer with status, final result, assignee and rounds, Additional Stack, visa, age, address, YOE, resume links) use the Marketing tools marketing_list_candidate_progress and marketing_get_candidate_progress; changes use the verified marketing_* progress tools. Every progress tool is in the Marketing system; the Data Warehouse is not called directly. Use for "show the post-training progress of a batch or candidate", "add a round to Tech Mock / BQ Mock / Project Script / FloCareer", "set the final result of a task", "change the result of a completed task", "assign the TA or primary trainer of a task" , "update the Additional Stack". Every write follows read, preview and explicit confirmation. Not for Close batch itself (training plugin, close-batch skill) and not for Ready For Marketing status changes.
 ---
 
 # Post-training progress
@@ -14,7 +14,7 @@ After a batch is closed (training plugin, `close-batch`), every trainee is a Can
 | Project Script (`project_script`) | primary trainer |
 | FloCareer (`flocareer`) | primary trainer |
 
-Task status: `not_yet` → `on_going` (first round written) → `completed` (final result set). A completed task can be moved back to `on_going`; the final result is kept until a new one is set.
+Task status: `not_yet` → `on_going` (first round written) → `completed` (final result set). The status is automatic and cannot be set by hand; the result of a completed task can be changed directly.
 
 ## Tools
 
@@ -29,7 +29,6 @@ Task status: `not_yet` → `on_going` (first round written) → `completed` (fin
 - `marketing_update_progress_round(task_id, change)`: `round_no` + the round's `version` + the fields to change.
 - `marketing_delete_progress_round(task_id, change)`: `round_no` + the round's `version`. **Permanent**: for a wrongly entered round only. Later rounds move up so numbers stay 1..N; a task left with no round goes back to Not yet. Same limits as changing a round (assignee only, not locked).
 - `marketing_set_progress_overall(task_id, change)`: `version`, `overall` (`high_pass` / `pass` / `low_pass` / `failed`); needs at least one round; the task becomes Completed.
-- `marketing_reopen_progress_task(task_id, change)`: `version`, `status` = `on_going`.
 - `marketing_set_progress_assignee(task_id, change)`: `version`, `assignee_person_id` (null clears). Anyone can assign for now.
 - `marketing_replace_additional_stacks(code, items)`: the full list of (`stack_name`, `score` 0–10); rows not listed are removed.
 

@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.56.0：去掉 `marketing_reopen_progress_task`,任务状态全部自动(轮次 → On going,最终结果 → Completed),已完成的任务直接改结果;需要先发 Marketing 后端,再更新插件。
+
 v0.55.1：`candidate-progress` 已完成的任务也可以新增、修改、删除轮次(状态保持 Completed);需要先发 Marketing 后端,再更新插件。
 
 v0.55.0：`candidate-progress` 的列表、批次下拉全部改走 Marketing 工具 `marketing_list_candidate_progress`、`marketing_list_progress_batches`,不再直接调 Data Warehouse;除"只有被分配的人才能改自己的任务"外暂不限制权限(需要先发 Marketing 后端,再更新插件)。
