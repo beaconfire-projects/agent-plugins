@@ -64,6 +64,8 @@
 
 v0.7.1：开学员账号不再按角色限制（drill 的角色代码还没确认），登录后即可使用。
 
+v0.9.0：有简历的人可以在 Claude 里反馈（Reject / Follow up）：`list_pending_feedback` 列出还没反馈的人（包括直接在 ATS 创建的人），`submit_lead_feedback` 一次提交最多 50 人。不写回 ATS。需要先部署 RecruitOrbit 后端。
+
 v0.8.1：`list_offer_pipeline` 新增返回和筛选 Orientation 状态（`orientationStatus`：`NONE` / `SHOW` / `NO_SHOW`，没有值的记录算 `NONE`）。需要先部署数据仓库，再部署 RecruitOrbit 后端。
 
 v0.7.0：Skill 新增「开学员账号」：在对话里确认后，通过已安装的 training 插件调用 `drill_add_student`，在 Pre-course org 创建学员（trainee）账号，等同教师端 Add Student 弹窗。本插件不声明 training 的 MCP 服务，没装时提示安装。需要 training-module（trainer）和 drill-system 先部署对应版本。
