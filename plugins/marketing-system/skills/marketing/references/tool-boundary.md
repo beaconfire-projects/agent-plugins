@@ -4,7 +4,7 @@ The combined capability contract lists **70 tools** (companies 5, candidates 3, 
 
 Source paths below are code provenance under `backend/app/`, not runtime calls or relative file links.
 
-**Permission codes.** Every tool declares exactly one Authsome permission code `dw.<resource>::<action>` (`@mcp.tool(auth=...)`): a user without the code does not see the tool in the tool list and a call is rejected. Codes per group are given below; roles are configured in Authsome and are not part of this contract. If a needed tool is missing, say which code is missing and stop. Rows are further limited by the data scope (an AM: their own Vendors; an am-manager: own and subordinates' Vendors; scope All: every Vendor), see [Scope filters](scope-filters.md).
+**Permission codes.** Every tool declares an Authsome permission code (`@mcp.tool(auth=...)`): `dw.<resource>::<action>` for most tools, and `marketing.candidate::<action>` for finding, reading, editing and adding candidates and assigning their DMs once the new candidate rules are switched on: a user without the code does not see the tool in the tool list and a call is rejected. Codes per group are given below; roles are configured in Authsome and are not part of this contract. If a needed tool is missing, say which code is missing and stop. Rows are further limited by the data scope (an AM: their own Vendors; an am-manager: own and subordinates' Vendors; scope All: every Vendor), see [Scope filters](scope-filters.md).
 
 ## Companies (5)
 
@@ -16,15 +16,19 @@ Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `market
 - `marketing_get_company`
 - `marketing_update_company`
 
-## Candidates (3)
+## Candidates (7)
 
-Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on its permission code, so a tool is only listed for a user who holds it; the four below need `dw.candidate::read` (search, detail) or `dw.candidate::create` (add, search addable people). Other candidate tools: notes `::note` (deleting a note `::delete`), responsible AMs `::assign_am`, updates `::edit`.
+Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on its permission code, so a tool is only listed for a user who holds it. Search, detail, options, history, creating, editing and assigning DMs have their own permissions (`marketing.candidate::*`), separate from the `dw.candidate::*` codes that still gate notes, resumes, attachments, forms and links. Do not name a missing code to the user: a tool that is not listed means the user does not have that permission.
 
+- `marketing_search_candidates`
+- `marketing_get_candidate_detail`
+- `marketing_list_candidate_options`
+- `marketing_get_history` (`kind="candidate"`)
 - `marketing_add_candidate`
 - `marketing_search_addable_people`
-- `marketing_get_candidate_detail`
+- `marketing_add_candidate_from_bench`
 
-`marketing_add_candidate(candidate={...})` takes new-intake fields, or only `person_code` for existing-Person Bench conversion. The other three find and read back candidates; see [Create candidate](create-candidate.md). The candidate update, responsible-AM assignment, note and history tools carry the same tags but have no workflow in this skill, so they are not authorized here.
+`marketing_add_candidate(candidate={...})` creates a new person; `marketing_add_candidate_from_bench(person_code)` adds someone from the Bench list. See [Create candidate](create-candidate.md). The candidate update, DM assignment and note tools carry the same tags but have no workflow in this skill, so they are not authorized here.
 
 ## Consultant form and resume (5)
 
@@ -164,7 +168,7 @@ Source: `modules/marketing/mcp/trainer_calendar.py` (added 2026-12-02); each lis
 
 ## Explicit exclusions
 
-Staffing options, candidate update / responsible-AM / note / history tools (not part of any workflow in this skill), Slot, legacy ONB/offboarding, old submission, generic history, ingest, other delete and staffing-only position-management tools do not qualify merely because their names begin `marketing_`. Insights/statistics are outside this boundary. Do not load staffing or call REST/SQL/scripts to bypass a missing marketing capability. Person and Interview tools listed above qualify because their decorators explicitly include `marketing`, despite their source module name.
+Staffing options, candidate update / DM assignment / note tools (not part of any workflow in this skill), Slot, legacy ONB/offboarding, old submission, generic history, ingest, other delete and staffing-only position-management tools do not qualify merely because their names begin `marketing_`. Insights/statistics are outside this boundary. Do not load staffing or call REST/SQL/scripts to bypass a missing marketing capability. Person and Interview tools listed above qualify because their decorators explicitly include `marketing`, despite their source module name.
 
 Only single Person/Interview deletion is included. There is no bulk delete, candidate deletion, offer deletion or batch-create tool in this inventory. Dependency orchestration uses multiple existing calls, not a new nested/batch-create tool; see [Create orchestration](create-orchestration.md). The legacy staffing onboarding / offboarding tools were removed; formal OFR offers use the tools above. See [Interview](interview.md), [Person](person.md), and [Offer](offer.md) for each workflow's explicit confirmation and field requirements.
 
@@ -176,7 +180,7 @@ writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each 
 | Area | Tools |
 | --- | --- |
 | People | `dw:list_people`, `dw:get_person`, `dw:get_person_options` |
-| Candidates | `dw:search_candidates`, `dw:get_candidate`, `dw:list_candidate_notes`, `dw:list_candidate_options` |
+| Candidates | `dw:list_candidate_notes` only; search, detail and options are `marketing_` tools (see Candidates above) |
 | Positions | `dw:list_positions`, `dw:get_position`, `dw:list_vendors` |
 | Companies | `dw:list_companies`, `dw:get_company` |
 | Vendor AMs | `dw:list_vendor_ams` |
@@ -193,8 +197,7 @@ writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each 
 **Use a `dw:` tool for** finding a code, listing, searching and plain reads. **Stay on the `marketing_` tool for** the `version` of a record you are
 about to change, the read-back after a write (the copy lags by about a minute), and what the warehouse does not hold: trainer calendars (the three Trainer Calendar tools above are the only way to read them), audit history (`*_history`),
 interview slots, assignable AMs and trainers (Authsome), attachment and resume download links, consultant-form status, the interview overview and
-other statistics (metrics service), and the search helpers of the create flows. `dw:search_candidates` has no `current_status` or `lead` filter:
-read a candidate's progress with `marketing_get_candidate_detail` and a `position_code`.
+other statistics (metrics service), and the search helpers of the create flows.
 
 If a `dw:` tool is missing, the user lacks its permission, or its schema differs from what the references describe, stop and report the gap;
 never replace it with REST, SQL or a script.

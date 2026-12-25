@@ -1,12 +1,12 @@
 # Change an interview's time, result or score
 
-Tools: `dw:search_candidates`, `marketing_get_candidate`, `marketing_get_interview`, `dw:list_interviews`, `marketing_list_interview_options`, `marketing_update_interview`, `marketing_create_interview`. For slots (a recruiter's free times) use `references/slots.md`; to delete an interview created from wrong data use `references/delete.md`.
+Tools: `marketing_search_candidates`, `marketing_get_candidate`, `marketing_get_interview`, `dw:list_interviews`, `marketing_list_interview_options`, `marketing_update_interview`, `marketing_create_interview`. For slots (a recruiter's free times) use `references/slots.md`; to delete an interview created from wrong data use `references/delete.md`.
 
 ## Looking up interviews (read only)
 
 ### One candidate's interviews ("how many interviews does A have, and how did they go")
 
-1. Resolve the candidate as in the SKILL rules: a Candidate ID goes to `marketing_get_candidate`; a name goes to `dw:search_candidates` first, and if several candidates match, list them (ID, name, email, current status) and ask which one. Never merge the interviews of two people with the same name.
+1. Resolve the candidate as in the SKILL rules: a Candidate ID goes to `marketing_get_candidate`; a name goes to `marketing_search_candidates` first, and if several candidates match, list them (ID, name, email, current status) and ask which one. Never merge the interviews of two people with the same name.
 2. `marketing_get_candidate` returns all of the candidate's interviews. Reply with:
    - one line: the candidate (ID, name), the current status, and the count, for example "3 interviews: L1 Cleared, L2 Canceled, L2 Scheduled";
    - a table, oldest first: interview ID, round, date and time with zone, vendor recruiter, interviewer, result, score. Empty values show as `-`.

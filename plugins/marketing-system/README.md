@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.57.0：Candidate 的查询全部改走 Marketing(`marketing_search_candidates`、`marketing_get_candidate_detail`、`marketing_list_candidate_options`、`marketing_get_history`),不再用 DW 的 `search_candidates`、`get_candidate` 等旧工具;从 Bench 添加改用 `marketing_add_candidate_from_bench`;负责人改为 DM,工具名 `_am` 改为 `_dm`;按 `creatable_types` / `can_add_from_bench` 只提供用户能用的添加方式。备注、简历、附件、表单不变。需要先发 Marketing 后端(legacy 模式即可),再更新插件,在关闭 DW 旧入口之前完成。
+
 v0.56.1：`candidate-progress` 指定 TA / 主 Trainer 只限 Trainer Manager 和 Admin;需要先发 Marketing 后端,再更新插件。
 
 v0.56.0：去掉 `marketing_reopen_progress_task`,任务状态全部自动(轮次 → On going,最终结果 → Completed),已完成的任务直接改结果;需要先发 Marketing 后端,再更新插件。
