@@ -1,6 +1,6 @@
 # Change an interview's time, result or score
 
-Tools: `marketing_search_candidates`, `marketing_get_candidate`, `marketing_get_interview`, `dw:list_interviews`, `marketing_list_interview_options`, `marketing_update_interview`, `marketing_create_interview`. For slots (a recruiter's free times) use `references/slots.md`; to delete an interview created from wrong data use `references/delete.md`.
+Tools: `marketing_search_candidates`, `marketing_get_candidate`, `marketing_get_interview`, `marketing_list_interviews`, `marketing_list_interview_options`, `marketing_update_interview`, `marketing_create_interview`. For slots (a recruiter's free times) use `references/slots.md`; to delete an interview created from wrong data use `references/delete.md`.
 
 ## Looking up interviews (read only)
 
@@ -19,7 +19,7 @@ Tools: `marketing_search_candidates`, `marketing_get_candidate`, `marketing_get_
 
 ### Schedules by round and date
 
-To answer "who is interviewing today", "tomorrow's L1s" or "this week's L2 results", call `dw:list_interviews` with the filters instead of reading candidates one by one:
+To answer "who is interviewing today", "tomorrow's L1s" or "this week's L2 results", call `marketing_list_interviews` with the filters instead of reading candidates one by one:
 
 - `round`: `L1` or `L2`.
 - `date_from` and `date_to`: the interview date as written on the interview. For "today" use today's date in **US Eastern time** for both. With `date_from` the list comes back in time order (a schedule, oldest first); without it the newest come first.

@@ -1,6 +1,6 @@
 # Offers: create, read, change dates, cancel
 
-Tools: `marketing_search_offer_submissions`, `marketing_preview_offer_submission`, `marketing_create_offer`, `dw:list_offers`, `marketing_get_offer`, `marketing_get_offer_history`, `marketing_update_offer`, `marketing_cancel_offer`, `marketing_undo_cancel_offer`, `marketing_offer_options`, `marketing_search_offer_po_vendors`.
+Tools: `marketing_search_offer_submissions`, `marketing_preview_offer_submission`, `marketing_create_offer`, `marketing_list_offers`, `marketing_get_offer`, `marketing_get_offer_history`, `marketing_update_offer`, `marketing_cancel_offer`, `marketing_undo_cancel_offer`, `marketing_offer_options`, `marketing_search_offer_po_vendors`.
 
 An **Offer** (`OFR-nnnnnn`) belongs to one submission (one candidate and one position). The same submission can have several offers; each is independent. There is no separate onboarding or offboarding record: onboarding and offboarding are field groups of the offer, and nothing here deletes an offer (use cancel).
 
@@ -23,7 +23,7 @@ The candidate's marketing status follows the offers automatically (any On Projec
 
 ## Find an offer
 
-- `dw:list_offers` with `query` (`q` matches offer, submission, candidate, position and vendor; `status` filters by the four statuses; `page`, `page_size`). It lists every offer, including several for the same submission.
+- `marketing_list_offers` with `query` (`q` matches offer, submission, candidate, position and vendor; `status` filters by the four statuses; `page`, `page_size`). It lists every offer, including several for the same submission.
 - `marketing_get_offer` with the `OFR-` code returns all fields, the `version` and the history. `marketing_get_offer_history` returns only the change history.
 - An offer outside the user's vendors is `Not found`.
 

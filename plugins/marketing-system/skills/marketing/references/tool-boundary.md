@@ -172,9 +172,20 @@ Staffing options, candidate update / DM assignment / note tools (not part of any
 
 Only single Person/Interview deletion is included. There is no bulk delete, candidate deletion, offer deletion or batch-create tool in this inventory. Dependency orchestration uses multiple existing calls, not a new nested/batch-create tool; see [Create orchestration](create-orchestration.md). The legacy staffing onboarding / offboarding tools were removed; formal OFR offers use the tools above. See [Interview](interview.md), [Person](person.md), and [Offer](offer.md) for each workflow's explicit confirmation and field requirements.
 
+## Submission, interview and offer reads
+
+These records are read only through this server; the warehouse no longer serves them. Each tool needs `marketing.<resource>::read` once the new record
+rules are switched on (`dw.<resource>::read` before) and returns only the records the user may see.
+
+| Area | Tools |
+| --- | --- |
+| Submissions | `marketing_list_submissions`, `marketing_get_workspace_submission`, `marketing_submission_options` |
+| Interviews | `marketing_list_interviews`, `marketing_get_interview`, `marketing_list_interview_options`, `marketing_get_interview_overview` |
+| Offers | `marketing_list_offers`, `marketing_get_offer`, `marketing_offer_options` |
+
 ## Data Warehouse read tools (`dw:<name>`)
 
-Lookups are no longer served by this server's `marketing_` query tools. Read them from the `data-warehouse` MCP server (read-only; this skill
+Other lookups are no longer served by this server's `marketing_` query tools. Read them from the `data-warehouse` MCP server (read-only; this skill
 writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each tool needs its `dw.<resource>::read` code (DW slot tools: `dw.slot::read`) and applies the same data scope and field permissions as the Marketing System; a tool the user lacks is not listed.
 
 | Area | Tools |
@@ -184,9 +195,6 @@ writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each 
 | Positions | `dw:list_positions`, `dw:get_position`, `dw:list_vendors` |
 | Companies | `dw:list_companies`, `dw:get_company` |
 | Vendor AMs | `dw:list_vendor_ams` |
-| Submissions | `dw:list_submissions`, `dw:get_submission` |
-| Offers | `dw:list_offers`, `dw:get_offer`, `dw:offer_options` |
-| Interviews | `dw:list_interviews`, `dw:get_interview`, `dw:list_interview_options` |
 | On-call | `dw:list_on_call_schedule` |
 | Recruiting history | `dw:get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters) |
 | Interview questions | `dw:search_interview_questions`, `dw:get_question_frequency`, `dw:get_interview_document` (skill `interview-question-search`) |
