@@ -1,7 +1,7 @@
 # Candidates
 
 Tools of `marketing-system`: `marketing_search_candidates`, `marketing_get_candidate_detail`, `marketing_list_candidate_options`,
-`marketing_get_history` (`kind="candidate"`). Notes only: `dw:list_candidate_notes`. A Candidate is a person marked `is_candidate`.
+`marketing_get_history` (`kind="candidate"`). Comments: `marketing_list_candidate_comments`. A Candidate is a person marked `is_candidate`.
 
 Every tool returns only the candidates the user is allowed to see. An empty result or `Not found` therefore does not prove that the person
 is absent: say "not found among the candidates you can see", and never look for the person through another tool to get around it.
@@ -20,7 +20,9 @@ is absent: say "not found among the candidates you can see", and never look for 
 - `marketing_get_candidate_detail(code)`: profile fields plus the candidate's submissions (with vendor and client), interviews and offers
   (derived status). `level` belongs to a submission, not to the person. `can_edit` says whether the user may edit the profile.
 - `marketing_get_history(kind="candidate", code)`: who changed what and when.
-- `dw:list_candidate_notes(code)`: AM notes, newest first, deleted ones excluded. Notes are free text and may contain personal information: read
-  them only when the user asks, and quote what is needed.
+- `marketing_list_candidate_comments(code)`: comments of the types the user may read (AM, DM, Trainer, Staffing Recruiter), newest first, plus
+  `legacy_notes`, the read-only notes written before comments had types. A type missing from `readable_types` may have comments the user is not
+  allowed to see: say so, never "there are no comments". They are free text and may contain personal information: read them only when the user
+  asks, and quote what is needed. Writing them: the `staffing` skill, `references/candidate.md`.
 
 To shortlist candidates for a JD use `candidate-matching`, not repeated searches.

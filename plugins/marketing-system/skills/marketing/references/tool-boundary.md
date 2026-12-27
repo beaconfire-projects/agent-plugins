@@ -18,7 +18,7 @@ Source: `modules/marketing/mcp/tools.py`. Each listed decorator has tags `market
 
 ## Candidates (7)
 
-Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on its permission code, so a tool is only listed for a user who holds it. Search, detail, options, history, creating, editing and assigning DMs have their own permissions (`marketing.candidate::*`), separate from the `dw.candidate::*` codes that still gate notes, resumes, attachments, forms and links. Do not name a missing code to the user: a tool that is not listed means the user does not have that permission.
+Source: `modules/marketing/mcp/candidates.py` (moved from Staffing on 2026-11-22). Actual decorator tags: `staffing`, `marketing`, `candidates` (the `staffing` tag is kept for compatibility, like the shared interview tools). Every candidate tool carries an `auth=` rule on its permission code, so a tool is only listed for a user who holds it. Search, detail, options, history, creating, editing and assigning DMs have their own permissions (`marketing.candidate::*`), separate from the `dw.candidate::*` codes that still gate resumes, attachments, forms and links. Do not name a missing code to the user: a tool that is not listed means the user does not have that permission.
 
 - `marketing_search_candidates`
 - `marketing_get_candidate_detail`
@@ -191,7 +191,6 @@ writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each 
 | Area | Tools |
 | --- | --- |
 | People | `dw:list_people`, `dw:get_person`, `dw:get_person_options` |
-| Candidates | `dw:list_candidate_notes` only; search, detail and options are `marketing_` tools (see Candidates above) |
 | Positions | `dw:list_positions`, `dw:get_position`, `dw:list_vendors` |
 | Companies | `dw:list_companies`, `dw:get_company` |
 | Vendor AMs | `dw:list_vendor_ams` |
