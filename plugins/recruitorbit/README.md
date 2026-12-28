@@ -37,6 +37,7 @@
 | `get_lead` | 单个客资详情：联系方式、教育、最近职位、技能、LinkedIn Project、简历文件名 |
 | `get_lead_resume` | 简历的临时下载链接（管理员可取任意客资的） |
 | `list_reason_options` | 拒绝和稍后跟进的原因代码、允许的跟进月数 |
+| `list_lead_feedback` | （两种角色，只读）已经 Reject 或后续联系的人，包括直接在 ATS 创建的人：可按动作、原因、来源（浏览器插件 / Claude）、人员类型、方向、等级、反馈日期筛选，`q` 搜索，并返回每个原因的人数（`byReason`）。recruiter 只看到自己的，管理员看到全部或某个 recruiter 的 |
 | `reject_lead` | 拒绝一个客资，此人不再分配给任何人 |
 | `follow_up_lead` | 关闭客资并在 1 / 3 / 6 / 12 个月后重新可分配 |
 | `list_leads` | （admin，只读）所有或某个 recruiter（ID、邮箱或名字）的客资，可按类型、方向、等级、毕业时间窗口、分配时间筛选，每行带 recruiter 和联系方式，并返回当前筛选条件下每个 recruiter 的数量（`byRecruiter`） |
@@ -61,6 +62,8 @@
 然后在 `/mcp` 里对 `training` 选择 **Authenticate**。该工具要求 Drill System 里有 `admin` 或 `recruiter` 角色（服务端校验，和 RecruitOrbit 的 Recruiter 登记无关）；没有这个角色时工具不会出现。密码只在工具调用里使用，不会出现在确认信息、文件或页面里。
 
 ## 版本
+
+v0.10.0：新增 `list_lead_feedback`：按原因、来源、日期等查询已经 Reject 或后续联系的人，并返回每个原因的人数。需要先部署 RecruitOrbit 后端。
 
 v0.7.1：开学员账号不再按角色限制（drill 的角色代码还没确认），登录后即可使用。
 

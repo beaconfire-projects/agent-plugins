@@ -5,6 +5,7 @@ Feedback is **Reject** or **Follow up**. Only for the Recruiter's own people, an
 | Tool | Use |
 | --- | --- |
 | `list_pending_feedback(q?, assignedFrom?, assignedTo?, page?, pageSize?)` | People with a resume that still need feedback, newest first. |
+| `list_lead_feedback(...)` | People **already** rejected or followed up, by reason, source and date: [Feedback already given](feedback-given.md). Read only. |
 | `submit_lead_feedback(items)` | Feedback on 1 to 50 people in one call. Use it for people from the pending list and whenever there is more than one person. |
 | `reject_lead` / `follow_up_lead` | One open Lead by `assignmentId`, with or without a resume. |
 
