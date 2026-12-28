@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.60.0：`candidate-progress` 的可见范围改为和候选人相同：负责 DM 和主 Trainer 在 In Marketing 之后也能看；TA 只能看指派给自己的学员的基本信息（`basic_only`），没有联系方式和简历。需要先发 Marketing 后端，再更新插件。
+
 v0.59.0：Candidate 备注改为 Comment：`marketing_list/add/update/delete_candidate_comment(s)` 取代 `marketing_*_candidate_note(s)`,DW 的 `list_candidate_notes` 已删除。Comment 分 AM / DM / Trainer / Staffing Recruiter 四类,各自授权;只有作者能改能删;以前的备注是只读的 Legacy Notes。需要先发 Marketing 后端,再更新插件。
 
 v0.58.0：投递、面试、Offer 的查询全部改走 Marketing(`marketing_list_submissions`、`marketing_list_interviews`、`marketing_list_offers` 和对应的详情、选项工具),不再用 DW 的同名旧工具;权限范围按新规则(AM 看自己 Vendor 的,DM 看分配给自己的学员的,Trainer 只看面试)。需要先发 Marketing 后端,再更新插件,在关闭 DW 旧入口之前完成。
