@@ -14,7 +14,7 @@ Use only the `marketing_*` and `insights_*` tools of the connected `beaconfire` 
 | Look up interviews: one candidate's interviews and results, one interview by ID, or a schedule by round and date (read only) | `references/interview.md` (Looking up interviews) |
 | Change an interview's date, time, time zone, result, score, link, vendor recruiter, interviewer or notes | `references/interview.md` |
 | Create an offer for a candidate, read offers, set or correct the expected / actual start date or last day, confirm that the person started or left (Remap / Quit / Fired), fill onboarding / offboarding / HR fields, or cancel an offer (the candidate declined or the company rescinded it) and undo a cancellation | `references/offer.md` |
-| Add a candidate (an existing person or a new one), or change candidate information (name, contact, visa, address, date of birth, LinkedIn, Facebook, devices, type, level, rate, status) | `references/candidate.md` |
+| Add a candidate (an existing person or a new one), or change candidate information (name, contact, visa, address, date of birth, LinkedIn, Facebook, devices, type, level, rate, status), or assign its DMs and trainers | `references/candidate.md` |
 | Submit a candidate to a position, read a submission, or change its pay rate, availability, same client history or C2C employer | `references/submission.md` |
 | Create interview slots, put one or several candidates on slots, release or cancel slots, or reschedule after Need to Reschedule | `references/slots.md` |
 | Delete an interview created from wrong data (candidates are deleted in the web back office by a user with `dw.candidate::delete`; offers are canceled, not deleted) | `references/delete.md` |

@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.63.0：新增给 Candidate 分配、批量分配、去掉 Trainer 的流程,以及按 Trainer 筛选;培训后进度恢复为和 Candidate 同一套可见范围(DM 能看自己的学员,TA 只看基本信息 `basic_only`);DM 不能改营销状态。MCP 已在 prod,更新插件即可。
+
 v0.62.0：MCP 连接改为单一网关 `beaconfire`(`https://api-mcp-gateway.beaconfireinc.com/mcp`),取代原来的 `marketing-system`、`data-warehouse` 两个服务,只需登录一次;工具名不变,网关不加前缀,`customer_*` 全部来自 Marketing。各 Skill 不再用 `dw:<名字>` 写法,直接写工具名。更新插件后需要重新登录。
 
 v0.61.0：培训后进度改用单独的权限 `marketing.candidate_progress`;名单只含 Bench 且营销状态到 In Marketing;主 Trainer 或任务负责人看自己的学员(组长含组员),能看到的人列相同,取消 `basic_only`。需要先发 Marketing 后端,再更新插件。
