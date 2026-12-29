@@ -1,11 +1,11 @@
 ---
 name: candidate-matching
-description: Recommend up to five candidates from the Marketing pool (In Marketing) for a job description, a position or reference interview questions, through the Data Warehouse MCP. Use for "who fits this JD / position?", shortlisting people, or finding candidates with related interview-question experience. Read-only; ranks by related interview questions, tech stacks and the current resume.
+description: Recommend up to five candidates from the Marketing pool (In Marketing) for a job description, a position or reference interview questions, with the Data Warehouse tool on the `beaconfire` MCP gateway. Use for "who fits this JD / position?", shortlisting people, or finding candidates with related interview-question experience. Read-only; ranks by related interview questions, tech stacks and the current resume.
 ---
 
 # Candidate matching
 
-Use only the connected `data-warehouse` MCP tool `match_candidates` (tags `marketing`, `candidate-matching`). If it is missing the user lacks the permission or the server is not connected: say so and stop. Do not rank
+Use only the Data Warehouse tool `match_candidates` of the connected `beaconfire` MCP gateway (tags `marketing`, `candidate-matching`). If it is missing the user lacks the permission or the gateway is not connected: say so and stop. Do not rank
 people with the `marketing_*` tools, REST, SQL or scripts. Reading a recommended person is the
 `marketing` skill's job (its [query references](../marketing/references/query/candidates.md)).
 
@@ -54,8 +54,8 @@ column (`standard` = "recommended", `fallback` = "weak match, for reference only
 first as returned; never present a fallback as a firm recommendation. Keep `warnings` and the location note to a sentence or two. Expand
 evidence only when asked.
 
-**This server returns no resume link** (the original files are in S3, which the Data Warehouse does not read). Show `resume_id` and the file
-name from the reasons only as identifiers; never construct a link. To open the original resume, use the `marketing-system` plugin's
+**This tool returns no resume link** (the original files are in S3, which the Data Warehouse does not read). Show `resume_id` and the file
+name from the reasons only as identifiers; never construct a link. To open the original resume, use the `marketing` skill's
 Consultant form and resume workflow.
 
 ## Business constraints

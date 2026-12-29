@@ -1,6 +1,6 @@
 # marketing-system
 
-连接 Beaconfireinc Marketing System 的 MCP 服务（`https://api-marketing-mcp.beaconfireinc.com/mcp`），并提供 `marketing` 和 `staffing` Skills，用来对 Staffing（Meta Data Center 招聘流程）的数据做受控修改。同一个插件还连接 Beaconfireinc Data Warehouse 的只读 MCP 服务（`https://api-data-warehouse-system.beaconfireinc.com/mcp`），`marketing` Skill 里的查询（人员、候选人、岗位、公司、Submission、面试、Offer、on-call 排班）改用它的 `dw:` 只读工具，另有 `interview-question-search`（检索面试题）和 `candidate-matching`（按 JD 推荐候选人）两个只读 Skills；所有修改仍走 `marketing_*` 工具。目前只有生产环境（没有 dev 环境），所以只提供正式版插件 `marketing-system`。
+连接 Beaconfireinc MCP 网关（服务名 `beaconfire`，`https://api-mcp-gateway.beaconfireinc.com/mcp`），并提供 `marketing` 和 `staffing` Skills，用来对 Staffing（Meta Data Center 招聘流程）的数据做受控修改。网关按原工具名同时提供 Marketing System 和 Data Warehouse（只读）的工具：`marketing` Skill 里人员、岗位、公司、on-call 排班等查询用 Data Warehouse 的只读工具（候选人、Submission、面试、Offer 用 `marketing_*`），另有 `interview-question-search`（检索面试题）和 `candidate-matching`（按 JD 推荐候选人）两个只读 Skills；所有修改仍走 `marketing_*` 等写工具。目前只有生产环境（没有 dev 环境），所以只提供正式版插件 `marketing-system`。
 
 ## 安装
 
@@ -12,6 +12,8 @@
 首次使用时按提示完成 Authsome 登录。每个工具需要一个权限码 `dw.<resource>::<action>`（由 Authsome 按角色授予），**看不到工具即无权限**；数据范围（AM 只看自己 Vendor 的数据，am-manager 看自己及下属）和字段可见性也由 Authsome 决定。权限改了需要重新登录、MCP 断开重连才生效。
 
 ## 工具名与版本
+
+v0.62.0：MCP 连接改为单一网关 `beaconfire`(`https://api-mcp-gateway.beaconfireinc.com/mcp`),取代原来的 `marketing-system`、`data-warehouse` 两个服务,只需登录一次;工具名不变,网关不加前缀,`customer_*` 全部来自 Marketing。各 Skill 不再用 `dw:<名字>` 写法,直接写工具名。更新插件后需要重新登录。
 
 v0.61.0：培训后进度改用单独的权限 `marketing.candidate_progress`;名单只含 Bench 且营销状态到 In Marketing;主 Trainer 或任务负责人看自己的学员(组长含组员),能看到的人列相同,取消 `basic_only`。需要先发 Marketing 后端,再更新插件。
 

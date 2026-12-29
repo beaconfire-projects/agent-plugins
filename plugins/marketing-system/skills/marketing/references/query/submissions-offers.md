@@ -1,6 +1,6 @@
 # Submissions and offers
 
-Tools (marketing-system, not the warehouse): `marketing_list_submissions`, `marketing_get_workspace_submission`; `marketing_list_offers`, `marketing_get_offer`,
+Tools (marketing tools, not the warehouse): `marketing_list_submissions`, `marketing_get_workspace_submission`; `marketing_list_offers`, `marketing_get_offer`,
 `marketing_offer_options`.
 
 ## Submissions
