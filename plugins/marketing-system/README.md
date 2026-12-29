@@ -13,6 +13,8 @@
 
 ## 工具名与版本
 
+v0.61.0：培训后进度改用单独的权限 `marketing.candidate_progress`;名单只含 Bench 且营销状态到 In Marketing;主 Trainer 或任务负责人看自己的学员(组长含组员),能看到的人列相同,取消 `basic_only`。需要先发 Marketing 后端,再更新插件。
+
 v0.60.0：`candidate-progress` 的可见范围改为和候选人相同：负责 DM 和主 Trainer 在 In Marketing 之后也能看；TA 只能看指派给自己的学员的基本信息（`basic_only`），没有联系方式和简历。需要先发 Marketing 后端，再更新插件。
 
 v0.59.0：Candidate 备注改为 Comment：`marketing_list/add/update/delete_candidate_comment(s)` 取代 `marketing_*_candidate_note(s)`,DW 的 `list_candidate_notes` 已删除。Comment 分 AM / DM / Trainer / Staffing Recruiter 四类,各自授权;只有作者能改能删;以前的备注是只读的 Legacy Notes。需要先发 Marketing 后端,再更新插件。
