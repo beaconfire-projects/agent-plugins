@@ -1,6 +1,6 @@
 # Interviews
 
-Tools (marketing tools, not the warehouse): `marketing_list_interviews`, `marketing_get_interview`, `marketing_list_interview_options`.
+Tools (marketing-system, not the warehouse): `marketing_list_interviews`, `marketing_get_interview`, `marketing_list_interview_options`.
 
 - `marketing_list_interviews`: filters `candidate_code`, `result` (the stored value, case-insensitive; **`Cleared` also matches the old name `Passed`**),
   `round` (L1, L2, C1, …, Practice), `date_from` / `date_to` (the date as written on the interview, in its own time zone; for today's

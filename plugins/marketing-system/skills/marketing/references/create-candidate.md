@@ -24,7 +24,7 @@ Do not use REST, SQL, scripts, or candidate **update / DM-assignment / note** to
 1. Call `marketing_search_candidates(query=…)` with the supplied code, email or name and compare exact identity. Reuse an unambiguous existing candidate instead of creating another. The search lists only what the caller is allowed to see, so an empty result does not prove the person is absent.
 2. To convert an existing Person, call `marketing_search_addable_people(query=…)`. Without a query it lists only people who are not candidates yet; with a query it also lists people who already are (`is_candidate` true: they cannot be added again, reuse them). Take the exact `person_code` from this result.
 3. If neither finds the person and the request has complete identity for a genuinely new person, create a new one and rely on the server duplicate checks; do not claim comprehensive absence, and do not use create to probe for identities.
-4. Users who are allowed to read People may additionally inspect Person records with `list_people` / `marketing_get_person` (`marketing,people`). If those tools are not in the tool list the user does not have it; do not bypass the denial.
+4. Users who are allowed to read People may additionally inspect Person records with `dw:list_people` / `marketing_get_person` (`marketing,people`). If those tools are not in the tool list the user does not have it; do not bypass the denial.
 
 ### Existing Person → Bench
 
@@ -45,7 +45,7 @@ Unknown fields are rejected: no `position`, `level`, `auto_submit`, batch, candi
 
 ## C2C employer is a name-based special case
 
-Before supplying `employer_name`, search `list_companies(q)` and inspect exact names with `marketing_get_company`. Resolve ambiguous names with the user. The server matches the display name case-insensitively after trimming, reuses the first exact match, or creates a new company flagged as C2C. It does not accept an employer code, company roles or flags, and does not return the company code. If duplicate exact names cannot be told apart through this name-only contract, stop that association rather than let it pick an unintended company. Do not invent Vendor/Client roles for it. A Submission's `employer_code` is a separate optional association: resolve it through the submission employer selector and do not assume it is copied from the candidate.
+Before supplying `employer_name`, search `dw:list_companies(q)` and inspect exact names with `marketing_get_company`. Resolve ambiguous names with the user. The server matches the display name case-insensitively after trimming, reuses the first exact match, or creates a new company flagged as C2C. It does not accept an employer code, company roles or flags, and does not return the company code. If duplicate exact names cannot be told apart through this name-only contract, stop that association rather than let it pick an unintended company. Do not invent Vendor/Client roles for it. A Submission's `employer_code` is a separate optional association: resolve it through the submission employer selector and do not assume it is copied from the candidate.
 
 ## Readback, errors and unknown outcomes
 

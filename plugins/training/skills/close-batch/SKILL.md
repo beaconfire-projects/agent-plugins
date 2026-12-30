@@ -9,7 +9,7 @@ Close batch is a drill operation. `drill_close_batch` calls Marketing, and only 
 
 ## Flow
 
-1. Find the batch with `list_batches` (take `batch_id`, the Mongo batch id) and, if useful, the roster with `list_trainees` (`training_status` ACTIVE). Ask when several batches match.
+1. Find the batch with `dw:list_batches` (take `batch_id`, the Mongo batch id) and, if useful, the roster with `dw:list_trainees` (`training_status` ACTIVE). Ask when several batches match.
 2. **Preview**: `drill_close_batch(batch_id, confirm=false)`. Nothing is written. Show the user:
    - `to_convert`: trainees that will become Candidates;
    - `already_converted`: people who are already Candidates; they are updated to Bench / In Preparation as well;
