@@ -4,20 +4,11 @@ Creates a drill trainee account in the **Pre-course** organization. It is the sa
 
 Only when the user asks for it. This creates a real account and can send a real email.
 
-## The tool comes from the `training` plugin
+## The tool is a Drill System tool
 
-`drill_add_student` is a tool of the `training` plugin's MCP server (the Drill System), **not** of `recruitorbit`. It is the only tool of that server this skill uses. Do not call any other `drill_*` tool, the REST API, SQL or scripts, and do not add or edit an MCP server yourself.
+`drill_add_student` belongs to the Drill System, **not** to RecruitOrbit. The `beaconfire` gateway serves both, so no other plugin is needed. It is the only Drill System tool this skill uses. Do not call any other `drill_*` tool, the REST API, SQL or scripts, and do not add or edit an MCP server yourself.
 
-If `drill_add_student` is not available, tell the user which case applies and stop:
-
-1. **The `training` plugin is not installed.** Ask them to install it, then sign in:
-   ```text
-   /plugin marketplace add https://github.com/beaconfire-projects/agent-plugins
-   /plugin install training@beaconfireinc
-   ```
-   then open `/mcp` and **Authenticate** `training`.
-2. **It is installed but not signed in** (the server shows as needing authentication): ask them to open `/mcp` and **Authenticate** `training`.
-3. **Signed in, but the tool is still missing:** the Drill System does not offer the tool to this connection (no role is needed, so this is a stale connection or a Drill System version without the tool). Ask them to re-authenticate `training` in `/mcp`; if it is still missing, tell them the Drill System has to be updated. Do not look for a workaround.
+If `drill_add_student` is not available while the RecruitOrbit tools are, the Drill System does not offer the tool to this connection (a stale connection or a Drill System version without the tool). Ask the user to re-authenticate `beaconfire` in `/mcp`; if it is still missing, tell them the Drill System has to be updated, and stop. Do not look for a workaround.
 
 ## Steps
 

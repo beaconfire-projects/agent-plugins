@@ -1,17 +1,17 @@
 # Lead pages (claude.ai Artifact with live RecruitOrbit calls)
 
-For "做一个页面 / 名单页面 / 给同事看的列表" of the Leads uploaded to ATS or of the LinkedIn Leads. The page holds **no Lead data**: it is an Artifact that calls the RecruitOrbit MCP server of whoever opens it, with that person's own sign-in. A Recruiter opening it sees their own Leads, an admin everyone's; someone without access sees nothing. So the page can be shared, and Lead data never passes through this conversation.
+For "做一个页面 / 名单页面 / 给同事看的列表" of the Leads uploaded to ATS or of the LinkedIn Leads. The page holds **no Lead data**: it is an Artifact that calls RecruitOrbit tools through the `beaconfire` MCP gateway of whoever opens it, with that person's own sign-in. A Recruiter opening it sees their own Leads, an admin everyone's; someone without access sees nothing. So the page can be shared, and Lead data never passes through this conversation.
 
 Never paste rows you fetched in chat into the page, and never embed sample rows taken from real results.
 
 ## Publish
 
-1. Find the RecruitOrbit server in this session: the segment between `mcp__` and the next `__` of the `recruitorbit` tools (for example `claude_ai_recruitorbit` or `plugin_recruitorbit_recruitorbit`). If no such tools are present, tell the user to install the `recruitorbit` plugin and authenticate it, then stop.
+1. Find the gateway server in this session: the segment between `mcp__` and the next `__` of the RecruitOrbit tools such as `ats_leads_report` (for example `claude_ai_beaconfire` or `plugin_recruitorbit_beaconfire`). If no such tools are present, tell the user to install the `recruitorbit` plugin and authenticate `beaconfire`, then stop.
 2. Publish with the Artifact tool and declare only what the page calls:
    - ATS page: `capabilities: {mcp: {servers: [{server: "<segment>", tools: ["ats_leads_report", "get_lead_resume", "lead_summary"]}]}, downloads: true}`
    - LinkedIn page: `capabilities: {mcp: {servers: [{server: "<segment>", tools: ["linkedin_leads_report", "get_lead_conversation", "get_lead_resume", "lead_summary"]}]}, downloads: true}`
 3. The publish result states the connector's display name for that segment. Every `callTool` in the page uses that exact display name; if it differs from what the page uses, fix the page and publish again.
-4. Tell the user: each viewer opens the page, allows RecruitOrbit when asked, and sees what their own account may see.
+4. Tell the user: each viewer opens the page, allows the `beaconfire` connector when asked, and sees what their own account may see.
 
 ## Page behaviour
 

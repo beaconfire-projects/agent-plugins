@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "recruitorbit": {
+    "beaconfire": {
       "type": "http",
-      "url": "https://api-recruitorbit.beaconfireinc.com/mcp"
+      "url": "https://api-mcp-gateway.beaconfireinc.com/mcp"
     }
   }
 }

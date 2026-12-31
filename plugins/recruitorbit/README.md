@@ -1,13 +1,13 @@
 # recruitorbit
 
-连接 RecruitOrbit 客资系统的 MCP 服务（`https://api-recruitorbit.beaconfireinc.com/mcp`），并提供 `recruiting` Skill：
+通过 Beaconfireinc MCP 网关（`beaconfire`，`https://api-mcp-gateway.beaconfireinc.com/mcp`）使用 RecruitOrbit 客资系统，并提供 `recruiting` Skill：
 
 - **Recruiter**：查看分配给自己的客资，包括有联系方式的 Direct 客资（有邮箱）和没有联系方式的 LinkedIn 客资（在自己的 LinkedIn Project 里）；看概况、按类型 / 方向 / 等级列出、看单个客资详情和简历下载链接；在对话里确认后拒绝客资或设为稍后跟进。
 - **报表（两种角色都能用）**：已上 ATS 的客资名单（教育、工作经历、手机号是否为造的号、ATS ID、上传时间），LinkedIn 客资报表（所在 Project、联系状态、是否回复、最后一条消息、收到的 LinkedIn 简历），单个客资的 LinkedIn 聊天记录。recruiter 只看到自己的，管理员看到全部。
 - **页面**：让 Claude 做一个可以分享的名单页面（claude.ai Artifact）。页面不保存任何客资数据，谁打开就用谁自己的 RecruitOrbit 登录实时查询，支持筛选、搜索、分页、查看简历和聊天记录、导出 CSV。
 - **Admin**：只读查看任意 recruiter 的客资（按 recruiter、类型、方向、等级、分配时间列出，看单个客资详情，含联系方式），看每个 recruiter 手上的客资数量；查看和调整每个方向（DE、AI、Backend）的分配比例（例如 AI 2:2:1:1），先展示调整前后，明确确认后才保存。
 
-- **开学员账号**：对话里确认后，给学生开 drill 账号（Pre-course org 的 trainee 账号，等同教师端 Trainee Management 页的 **Add Student** 弹窗：姓名、邮箱、密码，默认邮件发送登录信息）。这一步调用的是 **training 插件**的 `drill_add_student` 工具，本插件不内置也不声明它的 MCP 服务：没装 training 插件时 Claude 会提示你先安装并登录。
+- **开学员账号**：对话里确认后，给学生开 drill 账号（Pre-course org 的 trainee 账号，等同教师端 Trainee Management 页的 **Add Student** 弹窗：姓名、邮箱、密码，默认邮件发送登录信息）。这一步调用的是 Drill System 的 `drill_add_student` 工具，同一个网关提供，不需要另装插件。
 
 所有时间都是美东时间（America/New_York）：返回的时间带纽约时区偏移，日期筛选按美东自然日算，起止两天都包含在内。所有列表都支持分页（每页最多 100 条）和搜索（姓名、邮箱、手机、学校、专业、公司等）。
 
@@ -20,7 +20,7 @@
 /plugin install recruitorbit@beaconfireinc
 ```
 
-安装后在 `/mcp` 里对 `recruitorbit` 选择 **Authenticate**，用公司账号在 Authsome 登录。不需要手动添加连接器，也不需要任何密钥。
+安装后在 `/mcp` 里对 `beaconfire` 选择 **Authenticate**，用公司账号在 Authsome 登录。不需要手动添加连接器，也不需要任何密钥。
 
 ## 权限
 
@@ -51,17 +51,9 @@
 | `set_distribution_caps` | （admin）修改一个 recruiter 的每日上限：简历渠道 `directDailyCap`、LinkedIn 渠道 `linkedinDailyCap`（`null` 表示不限） |
 | `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。另返回 ATS 的 Orientation 状态（`orientationStatus`：`NONE` / `SHOW` / `NO_SHOW`）。可按 `status`、`orientationStatus`、`atsRecruiterId`、`batch`（Batch id，或 Batch 名字的一部分，不分大小写）、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
 
-## 依赖 training 插件（只在开学员账号时需要）
-
-开学员账号用的是 `training` 插件里的 `drill_add_student`，要先安装并登录它：
-
-```text
-/plugin install training@beaconfireinc
-```
-
-然后在 `/mcp` 里对 `training` 选择 **Authenticate**。该工具要求 Drill System 里有 `admin` 或 `recruiter` 角色（服务端校验，和 RecruitOrbit 的 Recruiter 登记无关）；没有这个角色时工具不会出现。密码只在工具调用里使用，不会出现在确认信息、文件或页面里。
-
 ## 版本
+
+v0.11.0：MCP 连接改为网关 `beaconfire`，取代原来的 `recruitorbit` 服务，工具名不变；开学员账号不再需要 training 插件。更新插件后需要重新登录。
 
 v0.10.0：新增 `list_lead_feedback`：按原因、来源、日期等查询已经 Reject 或后续联系的人，并返回每个原因的人数。需要先部署 RecruitOrbit 后端。
 
