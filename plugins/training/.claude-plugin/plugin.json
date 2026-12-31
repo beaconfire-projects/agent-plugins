@@ -1,13 +1,14 @@
 {
   "name": "training",
   "displayName": "Beaconfireinc Training",
-  "version": "0.8.0",
-  "description": "Trainer and One-on-One work through the drill MCP server: batches and categories, trainee profiles (tags, comments, exit status), attendance (manual or Zoom auto check-in), and weekly 1-on-1 meetings (Trainers, DMs, scores, decisions, ranking). Reads and writes use the drill_* tools and follow the Training permissions; writes need a preview and confirmation. Works in chat and as the tool layer for artifact pages.",
+  "version": "0.8.1",
+  "description": "Trainer and One-on-One work through the Beaconfireinc MCP gateway: batches and categories, trainee profiles (tags, comments, exit status), attendance (manual or Zoom auto check-in), and weekly 1-on-1 meetings (Trainers, DMs, scores, decisions, ranking). Reads and writes use the drill_* tools and follow the Training permissions; writes need a preview and confirmation. Works in chat and as the tool layer for artifact pages.",
   "author": {
     "name": "Beaconfire Engineering"
   },
   "repository": "git@github.com:beaconfire-projects/agent-plugins.git",
   "keywords": [
+    "mcp-gateway",
     "mcp",
     "beaconfireinc",
     "drill-system",

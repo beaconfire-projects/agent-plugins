@@ -1,8 +1,8 @@
 # Verified tool boundary
 
-Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
+Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links. At runtime every tool below is called on the one `beaconfire` MCP gateway under exactly this name; which ones are listed depends on the signed-in user.
 
-## Writes: `training` MCP (13)
+## Writes: Drill tools (13)
 
 Decorator tags `drill`, `trainee-summary`.
 

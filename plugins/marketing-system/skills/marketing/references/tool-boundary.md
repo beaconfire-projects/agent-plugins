@@ -174,7 +174,7 @@ Only single Person/Interview deletion is included. There is no bulk delete, cand
 
 ## Submission, interview and offer reads
 
-These records are read only through this server; the warehouse no longer serves them. Each tool needs `marketing.<resource>::read` once the new record
+These records are read only through `marketing_` tools; the warehouse no longer serves them. Each tool needs `marketing.<resource>::read` once the new record
 rules are switched on (`dw.<resource>::read` before) and returns only the records the user may see.
 
 | Area | Tools |
@@ -183,28 +183,28 @@ rules are switched on (`dw.<resource>::read` before) and returns only the record
 | Interviews | `marketing_list_interviews`, `marketing_get_interview`, `marketing_list_interview_options`, `marketing_get_interview_overview` |
 | Offers | `marketing_list_offers`, `marketing_get_offer`, `marketing_offer_options` |
 
-## Data Warehouse read tools (`dw:<name>`)
+## Data Warehouse read tools
 
-Other lookups are no longer served by this server's `marketing_` query tools. Read them from the `data-warehouse` MCP server (read-only; this skill
-writes each as `dw:<name>`, the old name without the `marketing_` prefix). Each tool needs its `dw.<resource>::read` code (DW slot tools: `dw.slot::read`) and applies the same data scope and field permissions as the Marketing System; a tool the user lacks is not listed.
+Other lookups are no longer served by `marketing_` query tools. Read them with the Data Warehouse tools of the `beaconfire` gateway (read-only; each
+has the old name without the `marketing_` prefix). Each tool needs its `dw.<resource>::read` code (DW slot tools: `dw.slot::read`) and applies the same data scope and field permissions as the Marketing System; a tool the user lacks is not listed.
 
 | Area | Tools |
 | --- | --- |
-| People | `dw:list_people`, `dw:get_person`, `dw:get_person_options` |
-| Positions | `dw:list_positions`, `dw:get_position`, `dw:list_vendors` |
-| Companies | `dw:list_companies`, `dw:get_company` |
-| Vendor AMs | `dw:list_vendor_ams` |
-| On-call | `dw:list_on_call_schedule` |
-| Recruiting history | `dw:get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters) |
-| Interview questions | `dw:search_interview_questions`, `dw:get_question_frequency`, `dw:get_interview_document` (skill `interview-question-search`) |
-| Matching | `dw:match_candidates` (skill `candidate-matching`) |
+| People | `list_people`, `get_person`, `get_person_options` |
+| Positions | `list_positions`, `get_position`, `list_vendors` |
+| Companies | `list_companies`, `get_company` |
+| Vendor AMs | `list_vendor_ams` |
+| On-call | `list_on_call_schedule` |
+| Recruiting history | `get_recruiting_history` (person_code → recruiting candidate, applications, interviews, offer letters) |
+| Interview questions | `search_interview_questions`, `get_question_frequency`, `get_interview_document` (skill `interview-question-search`) |
+| Matching | `match_candidates` (skill `candidate-matching`) |
 
 `hello` and `ping` only check the connection.
 
-**Use a `dw:` tool for** finding a code, listing, searching and plain reads. **Stay on the `marketing_` tool for** the `version` of a record you are
+**Use a Data Warehouse tool for** finding a code, listing, searching and plain reads. **Stay on the `marketing_` tool for** the `version` of a record you are
 about to change, the read-back after a write (the copy lags by about a minute), and what the warehouse does not hold: trainer calendars (the three Trainer Calendar tools above are the only way to read them), audit history (`*_history`),
 interview slots, assignable AMs and trainers (Authsome), attachment and resume download links, consultant-form status, the interview overview and
 other statistics (metrics service), and the search helpers of the create flows.
 
-If a `dw:` tool is missing, the user lacks its permission, or its schema differs from what the references describe, stop and report the gap;
+If a Data Warehouse tool is missing, the user lacks its permission, or its schema differs from what the references describe, stop and report the gap;
 never replace it with REST, SQL or a script.

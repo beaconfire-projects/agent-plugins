@@ -1,8 +1,8 @@
 # Verified tool boundary
 
-Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links.
+Source paths below are code provenance in the `beaconfire-drill-system` and `data-warehouse-system` backends (`backend/app/`), not runtime calls or links. At runtime every tool below is called on the one `beaconfire` MCP gateway under exactly this name; which ones are listed depends on the signed-in user.
 
-## Writes: `training` MCP (7)
+## Writes: Drill tools (7)
 
 Source: `modules/attendance/mcp/tools.py`; decorator tags `drill`, `attendance`; the access rule is a Trainer-level role check, so a caller without it does not see the tools.
 

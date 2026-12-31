@@ -1,15 +1,15 @@
 ---
 name: interview-question-search
-description: Search historical interview questions, see which questions are asked most often, and read the stored question document of one interview, through the Data Warehouse MCP. Use for "what do they ask for Kafka / Java L2", "most common questions for this vendor", "what was asked in INT-0123". Read-only; it never changes an interview or its link.
+description: Search historical interview questions, see which questions are asked most often, and read the stored question document of one interview, with the Data Warehouse tools on the `beaconfire` MCP gateway. Use for "what do they ask for Kafka / Java L2", "most common questions for this vendor", "what was asked in INT-0123". Read-only; it never changes an interview or its link.
 ---
 
 # Interview question search
 
-Use only the connected `data-warehouse` MCP tools `search_interview_questions`, `get_question_frequency` and `get_interview_document`
+Use only the Data Warehouse tools of the connected `beaconfire` MCP gateway: `search_interview_questions`, `get_question_frequency` and `get_interview_document`
 (all tagged `interview-questions`). If one is missing, the user lacks the permission or
-the server is not connected: say so and stop. Do not use the `marketing-system` plugin, REST, SQL or scripts as a substitute.
+the gateway is not connected: say so and stop. Do not use `marketing_*` tools, REST, SQL or scripts as a substitute.
 
-Re-fetching a document and changing an interview's link are **writes**: they belong to the `marketing-system` plugin
+Re-fetching a document and changing an interview's link are **writes**: they belong to the `marketing` skill
 (`marketing_refresh_interview_questions`, the Interview workflow), not here.
 
 ## Where the data comes from
@@ -45,7 +45,7 @@ holds a replicated copy, so a document fetched a moment ago may not be here yet.
 - `failed` with a 403/404 message means the Marketing System cannot read that Google Doc. Re-fetching will not help; ask the owner to share
   the document with the service account or correct the link on the interview (Marketing System).
 - Questions and links can be business-sensitive. Quote what is needed and do not copy question text into other tools.
-- This server has no per-user visibility rules: a result can include interviews the user could not open in the Marketing System. Share
+- These Data Warehouse tools have no per-user visibility rules: a result can include interviews the user could not open in the Marketing System. Share
   only what the user asked for.
 
 ## Error handling

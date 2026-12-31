@@ -1,13 +1,13 @@
 ---
 name: batch-management
-description: Look up, create and change training batches and batch categories. Reads (which batches or categories exist, start and end dates, Zoom link) use the drill query tools; every change uses the verified drill_* tools of the training MCP. Use for "which batches or categories exist", "is there a Java batch starting in January", "create a batch for category X starting on date", "change the start or end date, name, Zoom link or type of a batch", "create / rename / deactivate a batch category". Trainers and admins only for changes; every write follows read, preview and explicit confirmation. Not for trainee, attendance or weekly 1-on-1 work (use those skills).
+description: Look up, create and change training batches and batch categories. Reads (which batches or categories exist, start and end dates, Zoom link) use the drill query tools; every change uses the verified drill_* tools. All of them are served by the `beaconfire` MCP gateway. Use for "which batches or categories exist", "is there a Java batch starting in January", "create a batch for category X starting on date", "change the start or end date, name, Zoom link or type of a batch", "create / rename / deactivate a batch category". Trainers and admins only for changes; every write follows read, preview and explicit confirmation. Not for trainee, attendance or weekly 1-on-1 work (use those skills).
 ---
 
 # Batch and category management
 
 Batches and categories live in the training service. The warehouse holds a copy for reading; `drill_create_batch`, `drill_update_batch`, `drill_create_batch_category` and `drill_update_batch_category` forward to the training service and do not write the teaching tables.
 
-**Reads use the drill query tools.** Every lookup (list, find, show, count) uses a read-only `drill_list_*` / `drill_get_*` tool of the `training` MCP server; see [Query rules](#query-rules-reads). Every change uses a `drill_*` tool of the `training` MCP server. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `training` server is not connected, say so and ask the user to connect it.
+**Reads use the drill query tools.** Every lookup (list, find, show, count) uses a read-only `drill_list_*` / `drill_get_*` tool on the `beaconfire` MCP gateway; see [Query rules](#query-rules-reads). Every change uses a `drill_*` tool on the same gateway. Both are listed in the [tool inventory](references/tool-boundary.md). Do not use REST, SQL, scripts or another plugin to bypass this boundary. If a required tool is unavailable, stop and report the gap; if the `beaconfire` server is not connected, say so and ask the user to connect it.
 
 ## Pick the workflow
 

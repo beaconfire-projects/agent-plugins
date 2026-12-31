@@ -1,6 +1,6 @@
 # Candidates
 
-Tools of `marketing-system`: `marketing_search_candidates`, `marketing_get_candidate_detail`, `marketing_list_candidate_options`,
+Marketing tools: `marketing_search_candidates`, `marketing_get_candidate_detail`, `marketing_list_candidate_options`,
 `marketing_get_history` (`kind="candidate"`). Comments: `marketing_list_candidate_comments`. A Candidate is a person marked `is_candidate`.
 
 Every tool returns only the candidates the user is allowed to see. An empty result or `Not found` therefore does not prove that the person

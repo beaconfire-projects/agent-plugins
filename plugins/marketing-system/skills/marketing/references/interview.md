@@ -11,7 +11,7 @@ Use `marketing_search_interview_submissions(query?, candidate_code?, submission_
 - Present a compact list: person code/name/contact, submission code, position code/title, vendor/client, configured rounds. Each row is one submission; the same person may appear more than once. Paginate and state total/page; do not assume the first match or an empty first-page filter proves the Person has no submissions.
 - Ask which row if there is ambiguity. Never select based only on a shared name. For an explicit interview-create goal with no submission, follow [Create orchestration](create-orchestration.md) to resolve/create supported dependencies, stating the plan; do not create anything for a search-only request.
 
-Read the selected `marketing_get_interview_submission(code)`. It returns person/contact, position/vendor/client, configured and currently available rounds, existing interviews, allowed results/times/timezones and position-specific recruiters/trainers. Display the chosen person and position before writing. A Person without a visible submission cannot be selected here; scoped denial is not permission for a broad Person lookup workaround.
+Read the selected `marketing_get_interview_submission(submission_code)`. It returns person/contact, position/vendor/client, configured and currently available rounds, existing interviews, allowed results/times/timezones and position-specific recruiters/trainers. Display the chosen person and position before writing. A Person without a visible submission cannot be selected here; scoped denial is not permission for a broad Person lookup workaround.
 
 ## Create an interview
 

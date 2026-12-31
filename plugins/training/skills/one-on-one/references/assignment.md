@@ -17,7 +17,7 @@ The weekly assignment is started by a person, not by a job. Generating it is a t
 1. `drill_list_week_assignments(batch_id, week_no)`: the batch's Trainers, each Trainer's trainees this week, and active trainees without a Trainer (with their DM when one is set).
 2. For fairness use `drill_get_trainer_meeting_stats(batch_id)`: weeks each Trainer has already had each trainee across all batches (0 = never met). Prefer a Trainer with 0 and say why.
 3. Take the batch's `start_date` and `end_date` from `drill_list_batches` (same `batch_id`).
-4. Preview, then `drill_set_week_trainer(batch_id, week_no, trainee_candidate_id, trainer_person_id, batch_start_date, batch_end_date?)`. `trainer_person_id` must be a Trainer of the batch. Omit `batch_end_date` when the batch has none. Creating an assignment is only allowed for the current week or later, as the server decides; show its error otherwise.
+4. Preview, then `drill_set_week_trainer(batch_id, week_no, trainee_candidate_id, trainer_person_id, batch_start_date, batch_end_date?)`. `trainer_person_id` must be a Trainer of the batch. Omit `batch_end_date` when the batch has none. Creating an assignment is only allowed for the current week or a week that is already initialized, as the server decides; show its error otherwise.
 
 **DM of one trainee** (DM Manager or Admin): find the DM's `master.person.id` (`drill_list_assignable_ams(role_code="dm")`), preview, then `drill_set_trainee_dm(batch_id, trainee_candidate_id, dm_person_id, week_no?)`. A trainee has one DM per batch, so every week of the trainee changes, earlier weeks included; say so in the preview. `week_no` only creates that week's row when the trainee has none. No Trainer is needed.
 

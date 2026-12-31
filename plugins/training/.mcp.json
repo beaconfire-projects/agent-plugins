@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "training": {
+    "beaconfire": {
       "type": "http",
-      "url": "https://training-system.beaconfireinc.com/mcp"
+      "url": "https://api-mcp-gateway.beaconfireinc.com/mcp"
     }
   }
 }
