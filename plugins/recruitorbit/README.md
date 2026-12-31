@@ -49,9 +49,17 @@
 | `get_distribution_policy` | （admin）各方向成员的权重（简历渠道 `directWeight`、LinkedIn 渠道 `linkedinWeight`）、两个渠道各自的计数起点、每人两个每日上限和今天已分配数 |
 | `set_distribution_weights` | （admin）按渠道修改一个方向里成员的权重（`directWeight` / `linkedinWeight`，只传 `weight` 则两个渠道都改）；只有改动的渠道从当前重新计数，另一个渠道不受影响 |
 | `set_distribution_caps` | （admin）修改一个 recruiter 的每日上限：简历渠道 `directDailyCap`、LinkedIn 渠道 `linkedinDailyCap`（`null` 表示不限） |
+| `list_lead_pool` | （admin，只读）客资列表（不管有没有分配），可按国籍、最高学历、目标学校、技术栈命中词个数、是否可圈选 / 已圈定，以及方向、等级、状态、入池日期等筛选；每行带国籍、学历、命中的目标学校和技术词、谁在什么时候圈定的 |
+| `get_lead_selection` / `preview_lead_selection` | （admin，只读）人工圈选的开关、人数和预计分配时间；圈定前预览会圈多少人、大概什么时候分配 |
+| `set_lead_manual_selection` | （admin）打开或关闭人工圈选 |
+| `select_leads` / `unselect_leads` | （admin）圈定 / 取消圈定，可传 `candidateIds`，或筛选条件加人数 |
+| `list_target_schools` / `save_target_school` / `delete_target_school` | （admin）查看、添加、修改、删除目标学校（含别名和排除词） |
+| `list_stack_words` | （admin，只读）每个方向统计哪些技术词 |
 | `list_offer_pipeline` | （admin，只读）ATS Offer Pipeline 页面的记录（每条记录一行，含姓名、邮箱），每条带三个状态：是否入职（`onboarded`，ONBOARDED 或 PENDING_ONBOARDING）、是否加入 drill（`inDrill`，另有 `drillStatus`、`drillAccountBound`）、是否加入 Slack（`slackActivated`，`null` 表示未知，目前还没有数据）。另返回 ATS 的 Orientation 状态（`orientationStatus`：`NONE` / `SHOW` / `NO_SHOW`）。可按 `status`、`orientationStatus`、`atsRecruiterId`、`batch`（Batch id，或 Batch 名字的一部分，不分大小写）、`onboarded`、`inDrill` 筛选，分页。数据来自数据仓库，只有生产环境 |
 
 ## 版本
+
+v0.12.0：新增客资列表查询（国籍、最高学历、目标学校、技术栈命中词）、人工圈选（开关、预览、圈定、取消）和目标学校设置，仅 admin 和 recruiter manager 可用。需要先部署 RecruitOrbit 后端。
 
 v0.11.0：MCP 连接改为网关 `beaconfire`，取代原来的 `recruitorbit` 服务，工具名不变；开学员账号不再需要 training 插件。更新插件后需要重新登录。
 
