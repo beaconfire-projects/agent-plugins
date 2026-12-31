@@ -3,10 +3,6 @@
     "training": {
       "type": "http",
       "url": "https://training-system.beaconfireinc.com/mcp"
-    },
-    "data-warehouse": {
-      "type": "http",
-      "url": "https://api-data-warehouse-system.beaconfireinc.com/mcp"
     }
   }
 }

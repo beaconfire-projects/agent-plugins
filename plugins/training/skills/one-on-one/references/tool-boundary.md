@@ -13,12 +13,12 @@ Decorator tags `drill`, `one-on-one`; access rules in `modules/one_on_one/mcp/po
 
 Each writes teaching tables with an audit row in one transaction. A caller without the access rule does not see the tool.
 
-## Reads: `data-warehouse` MCP (5 One-on-One tools, plus helpers)
+## Reads: drill query tools (5 One-on-One tools, plus helpers)
 
-Source: `modules/one_on_one/mcp/tools.py` in the warehouse backend; tags `teaching`, `one-on-one`; permission `dw.trainee_one_on_one::read`. Written `dw:<name>` in the references.
+Source: `app/core/web/mcp_tools.py` in the drill backend; the data comes from `modules/one_on_one/mcp/tools.py` in the warehouse backend. Written `drill_<name>` in the references.
 
-- `dw:list_week_assignments`, `dw:get_trainer_meeting_stats`: [Query: assignments](query/assignments.md)
-- `dw:get_week_scores`, `dw:get_trainee_reviews`, `dw:list_exited_trainees`: [Query: scores and reviews](query/scores-reviews.md)
-- `dw:list_assignable_ams` (role_code `dm`): [Query: DMs](query/dm.md)
+- `drill_list_week_assignments`, `drill_get_trainer_meeting_stats`: [Query: assignments](query/assignments.md)
+- `drill_get_week_scores`, `drill_get_trainee_reviews`, `drill_list_exited_trainees`: [Query: scores and reviews](query/scores-reviews.md)
+- `drill_list_assignable_ams` (role_code `dm`): [Query: DMs](query/dm.md)
 
-The comment fields in scores and decisions need `dw.trainee_comment::read`. Helpers: `dw:list_batches` (batch dates, `dw.batch::read`) and `dw:list_people` / `dw:get_person` (marketing `master.person.id` of a DM, `dw.person::read`).
+All of them need One-on-One read. Helpers: `drill_list_batches` (batch dates) and `drill_list_assignable_ams` (the DMs, with their `master.person.id`).

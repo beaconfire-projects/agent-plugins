@@ -9,7 +9,7 @@ Close batch is a drill operation. `drill_close_batch` calls Marketing, and only 
 
 ## Flow
 
-1. Find the batch with `dw:list_batches` (take `batch_id`, the Mongo batch id) and, if useful, the roster with `dw:list_trainees` (`training_status` ACTIVE). Ask when several batches match.
+1. Find the batch with `drill_list_batches` (take `batch_id`, the Mongo batch id) and, if useful, the roster with `drill_list_trainees` (`training_status` ACTIVE). Ask when several batches match.
 2. **Preview**: `drill_close_batch(batch_id, confirm=false)`. Nothing is written. Show the user:
    - `to_convert`: trainees that will become Candidates;
    - `already_converted`: people who are already Candidates; they are updated to Bench / In Preparation as well;
@@ -27,6 +27,6 @@ Close batch is a drill operation. `drill_close_batch` calls Marketing, and only 
 ## Rules
 
 - Never confirm on the user's behalf; the preview and the confirmation are two separate steps.
-- A tool the user may not use is not in the tool list: say so and do not look for another way.
+- A tool the user may not use is not in the tool list or answers `FORBIDDEN`: say so and do not look for another way.
 - Reads use the Data Warehouse and lag about a minute; take the result of the write call as the truth.
 - Minimize personal data in replies. Answer in the user's language; tool arguments stay in English.

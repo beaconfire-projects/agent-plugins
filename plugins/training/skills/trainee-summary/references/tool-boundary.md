@@ -19,12 +19,11 @@ Source `modules/trainee_summary/mcp/avatar_tools.py` (4):
 
 Every one of them needs a Trainer-level role, so a caller without it does not see them. The tools that change data write teaching tables in one transaction together with an audit row (`t_audit_log`); `drill_get_avatar_urls` only signs read links and `drill_list_trainee_tag_options` only reads configuration. **`drill_set_trainee_departure` is different**: it only forwards to recruiting's whitelisted offer-pipeline endpoint and writes neither teaching nor the audit table (recruiting keeps its own log). A trainee's batch membership is created by recruiting's signed-offer sync, not by any tool here.
 
-## Reads: `data-warehouse` MCP (5)
+## Reads: drill query tools (5)
 
-Source: `modules/trainees/mcp/tools.py` in the warehouse backend; tags `teaching`, `trainee`. Written `dw:<name>` in the references.
+Source: `app/core/web/mcp_tools.py` in the drill backend; the data comes from `modules/trainees/mcp/tools.py` in the warehouse backend. Written `drill_<name>` in the references.
 
-- `dw:list_trainees`, `dw:get_trainee`, `dw:list_trainee_tags`: `dw.trainee::read`. See [Query: trainees](query/trainees.md).
-- `dw:list_trainee_comments`: `dw.trainee_comment::read`.
-- `dw:list_trainee_audit_log`: `dw.trainee_audit::read`. See [Query: comments and audit](query/comments-audit.md).
+- `drill_list_trainees`, `drill_get_trainee`, `drill_list_trainee_tags`: Summary read (with basic-only access: the list and tags, not `drill_get_trainee`). See [Query: trainees](query/trainees.md).
+- `drill_list_trainee_comments`, `drill_list_trainee_audit_log`: Summary read. See [Query: comments and audit](query/comments-audit.md).
 
-The avatar object key is returned only with `dw.trainee_avatar::read`. There is no per-user visibility rule for trainees and no phone number.
+Scoped roles only get their own trainees; birth date, age and visa fields are left out without the sensitive-data permission.
